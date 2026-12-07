@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buch-Interesse — Die Brücke zwischen Reiz und Reaktion | Nordic Awareness</title>
+  <meta name="description" content="Trag dich unverbindlich ein und erfahre als Erstes, wenn das Buch erscheint — als E-Book (ePub/PDF) oder Taschenbuch.">
+  <link rel="canonical" href="https://nordic-awareness.com/buch-interesse">
+  
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Source+Sans+3:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── NAVIGATION ──────────────────────────────────────────────── -->
+<nav id="nav" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-wrap"><img src="logo.png" alt="Nordic Awareness Nordstern"></span>
+      Nordic Awareness
+    </a>
+    <ul class="nav-links">
+      <li><a href="das-system.html">Das System</a></li>
+      <li><a href="buch.html">Das Buch</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="der-spiegel.html">Der Spiegel</a></li>
+      <li><a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a></li>
+      <li><a href="ueber-uns.html">Über mich</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="das-system.html">Das System</a>
+    <a href="buch.html">Das Buch</a>
+    <a href="angebote.html">Angebote</a>
+    <a href="der-spiegel.html">Der Spiegel</a>
+    <a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a>
+    <a href="ueber-uns.html">Über mich</a>
+    <a href="kontakt.html">Kontakt</a>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<div class="page-hero text-center" style="padding-top: 7rem; padding-bottom: 2.5rem;">
+  <div class="container-sm">
+    <span class="label">Das Buch</span>
+    <h1 class="mb-sm">Sag mir, wenn es da ist.</h1>
+    <p class="opacity-60">Unverbindlich eintragen — du erfährst als Erstes, wenn das Buch erscheint. Keine Werbung, kein Newsletter. Eine Nachricht, wenn es so weit ist.</p>
+  </div>
+</div>
+
+<!-- ── INTERESSE-FORMULAR ──────────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+    <div class="card" style="max-width:640px; margin:0 auto;">
+
+      <form id="buchForm"
+            action="#"
+            data-webhook="https://hook.integrator.boost.space/ew2aru6q9lf97jhzsqfugfbbytlzlts1"
+            method="POST">
+
+        <input type="hidden" name="formular" value="Buch-Interesse">
+        <input type="hidden" name="source" id="sourceField" value="Buch-Interesse">
+        <input type="hidden" name="zeitstempel" id="zeitstempelField" value="">
+
+        <div style="margin-bottom:1.25rem;">
+          <p style="font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.6rem;">Was interessiert dich? *</p>
+          <label style="display:flex; align-items:flex-start; gap:0.75rem; cursor:pointer; color:var(--white); font-size:0.95rem; line-height:1.5; margin-bottom:0.5rem;">
+            <input type="checkbox" id="fmtEbook" value="E-Book"
+              style="margin-top:3px; flex-shrink:0; accent-color:var(--aurora);">
+            E-Book (ePub / PDF)
+          </label>
+          <label style="display:flex; align-items:flex-start; gap:0.75rem; cursor:pointer; color:var(--white); font-size:0.95rem; line-height:1.5;">
+            <input type="checkbox" id="fmtPrint" value="Taschenbuch"
+              style="margin-top:3px; flex-shrink:0; accent-color:var(--aurora);">
+            Taschenbuch (gedruckt)
+          </label>
+          <p id="format-hint" style="display:none; color:#e07070; font-size:0.8rem; margin-top:0.5rem;">Bitte wähle mindestens ein Format.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+          <div>
+            <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Vorname *</label>
+            <input type="text" name="vorname" required
+              style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Nachname *</label>
+            <input type="text" name="nachname" required
+              style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">E-Mail-Adresse *</label>
+          <input type="email" name="email" required
+            style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
+        </div>
+
+        <div style="margin-bottom:1.5rem;">
+          <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Magst du mir etwas mitgeben? <span style="font-size:0.65rem; letter-spacing:0.05em; text-transform:none; opacity:0.6;">(freiwillig)</span></label>
+          <textarea name="nachricht" rows="3" placeholder="Was hat dich hergeführt?"
+            style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box; resize:vertical;"></textarea>
+        </div>
+
+        <div style="margin-bottom:1.5rem;">
+          <label style="display:flex; align-items:flex-start; gap:0.75rem; cursor:pointer; color:var(--muted); font-size:0.85rem; line-height:1.5;">
+            <input type="checkbox" name="datenschutz" value="Ja, zugestimmt" required
+              style="margin-top:3px; flex-shrink:0; accent-color:var(--aurora);">
+            Ich habe die <a href="datenschutz.html" style="color:var(--aurora);">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu.
+          </label>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%;">Eintragen — unverbindlich</button>
+      </form>
+
+      <div id="form-success" style="display:none; text-align:center; padding:2.5rem 0;">
+        <p style="color:var(--aurora); font-size:1.4rem; font-family:var(--font-display); font-style:italic; margin-bottom:0.75rem;">Danke. Du stehst auf der Liste.</p>
+        <p style="color:var(--muted); font-size:0.9rem;">Sobald das Buch erscheint, bekommst du eine Nachricht — als Erstes.</p>
+        <p style="margin-top:1.25rem;"><a href="der-spiegel.html?quelle=buch" style="color:var(--aurora); font-size:0.9rem;">Bis dahin: Der Spiegel — der kostenlose Selbsttest →</a></p>
+      </div>
+
+      <div id="form-error" style="display:none; text-align:center; padding:2.5rem 0;">
+        <p style="color:#e07070; font-size:1.2rem; font-family:var(--font-display); font-style:italic; margin-bottom:0.75rem;">Da ist leider etwas schiefgelaufen.</p>
+        <p style="color:var(--muted); font-size:0.9rem;">Bitte schreib uns direkt an <a href="mailto:mike@nordic-awareness.com" style="color:var(--aurora);">mike@nordic-awareness.com</a> — wir kümmern uns.</p>
+      </div>
+
+    </div>
+
+    <p style="text-align:center; color:var(--muted); font-size:0.85rem; margin-top:2rem;">
+      <a href="buch.html" style="color:var(--aurora);">← Zurück zum Buch</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <ul class="footer-links">
+      <li><a href="das-system.html">Das System</a></li>
+      <li><a href="buch.html">Das Buch</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="ueber-uns.html">Über mich</a></li>
+      <li><a href="der-spiegel.html">Der Spiegel</a></li>
+      <li><a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Nordic Awareness — Nadine Rau u. Mike Trepte GbR</p>
+    <p class="footer-legal">Nordic Awareness ist ein privates Herzensprojekt — kein kommerzielles Angebot. Beruflich: <a href="https://leadership-masters.info" style="color:var(--aurora);">Leadership Masters</a>.</p>
+    <p class="footer-legal">Verwendete Bilder stammen aus eigenen oder lizenzierten Quellen.</p>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect + mobile menu
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+  document.getElementById('navToggle').addEventListener('click', () => document.getElementById('navMobile').classList.toggle('open'));
+
+  // Format aus der URL vorauswählen: buch-interesse.html?format=ebook | taschenbuch | beides
+  (function() {
+    const f = new URLSearchParams(window.location.search).get('format');
+    if (f === 'ebook' || f === 'beides') document.getElementById('fmtEbook').checked = true;
+    if (f === 'taschenbuch' || f === 'print' || f === 'beides') document.getElementById('fmtPrint').checked = true;
+  })();
+
+  // ── Formular per fetch abschicken (kein Seitennavigation zum Webhook) ──
+  document.getElementById('buchForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Mindestens ein Format muss gewählt sein
+    const ebook = document.getElementById('fmtEbook').checked;
+    const print = document.getElementById('fmtPrint').checked;
+    const hint  = document.getElementById('format-hint');
+    if (!ebook && !print) {
+      hint.style.display = 'block';
+      hint.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    hint.style.display = 'none';
+
+    // Source je nach Auswahl setzen — getrennt auswertbar in Boost.space
+    let source = 'Buch-Interesse: E-Book + Taschenbuch';
+    if (ebook && !print) source = 'Buch-Interesse: E-Book';
+    if (!ebook && print) source = 'Buch-Interesse: Taschenbuch';
+    document.getElementById('sourceField').value = source;
+
+    const btn = this.querySelector('button[type=submit]');
+    const origText = btn.textContent;
+    btn.textContent = 'Wird gesendet …';
+    btn.disabled = true;
+
+    // Zeitstempel setzen (ISO 8601 für Boost.space Datetime-Feld)
+    document.getElementById('zeitstempelField').value = new Date().toISOString().slice(0, 19);
+
+    try {
+      await fetch(this.dataset.webhook, {
+        method: 'POST',
+        body: new FormData(this),
+        mode: 'no-cors'   // Boost.space gibt kein CORS-Header zurück
+      });
+      // Kein Netzwerkfehler → als Erfolg werten
+      this.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+      document.getElementById('form-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch(err) {
+      // Netzwerkfehler → Fallback-Mail anzeigen
+      btn.textContent = origText;
+      btn.disabled = false;
+      document.getElementById('form-error').style.display = 'block';
+      document.getElementById('form-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+</script>
+</body>
+</html>

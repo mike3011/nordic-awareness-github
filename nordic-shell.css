@@ -1,0 +1,59 @@
+/* Gemeinsame, schlanke Navigation und Fußzeile von Nordic Awareness.
+   Kein externes CSS, keine externen Schriften, kein Tracking. */
+.na-shell-header, .na-shell-header * , .na-shell-footer, .na-shell-footer * { box-sizing: border-box; }
+.na-shell-header{
+ position:sticky;top:0;left:0;right:0;width:100%;z-index:500;
+ background:rgba(13,21,32,.97);border-bottom:1px solid #2b4250;
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ font-family:'Source Sans 3','Segoe UI',system-ui,Arial,sans-serif;color:#e8f0f8;
+}
+.na-shell-nav{max-width:1200px;margin:0 auto;padding:14px 26px;display:flex;align-items:center;gap:28px;justify-content:space-between;}
+.na-shell-brand{text-decoration:none!important;color:#e8f0f8!important;white-space:nowrap;font-family:Georgia,serif;font-size:22px;letter-spacing:normal;font-weight:normal;line-height:1.12;}
+.na-shell-brand span{color:#4fc3a1;}
+.na-shell-links{list-style:none;display:flex;gap:22px;align-items:center;justify-content:flex-end;margin:0;padding:0;}
+.na-shell-links a,.na-shell-mobile a{font:600 13px/1.4 'Source Sans 3','Segoe UI',system-ui,Arial,sans-serif;color:#d2dee5!important;text-decoration:none!important;letter-spacing:0;}
+.na-shell-links a:hover,.na-shell-mobile a:hover{color:#91e3ce!important;}
+.na-shell-links a[aria-current="page"]{color:#91e3ce!important;}
+.na-shell-links a.na-shell-course{background:#4fc3a1!important;color:#0d1520!important;border-radius:5px;padding:10px 15px;white-space:nowrap;}
+.na-shell-toggle{display:none;background:transparent;border:1px solid #50796d;border-radius:5px;padding:7px 12px;color:#e8f0f8;font:600 14px/1.4 system-ui,sans-serif;cursor:pointer;}
+.na-shell-mobile{display:none;max-width:1200px;margin:auto;padding:6px 26px 18px;flex-direction:column;gap:14px;border-top:1px solid #2b4250;}
+.na-shell-mobile.open{display:flex;}
+.na-shell-header a:focus-visible,.na-shell-header button:focus-visible,.na-shell-footer a:focus-visible{outline:2px solid #91e3ce;outline-offset:4px;}
+.na-shell-footer{background:#0d1520;border-top:1px solid #2b4250;color:#b1c3d0;font:14px/1.7 'Source Sans 3','Segoe UI',system-ui,Arial,sans-serif;padding:40px 26px 34px;}
+.na-shell-footer-inner{max-width:1130px;margin:auto;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;}
+.na-shell-footer p{font-family:inherit;font-size:14px;line-height:1.65;color:#b1c3d0;margin:10px 0;}
+.na-shell-footer a{color:#91e3ce!important;text-decoration:none!important;}
+.na-shell-footer a:hover{text-decoration:underline!important;}
+.na-shell-footer-links{display:flex;flex-direction:column;gap:9px;}
+.na-shell-footer-links div{display:flex;flex-wrap:wrap;gap:15px;}
+.na-shell-footer-copy{margin-top:24px;max-width:1130px;margin-left:auto;margin-right:auto;border-top:1px solid #2b4250;padding-top:18px;font-size:12px;color:#8199a8;}
+@media(max-width:850px){.na-shell-links{display:none}.na-shell-toggle{display:inline-block}.na-shell-header{position:sticky}.na-shell-nav{padding:12px 20px;gap:15px}}
+@media(max-width:500px){.na-shell-brand{font-size:22px}.na-shell-footer{padding:36px 20px}.na-shell-footer-inner{flex-direction:column;gap:18px}}
+
+/* Überschreibt die alte, global auf <nav> angewendete feste Navigation. */
+.na-shell-header nav.na-shell-nav,.na-shell-header nav.na-shell-nav.scrolled{position:static;top:auto;left:auto;right:auto;z-index:auto;background:transparent;border:0;box-shadow:none;backdrop-filter:none;transition:none;max-width:1200px;}
+.na-shell-header .na-shell-mobile{background:rgba(13,21,32,.99);}
+
+/* Verbindliche Wortmarke Nordic Awareness® auf allen Entwurfsseiten. */
+.na-shell-header .na-shell-brand,
+.na-shell-footer a.na-shell-brand {
+  color:#e8f0f8 !important;
+}
+.na-shell-header .na-shell-brand span,
+.na-shell-footer a.na-shell-brand span {
+  color:#4fc3a1 !important;
+}
+.na-shell-header .na-shell-brand .na-shell-reg,
+.na-shell-footer a.na-shell-brand .na-shell-reg {
+  display:inline;
+  font-family:inherit;
+  font-size:.47em;
+  font-weight:400;
+  line-height:0;
+  vertical-align:super;
+  position:relative;
+  top:-.08em;
+  margin-left:.13em;
+  color:#4fc3a1 !important;
+  letter-spacing:0;
+}

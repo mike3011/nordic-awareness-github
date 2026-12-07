@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wie alt willst du werden? — Deine Gesundheitsspanne | Nordic Awareness</title>
+  <meta name="description" content="Wie alt willst du werden — und wie viele dieser Jahre sind helle Jahre? Ein interaktiver Blick auf deine Gesundheitsspanne und die sechs Hebel, mit denen du die Grenze verschiebst.">
+  <link rel="canonical" href="https://nordic-awareness.com/gesundheitsspanne">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nordic-awareness.com/gesundheitsspanne">
+  <meta property="og:title" content="Wie alt willst du werden? | Nordic Awareness">
+  <meta property="og:description" content="Deine Lebensspanne ist ein Bild — die Grenze zwischen hellen und kranken Jahren nicht. Zieh sie selbst und entdecke die sechs Hebel.">
+  <meta property="og:site_name" content="Nordic Awareness">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Source+Sans+3:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Seiten-spezifisch: Gesundheitsspanne ── */
+    .frage .q{font-family:var(--font-display); font-size:1.4rem; font-weight:300; color:var(--heading); margin:0 0 0.25rem;}
+    .frage .q em{font-style:italic; color:var(--aurora);}
+    .frage .val{font-family:var(--font-display); font-size:2.4rem; font-weight:300; color:var(--aurora); font-variant-numeric:tabular-nums; line-height:1.1;}
+    .frage .val em{font-style:normal; font-family:var(--font-body); font-size:0.9rem; color:var(--muted); margin-left:0.35rem;}
+    .frage input[type=range]{
+      width:100%; margin:0.9rem 0 0; -webkit-appearance:none; appearance:none;
+      height:4px; border-radius:4px; background:rgba(79,195,161,0.18); outline:none;
+    }
+    .frage input[type=range]::-webkit-slider-thumb{
+      -webkit-appearance:none; appearance:none; width:24px; height:24px; border-radius:50%;
+      background:var(--heading); border:1px solid rgba(79,195,161,0.5);
+      box-shadow:0 3px 12px rgba(0,0,0,0.45); cursor:grab;
+    }
+    .frage input[type=range]::-moz-range-thumb{
+      width:24px; height:24px; border-radius:50%; background:var(--heading);
+      border:1px solid rgba(79,195,161,0.5); box-shadow:0 3px 12px rgba(0,0,0,0.45); cursor:grab;
+    }
+    .frage input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(79,195,161,0.5);}
+    .fragen-summary{display:none; font-size:0.9rem; color:var(--muted); margin:0 auto 2rem; text-align:center;}
+    .fragen-summary strong{color:var(--heading); font-weight:600;}
+    .fragen-summary a{color:var(--aurora); cursor:pointer;}
+
+    .spanne{display:none;}
+    .spanne.sichtbar{display:block; animation:fadeUp 0.5s ease both;}
+    @keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+    .readouts{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.1rem; gap:1rem;}
+    .readout{display:flex; flex-direction:column; gap:0.25rem;}
+    .readout.mid{text-align:center; align-items:center;}
+    .readout.right{text-align:right; align-items:flex-end;}
+    .readout .eyebrow{font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted);}
+    .readout .years{font-family:var(--font-display); font-size:1.9rem; font-weight:300; line-height:1; font-variant-numeric:tabular-nums;}
+    .readout.lived .years{color:var(--muted);}
+    .readout.hell .years{color:var(--aurora);}
+    .readout.right .years{color:#8296a8;}
+    .readout .years em{font-style:normal; font-family:var(--font-body); font-size:0.8rem; color:var(--muted); margin-left:0.2rem;}
+
+    .bar{position:relative; height:62px; border-radius:31px; overflow:visible; touch-action:none; cursor:pointer; user-select:none;}
+    .seg{position:absolute; top:0; height:100%; transition:width 0.04s linear, left 0.04s linear;}
+    .seg-lived{left:0; border-radius:31px 0 0 31px; background:rgba(255,255,255,0.07);}
+    .seg-vital{background:linear-gradient(180deg,#4fc3a1,#358f76);}
+    .seg-quiet{right:0; border-radius:0 31px 31px 0; background:rgba(94,122,144,0.35);}
+
+    .handle{
+      position:absolute; top:50%; width:28px; height:80px;
+      transform:translate(-50%,-50%); border-radius:14px;
+      background:var(--heading);
+      box-shadow:0 6px 20px rgba(0,0,0,0.5);
+      display:flex; align-items:center; justify-content:center; gap:3px;
+      cursor:grab; z-index:3; outline:none;
+      transition:transform 0.04s linear, box-shadow 0.2s ease;
+    }
+    .handle:active{cursor:grabbing;}
+    .handle:focus-visible{box-shadow:0 0 0 3px rgba(79,195,161,0.6), 0 6px 20px rgba(0,0,0,0.5);}
+    .handle span{display:block; width:2px; height:24px; border-radius:2px; background:rgba(13,21,32,0.35);}
+    .hint{
+      position:absolute; top:-28px; left:50%; transform:translateX(-50%);
+      font-size:0.68rem; letter-spacing:0.08em; color:var(--muted);
+      white-space:nowrap; transition:opacity 0.5s ease; pointer-events:none;
+    }
+
+    .lifespan{margin-top:1.3rem;}
+    .axis{position:relative; height:1px; background:rgba(232,240,248,0.4); margin:0 2px;}
+    .axis::after{
+      content:""; position:absolute; right:-1px; top:-4px;
+      border-left:8px solid rgba(232,240,248,0.55);
+      border-top:4.5px solid transparent; border-bottom:4.5px solid transparent;
+    }
+    .axis-label{text-align:center; font-size:0.75rem; letter-spacing:0.05em; color:var(--muted); margin-top:0.6rem;}
+    .axis-label strong{color:var(--heading); font-weight:600;}
+
+    .spanne .note{margin-top:2.2rem; font-family:var(--font-display); font-size:1.25rem; font-weight:300; line-height:1.55; color:var(--text); max-width:46ch;}
+    .spanne .note em{font-style:italic; color:var(--aurora);}
+    .spanne .note strong{font-weight:400; color:var(--aurora); font-variant-numeric:tabular-nums;}
+
+    .levers{display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem 1.5rem;}
+    button.lever{
+      -webkit-appearance:none; appearance:none; background:none; border:none;
+      padding:0; margin:0; font:inherit; text-align:left; cursor:pointer;
+      display:flex; flex-direction:column; gap:0.5rem;
+    }
+    button.lever:focus-visible{outline:2px solid var(--aurora); outline-offset:5px; border-radius:4px;}
+    .lever .name{
+      font-size:0.85rem; font-weight:600; color:var(--heading);
+      transition:opacity 0.15s ease; display:flex; align-items:center;
+    }
+    .lever .name::after{content:"+"; margin-left:auto; color:var(--muted); font-weight:400; font-size:0.95rem; line-height:1; padding-left:0.5rem;}
+    .lever[aria-expanded="true"] .name{color:var(--aurora);}
+    .lever[aria-expanded="true"] .name::after{content:"\2013"; color:var(--aurora);}
+    .lever .track{display:block; height:4px; border-radius:4px; background:rgba(255,255,255,0.08); overflow:hidden;}
+    .lever .fill{
+      display:block; height:100%; width:10%; border-radius:4px;
+      background:linear-gradient(90deg,#4fc3a1,#3ddbd9);
+      transition:width 0.08s linear;
+    }
+    .lever-panel{display:none; margin-top:1.75rem;}
+    .lever-panel.open{display:block; animation:fadeUp 0.4s ease both;}
+    .lever-panel .impuls{color:var(--aurora); font-style:italic;}
+
+    @media (max-width:520px){
+      .levers{grid-template-columns:repeat(2,1fr);}
+      .readout .years{font-size:1.4rem;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .seg,.handle{transition:none;}
+      .lever-panel.open,.spanne.sichtbar{animation:none;}
+    }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Wie alt willst du werden? — Deine Gesundheitsspanne","url":"https://nordic-awareness.com/gesundheitsspanne","description":"Interaktiver Blick auf die eigene Gesundheitsspanne: Wunschalter wählen, Grenze ziehen, die sechs Hebel entdecken."}
+  </script>
+</head>
+<body>
+
+<!-- ── NAVIGATION ──────────────────────────────────────────────── -->
+<nav id="nav" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-wrap"><img src="logo.png" alt="Nordic Awareness Nordstern"></span>
+      Nordic Awareness
+    </a>
+    <ul class="nav-links">
+      <li><a href="das-system.html">Das System</a></li>
+      <li><a href="buch.html">Das Buch</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="der-spiegel.html">Der Spiegel</a></li>
+      <li><a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a></li>
+      <li><a href="ueber-uns.html">Über mich</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="das-system.html">Das System</a>
+    <a href="buch.html">Das Buch</a>
+    <a href="angebote.html">Angebote</a>
+    <a href="der-spiegel.html">Der Spiegel</a>
+    <a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a>
+    <a href="ueber-uns.html">Über mich</a>
+    <a href="kontakt.html">Kontakt</a>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ───────────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="container-sm">
+    <span class="label">Gesundheitsspanne</span>
+    <h1 class="mb-sm">Wie alt willst du werden?</h1>
+    <p class="opacity-60">Und wichtiger: Wie viele dieser Jahre sind <em style="color:var(--aurora);">helle Jahre</em> — gesund, klar, selbstbestimmt?</p>
+  </div>
+</div>
+
+<!-- ── DIE ZWEI FRAGEN ─────────────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+
+    <div class="card" id="fragen" style="max-width:560px; margin:0 auto;">
+      <div class="frage" style="margin-bottom:2rem;">
+        <p class="q">Wie alt <em>willst</em> du werden?</p>
+        <span class="val"><span id="wunschVal">90</span><em>Jahre</em></span>
+        <input type="range" id="wunschInput" min="70" max="110" step="1" value="90"
+               aria-label="Wunschalter in Jahren">
+      </div>
+      <div class="frage" style="margin-bottom:1.5rem;">
+        <p class="q">Und wie alt bist du jetzt?</p>
+        <span class="val"><span id="jetztVal">40</span><em>Jahre</em></span>
+        <input type="range" id="jetztInput" min="18" max="100" step="1" value="40"
+               aria-label="Aktuelles Alter in Jahren">
+      </div>
+      <div class="text-center">
+        <button class="btn" id="startBtn" type="button">Zeig mir meine Jahre</button>
+      </div>
+    </div>
+
+    <p class="fragen-summary" id="fragenSummary">
+      Dein Ziel: <strong><span id="sumWunsch">90</span> Jahre</strong> · heute: <strong><span id="sumJetzt">40</span></strong>
+      &nbsp;·&nbsp; <a id="aendernLink">ändern</a>
+    </p>
+
+    <!-- ── DIE SPANNE ──────────────────────────────────────────── -->
+    <div class="spanne" id="spanne">
+
+      <div class="readouts">
+        <div class="readout lived">
+          <span class="eyebrow">Gelebt</span>
+          <span class="years"><span id="livedNum">40</span><em>Jahre</em></span>
+        </div>
+        <div class="readout hell mid">
+          <span class="eyebrow">Helle Jahre vor dir</span>
+          <span class="years"><span id="vitalNum">38</span><em>Jahre</em></span>
+        </div>
+        <div class="readout right">
+          <span class="eyebrow">Leben mit Krankheit</span>
+          <span class="years"><span id="quietNum">12</span><em>Jahre</em></span>
+        </div>
+      </div>
+
+      <div class="bar" id="bar" role="presentation">
+        <div class="seg seg-lived" id="segLived"></div>
+        <div class="seg seg-vital" id="segVital"></div>
+        <div class="seg seg-quiet" id="segQuiet"></div>
+        <div class="handle" id="handle"
+             role="slider" tabindex="0"
+             aria-label="Grenze zwischen Gesundheitsspanne und Leben mit Krankheit"
+             aria-valuemin="0" aria-valuemax="110" aria-valuenow="78" aria-valuetext="78 Jahre — bis hierher gesund">
+          <span></span><span></span>
+          <div class="hint" id="hint">↔ ziehen</div>
+        </div>
+      </div>
+
+      <div class="lifespan">
+        <div class="axis"></div>
+        <div class="axis-label">Lebensspanne · <strong>dein Ziel: <span id="targetLbl">90</span>&nbsp;Jahre</strong></div>
+      </div>
+
+      <p class="note" id="noteText">
+        Von den <strong id="noteRest">50</strong> Jahren, die noch vor dir liegen, sind das
+        <strong id="noteHell">38</strong> helle. Die Grenze liegt nicht fest –
+        <em>du hast sie in der Hand.</em>
+      </p>
+
+    </div><!-- /.spanne -->
+
+  </div>
+</section>
+
+<!-- ── DIE SECHS HEBEL ─────────────────────────────────────────── -->
+<section id="hebel">
+  <div class="container-sm">
+    <span class="label text-center">Woraus die hellen Jahre gemacht sind</span>
+    <p style="color:var(--text); max-width:600px; margin:0 auto 2.5rem; line-height:1.8; text-align:center;">
+      Verantwortung beginnt als Haltung: <em style="color:var(--heading);">Ich bin für mich verantwortlich.</em>
+      Bewegen aber lässt sich die Grenze erst, wenn aus der Haltung Handlung wird — Tag für Tag, im Kleinen.
+    </p>
+
+    <div class="card">
+      <p style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); margin-bottom:1.25rem;">Sechs Hebel · <span style="text-transform:none; letter-spacing:0; font-style:italic; font-family:var(--font-display); font-size:0.85rem;">tippe einen an</span></p>
+      <div class="levers" id="levers">
+        <button class="lever" type="button" data-key="bewegung" aria-expanded="false" aria-controls="leverPanel"><span class="name">Bewegung</span><span class="track"><span class="fill"></span></span></button>
+        <button class="lever" type="button" data-key="schlaf" aria-expanded="false" aria-controls="leverPanel"><span class="name">Schlaf</span><span class="track"><span class="fill"></span></span></button>
+        <button class="lever" type="button" data-key="ernaehrung" aria-expanded="false" aria-controls="leverPanel"><span class="name">Ernährung</span><span class="track"><span class="fill"></span></span></button>
+        <button class="lever" type="button" data-key="verbundenheit" aria-expanded="false" aria-controls="leverPanel"><span class="name">Verbundenheit</span><span class="track"><span class="fill"></span></span></button>
+        <button class="lever" type="button" data-key="stille" aria-expanded="false" aria-controls="leverPanel"><span class="name">Stille &amp; Erholung</span><span class="track"><span class="fill"></span></span></button>
+        <button class="lever" type="button" data-key="reiz" aria-expanded="false" aria-controls="leverPanel"><span class="name">Reiz &amp; Reaktion</span><span class="track"><span class="fill"></span></span></button>
+      </div>
+
+      <div class="lever-panel" id="leverPanel" role="region" aria-live="polite"></div>
+    </div>
+
+    <p style="margin-top:2rem; font-size:0.85rem; color:var(--muted); line-height:1.8; text-align:center;">
+      Jeder Hebel führt tiefer ins System: <a href="myokine-wissen.html">Bewegung &amp; Myokine</a> ·
+      <a href="nott-wissen.html">Schlaf</a> · <a href="ernaehrung-wissen.html">Ernährung</a> ·
+      <a href="freyja-wissen.html">Verbundenheit</a> · <a href="allostase-wissen.html">Stille &amp; Erholung (Allostase)</a> ·
+      <a href="heimdall.html">Reiz &amp; Reaktion (Heimdall)</a>
+    </p>
+    <p style="margin-top:1rem; font-size:0.85rem; color:var(--muted); text-align:center;">
+      Und warum das alles? Über allen Jahren liegt ein Dach: <a href="elli.html">Elli — sie gewinnt immer. Die Frage ist, was davor steht →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ── CTA ─────────────────────────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+    <div class="card" style="max-width:640px; margin:0 auto;">
+      <h2 style="margin-bottom:0.75rem;">Das meiste kannst du allein.</h2>
+      <p style="color:var(--text); margin-bottom:1.75rem;">Das hier ist Hilfe zur Selbsthilfe – kleine Schritte, Tag für Tag. Und wenn du merkst, dass es allein nicht reicht oder du jemanden zum Draufschauen brauchst: Schreib uns. Ohne Programm, ohne Pitch.</p>
+
+      <form id="ghForm" data-webhook="https://hook.integrator.boost.space/ew2aru6q9lf97jhzsqfugfbbytlzlts1">
+        <input type="hidden" name="formular" value="Gesundheitsspanne Kontakt">
+        <input type="hidden" name="source" value="Gesundheitsspanne">
+        <input type="hidden" name="zeitstempel" id="zeitstempel" value="">
+        <input type="hidden" name="firma" value="">
+        <input type="hidden" name="telefon" value="">
+        <input type="hidden" name="rueckruf" value="">
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+          <div>
+            <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Vorname *</label>
+            <input type="text" name="vorname" required
+              style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Nachname *</label>
+            <input type="text" name="nachname" required
+              style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
+          </div>
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">E-Mail-Adresse *</label>
+          <input type="email" name="email" required
+            style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Worum geht's? <span style="font-size:0.65rem; letter-spacing:0.05em; text-transform:none; opacity:0.6;">(freiwillig)</span></label>
+          <textarea name="nachricht" rows="4"
+            style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box; resize:vertical;"></textarea>
+        </div>
+
+        <div style="margin-bottom:1.5rem;">
+          <label style="display:flex; align-items:flex-start; gap:0.75rem; cursor:pointer; color:var(--muted); font-size:0.85rem; line-height:1.5;">
+            <input type="checkbox" name="datenschutz" value="Ja, zugestimmt" required
+              style="margin-top:3px; flex-shrink:0; accent-color:var(--aurora);">
+            <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn">Nachricht senden</button>
+      </form>
+
+      <div id="formOk" style="display:none; color:var(--aurora); padding:0.5rem 0;">Danke – deine Nachricht ist angekommen. Wir melden uns in Kürze bei dir.</div>
+      <div id="formErr" style="display:none; color:#d98a75; padding:0.5rem 0;">Da ist etwas schiefgelaufen. Schreib uns gern direkt an <a href="mailto:mike@nordic-awareness.com">mike@nordic-awareness.com</a>.</div>
+    </div>
+
+    <p style="max-width:640px; margin:2.5rem auto 0; font-size:0.78rem; line-height:1.65; color:var(--muted);">
+      Dein Wunschalter ist ein Bild, kein Versprechen, und die sechs Hebel stehen ohne Rangfolge nebeneinander – sie wirken zusammen. Diese Seite ersetzt keine medizinische Beratung und stellt keine Diagnose. Halten körperliche Beschwerden an, gehört das ärztlich abgeklärt.
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <ul class="footer-links">
+      <li><a href="das-system.html">Das System</a></li>
+      <li><a href="buch.html">Das Buch</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="ueber-uns.html">Über mich</a></li>
+      <li><a href="heimdall.html">Heimdall</a></li>
+      <li><a href="thor.html">Thor</a></li>
+      <li><a href="freyja.html">Freyja</a></li>
+      <li><a href="odin.html">Odin</a></li>
+      <li><a href="der-spiegel.html">Der Spiegel</a></li>
+      <li><a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a></li>
+      <li><a href="wissen.html">Wissen</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="orientierungswerte.html">Orientierungswerte</a></li>
+      <li><a href="gesundheitsspanne.html">Gesundheitsspanne</a></li>
+      <li><a href="glossar.html">Glossar</a></li>
+      <li><a href="vision.html">Vision &amp; Strategie</a></li>
+      <li><a href="customer-journey.html">Wie Veränderung verläuft</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p class="footer-copy">&copy; 2026 Nordic Awareness &mdash; Nadine Rau u. Mike Trepte GbR</p>
+    <p class="footer-legal">Nordic Awareness ist ein privates Herzensprojekt — kein kommerzielles Angebot. Beruflich: <a href="https://leadership-masters.info" style="color:var(--aurora);">Leadership Masters</a>.</p>
+    <p class="footer-legal">Verwendete Bilder stammen aus eigenen oder lizenzierten Quellen.</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('navMobile').classList.toggle('open');
+  });
+
+  (function(){
+    // ── Zustand ──────────────────────────────────────────────────
+    let wunsch = 90;      // Zielalter
+    let jetzt  = 40;      // aktuelles Alter
+    let grenze = 78;      // Alter, bis zu dem die Jahre hell sind
+    let touched = false;
+
+    const MIN_ABSTAND = 5; // Wunschalter mind. 5 Jahre über jetzt
+
+    // ── Elemente ─────────────────────────────────────────────────
+    const wunschInput = document.getElementById('wunschInput');
+    const jetztInput  = document.getElementById('jetztInput');
+    const wunschVal = document.getElementById('wunschVal');
+    const jetztVal  = document.getElementById('jetztVal');
+    const fragen = document.getElementById('fragen');
+    const summary = document.getElementById('fragenSummary');
+    const spanne = document.getElementById('spanne');
+
+    const bar = document.getElementById('bar');
+    const handle = document.getElementById('handle');
+    const segL = document.getElementById('segLived');
+    const segV = document.getElementById('segVital');
+    const segQ = document.getElementById('segQuiet');
+    const livedNum = document.getElementById('livedNum');
+    const vitalNum = document.getElementById('vitalNum');
+    const quietNum = document.getElementById('quietNum');
+    const hint = document.getElementById('hint');
+    const fills = Array.prototype.slice.call(document.querySelectorAll('.lever .fill'));
+    const names = Array.prototype.slice.call(document.querySelectorAll('.lever .name'));
+
+    // ── Fragen-Logik ─────────────────────────────────────────────
+    function syncFragen(){
+      wunsch = parseInt(wunschInput.value, 10);
+      jetzt  = parseInt(jetztInput.value, 10);
+      if (jetzt > wunsch - MIN_ABSTAND){
+        wunsch = Math.min(110, jetzt + MIN_ABSTAND);
+        wunschInput.value = wunsch;
+      }
+      wunschVal.textContent = wunsch;
+      jetztVal.textContent = jetzt;
+    }
+    wunschInput.addEventListener('input', syncFragen);
+    jetztInput.addEventListener('input', syncFragen);
+
+    document.getElementById('startBtn').addEventListener('click', function(){
+      syncFragen();
+      // Startgrenze: drei Viertel der verbleibenden Jahre hell
+      grenze = jetzt + (wunsch - jetzt) * 0.75;
+      fragen.style.display = 'none';
+      summary.style.display = 'block';
+      document.getElementById('sumWunsch').textContent = wunsch;
+      document.getElementById('sumJetzt').textContent = jetzt;
+      document.getElementById('targetLbl').textContent = wunsch;
+      handle.setAttribute('aria-valuemin', jetzt);
+      handle.setAttribute('aria-valuemax', wunsch);
+      spanne.classList.add('sichtbar');
+      render();
+      spanne.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    document.getElementById('aendernLink').addEventListener('click', function(){
+      summary.style.display = 'none';
+      spanne.classList.remove('sichtbar');
+      fragen.style.display = 'block';
+      fragen.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    // ── Balken-Logik (alles in Alters-Einheiten) ─────────────────
+    function pctOf(alter){ return alter / wunsch * 100; }
+
+    function render(){
+      const livedPct = pctOf(jetzt);
+      const grenzPct = pctOf(grenze);
+      segL.style.width = livedPct + '%';
+      segV.style.left  = livedPct + '%';
+      segV.style.width = (grenzPct - livedPct) + '%';
+      segQ.style.width = (100 - grenzPct) + '%';
+      handle.style.left = grenzPct + '%';
+
+      const hell  = Math.round(grenze - jetzt);
+      const krank = (wunsch - jetzt) - hell;
+      livedNum.textContent = jetzt;
+      vitalNum.textContent = hell;
+      quietNum.textContent = krank;
+      document.getElementById('noteRest').textContent = wunsch - jetzt;
+      document.getElementById('noteHell').textContent = hell;
+
+      handle.setAttribute('aria-valuenow', Math.round(grenze));
+      handle.setAttribute('aria-valuetext', Math.round(grenze) + ' Jahre — bis hierher gesund');
+
+      // Hebel-Intensität: Anteil heller Jahre an den verbleibenden
+      const intensity = (grenze - jetzt) / (wunsch - jetzt);
+      const w = Math.round(8 + intensity * 92);
+      const op = (0.4 + intensity * 0.6).toFixed(2);
+      for (let i = 0; i < fills.length; i++){ fills[i].style.width = w + '%'; }
+      for (let j = 0; j < names.length; j++){ names[j].style.opacity = op; }
+    }
+
+    function fadeHint(){ if(touched) return; touched = true; hint.style.opacity = '0'; }
+
+    function setFromClientX(clientX){
+      const r = bar.getBoundingClientRect();
+      let alter = (clientX - r.left) / r.width * wunsch;
+      alter = Math.max(jetzt + 1, Math.min(wunsch - 1, alter));
+      grenze = alter; render();
+    }
+
+    let dragging = false;
+    function down(e){
+      dragging = true; fadeHint();
+      handle.setPointerCapture && e.pointerId!=null && handle.setPointerCapture(e.pointerId);
+      if(e.target !== handle && !handle.contains(e.target)){ setFromClientX(e.clientX); }
+      e.preventDefault();
+    }
+    function move(e){ if(!dragging) return; setFromClientX(e.clientX); }
+    function up(){ dragging = false; }
+
+    bar.addEventListener('pointerdown', down);
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+
+    handle.addEventListener('keydown', function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowUp'){ grenze=Math.min(wunsch-1,grenze+1); fadeHint(); render(); e.preventDefault(); }
+      if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ grenze=Math.max(jetzt+1,grenze-1); fadeHint(); render(); e.preventDefault(); }
+      if(e.key==='Home'){ grenze=jetzt+1; fadeHint(); render(); }
+      if(e.key==='End'){ grenze=wunsch-1; fadeHint(); render(); }
+    });
+
+    // ── Hebel: anklickbare Erklärungen ───────────────────────────
+    const LEVERS = {
+      bewegung:{
+        titel:"Bewegung",
+        was:"Nicht Sport, sondern Benutzung. Der Körper baut ab, was er nicht braucht – und ab dem dreißigsten Lebensjahr schwindet Muskelmasse leise, Jahr für Jahr.",
+        warum:"Arbeitende Muskeln sind eine körpereigene Apotheke: Sie schütten Botenstoffe aus, die auf Stoffwechsel, Gehirn und Stimmung wirken. Muskel ist nicht Optik – Muskel ist die Frage, ob du mit achtzig noch allein vom Sofa kommst.",
+        impuls:"Heute einmal die Treppe statt des Aufzugs. Mehr ist es nicht.",
+        href:"myokine-wissen.html",
+        linktext:"Tiefer dazu: die körpereigene Apotheke →"
+      },
+      schlaf:{
+        titel:"Schlaf",
+        was:"Die Werkstatt der Nacht. Während du schläfst, räumt das Gehirn auf, sortiert Erlebtes und repariert den Körper.",
+        warum:"Zu wenig oder zu unruhiger Schlaf trifft fast alles: Konzentration, Stimmung, Immunsystem, Appetit. Und man schläft nicht aus der Anspannung heraus ein – man gleitet aus der Entspannung hinein.",
+        impuls:"Heute das Handy ein bis zwei Stunden vor dem Schlaf aus der Hand legen.",
+        href:"nott-wissen.html",
+        linktext:"Tiefer dazu: warum die Nacht zählt →"
+      },
+      ernaehrung:{
+        titel:"Ernährung",
+        was:"Man ist, was man isst. Jede Zelle, jeder Muskel, jeder Botenstoff wird aus dem gebaut, was du zuführst.",
+        warum:"Es braucht kein Dogma. Es braucht eher das Greifbare: genug Eiweiß als Baumaterial, viel Wasser, und weniger von dem, was stark verarbeitet und stark gezuckert ist.",
+        impuls:"Heute einmal ein Glas Wasser statt des süßen Getränks.",
+        href:"ernaehrung-wissen.html",
+        linktext:"Tiefer dazu: du wirst, was du isst →"
+      },
+      verbundenheit:{
+        titel:"Verbundenheit",
+        was:"Beziehungen sind keine Kür. Soziale Nähe wirkt messbar auf Gesundheit, Stressresistenz und Lebenserwartung – stärker, als die meisten denken.",
+        warum:"Nicht jede Verbindung nährt. Manche kosten mehr, als sie geben. Der erste Schritt ist, ehrlich zu merken, wie du dich nach einer Begegnung fühlst – leichter oder leerer.",
+        impuls:"Heute eine Person anrufen oder anschreiben, die dir guttut.",
+        href:"freyja-wissen.html",
+        linktext:"Tiefer dazu: warum Verbindung unter die Haut geht →"
+      },
+      stille:{
+        titel:"Stille & Erholung",
+        was:"Erholung ist nicht das Fehlen von Aufgaben – sie ist eine Fähigkeit. Und die kann leiser werden, ohne dass man es merkt.",
+        warum:"Wenn das System nie ganz herunterfährt, sammelt sich die Last still an, bis Anspannung sich normal anfühlt. Entscheidend ist nicht, wie viel du trägst, sondern ob du wieder in die Ruhe zurückfindest.",
+        impuls:"Einmal heute drei Minuten lang bewusst nichts tun.",
+        href:"allostase-wissen.html",
+        linktext:"Tiefer dazu: Allostase – die stille Last →"
+      },
+      reiz:{
+        titel:"Reiz & Reaktion",
+        was:"Zwischen dem, was passiert, und dem, was du tust, liegt ein Raum. Klein, oft übersprungen – und doch der Ort, an dem sich alles entscheidet.",
+        warum:"Vieles läuft automatisch ab: ein Reiz, eine vertraute Reaktion. Diesen Moment zu bemerken, ist der erste Schritt von der Gewohnheit zur Wahl. Genau das ist der Kern hinter allen anderen Hebeln.",
+        impuls:"Einmal heute, bevor du antwortest, einen Atemzug lang innehalten.",
+        href:"heimdall.html",
+        linktext:"Tiefer dazu: der Raum dazwischen →"
+      }
+    };
+
+    const panel = document.getElementById('leverPanel');
+    const leverBtns = Array.prototype.slice.call(document.querySelectorAll('.lever'));
+    let openKey = null;
+
+    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+    function openLever(key){
+      const d = LEVERS[key];
+      if(!d) return;
+      panel.innerHTML =
+        '<h3 style="margin-bottom:0.75rem;">'+esc(d.titel)+'</h3>'+
+        '<p style="color:var(--text);">'+esc(d.was)+'</p>'+
+        '<p style="color:var(--text);">'+esc(d.warum)+'</p>'+
+        '<p class="impuls">'+esc(d.impuls)+'</p>'+
+        '<p style="margin-bottom:0;"><a href="'+d.href+'" style="font-size:0.85rem;">'+esc(d.linktext)+'</a></p>';
+      panel.classList.add('open');
+      openKey = key;
+      leverBtns.forEach(function(b){ b.setAttribute('aria-expanded', b.dataset.key===key ? 'true':'false'); });
+      panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+    function closeLever(){
+      panel.classList.remove('open');
+      panel.innerHTML = '';
+      openKey = null;
+      leverBtns.forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+    }
+
+    leverBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        const key = b.dataset.key;
+        if(openKey === key){ closeLever(); } else { openLever(key); }
+      });
+    });
+
+    // ── Formular ─────────────────────────────────────────────
+    const form = document.getElementById('ghForm');
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      const btn = form.querySelector('button[type=submit]');
+      const orig = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      document.getElementById('zeitstempel').value = new Date().toISOString().slice(0,19);
+      try{
+        await fetch(form.dataset.webhook, { method:'POST', body:new FormData(form), mode:'no-cors' });
+        form.style.display = 'none';
+        document.getElementById('formOk').style.display = 'block';
+        document.getElementById('formOk').scrollIntoView({behavior:'smooth', block:'center'});
+      }catch(err){
+        btn.disabled = false; btn.textContent = orig;
+        document.getElementById('formErr').style.display = 'block';
+      }
+    });
+  })();
+</script>
+</body>
+</html>

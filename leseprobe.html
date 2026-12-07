@@ -1,790 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leseprobe – Greifen | Nordic Awareness · Mike Trepte</title>
-  <meta name="description" content="Leseprobe aus Nordic Awareness – Zwischen Reiz und Reaktion. Kapitel 1: Greifen. Von Mike Trepte." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leseprobe — Die Brücke zwischen Reiz und Reaktion | Nordic Awareness</title>
+  <meta name="description" content="Drei Auszüge aus dem Buch: die Banane in der Kokosnuss, die Landkarte, die nicht das Gebiet ist, und der Archivar, dessen Archiv gestern endet.">
+  <link rel="canonical" href="https://nordic-awareness.com/leseprobe">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nordic-awareness.com/leseprobe">
+  <meta property="og:title" content="Leseprobe — Die Brücke zwischen Reiz und Reaktion | Nordic Awareness">
+  <meta property="og:description" content="Drei Auszüge aus dem Buch über die Pause zwischen Reiz und Reaktion — für Menschen, die nicht meditieren wollen.">
+  <meta property="og:site_name" content="Nordic Awareness">
+  <meta property="og:locale" content="de_DE">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Source+Sans+3:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg1: #0a0e1a;
-      --bg2: #0d1f2d;
-      --bg3: #070b14;
-      --text: #c8d8e8;
-      --white: #ffffff;
-      --accent: #4fc3a1;
-      --accent2: #3ddbd9;
-      --accent3: #5ba8d4;
-      --muted: #8a9eb0;
-      --card-bg: rgba(13,31,45,0.95);
-      --card-border: rgba(79,195,161,0.18);
-      --font-body: 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      --font-serif: 'Cormorant Garamond', Georgia, Times, serif;
-    }
-
-    html { scroll-behavior: smooth; background: var(--bg1); }
-
-    body {
-      background-color: var(--bg1);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-weight: 300;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      line-height: 1.7;
-    }
-
-    /* ── NAV ── */
-    nav.topnav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1.5rem;
-      background: rgba(7,11,20,0.97);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(79,195,161,0.12);
-    }
-
-    nav.topnav a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: rgba(255,255,255,0.55);
-      text-decoration: none;
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.68rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      transition: color 0.3s;
-    }
-    nav.topnav a:hover { color: var(--accent); }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-    .nav-brand span {
-      font-family: var(--font-body);
-      font-size: 0.6rem;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: rgba(79,195,161,0.55);
-    }
-    .nav-star {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(79,195,161,0.5));
-      animation: starPulse 4s ease-in-out infinite;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      background-color: var(--bg1);
-      padding: 9rem 1.5rem 4rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-glow {
-      position: absolute;
-      top: -5%; left: -5%;
-      width: 60%; height: 60%;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(79,195,161,0.12) 0%, transparent 70%);
-      filter: blur(55px);
-      pointer-events: none;
-    }
-    .hero-fade {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 120px;
-      background: linear-gradient(180deg, transparent, var(--bg1));
-      pointer-events: none;
-    }
-    .hero-inner {
-      max-width: 44rem;
-      margin: 0 auto;
-      position: relative;
-    }
-    .hero-label {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.62rem;
-      letter-spacing: 0.42em;
-      text-transform: uppercase;
-      color: rgba(79,195,161,0.65);
-      margin-bottom: 1.8rem;
-    }
-    .hero-star-img {
-      width: 52px; height: 52px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 16px rgba(79,195,161,0.6));
-      margin: 0 auto 1.5rem;
-      display: block;
-      animation: starPulse 4s ease-in-out infinite;
-    }
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-weight: 300;
-      font-size: clamp(2.8rem, 8vw, 5.5rem);
-      color: var(--white);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.9rem;
-    }
-    .hero-chapter {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.72rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: rgba(79,195,161,0.65);
-      margin-bottom: 1.4rem;
-    }
-    .hero-sub {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 1.08rem;
-      color: var(--muted);
-      line-height: 1.72;
-      max-width: 34rem;
-      margin: 0 auto;
-    }
-    .hero-meta {
-      margin-top: 2.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1rem;
-    }
-    .hero-meta-line {
-      height: 1px; width: 2.5rem;
-      background: rgba(79,195,161,0.28);
-    }
-    .hero-meta span {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.58rem;
-      letter-spacing: 0.36em;
-      text-transform: uppercase;
-      color: rgba(168,184,200,0.45);
-    }
-
-    /* ── SECTIONS ── */
-    .section-prologue {
-      background-color: var(--bg1);
-      padding: 3rem 1.5rem 4rem;
-    }
-    .section-chapter {
-      background-color: var(--bg2);
-      padding: 4rem 1.5rem;
-    }
-    .section-closing {
-      background-color: var(--bg3);
-      padding: 5rem 1.5rem 4rem;
-    }
-
-    .content-wrap {
-      max-width: 42rem;
-      margin: 0 auto;
-    }
-    .content-wrap-narrow {
-      max-width: 36rem;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    /* ── CARD ── */
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      padding: clamp(1.5rem, 4vw, 2.5rem);
-      position: relative;
-    }
-    .card-top-line {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(79,195,161,0.55), transparent);
-    }
-    .card-label {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.58rem;
-      letter-spacing: 0.42em;
-      text-transform: uppercase;
-      color: rgba(79,195,161,0.65);
-      margin-bottom: 1.2rem;
-    }
-
-    /* ── TYPOGRAPHY ── */
-    .prose-p {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 1.05rem;
-      line-height: 1.9;
-      color: var(--text);
-      margin: 0;
-    }
-    .prose-p + .prose-p { margin-top: 1.1rem; }
-
-    .pull-quote {
-      border-left: 2px solid rgba(79,195,161,0.45);
-      padding-left: 1.5rem;
-      margin: 1.2rem 0;
-    }
-    .pull-quote p {
-      font-family: var(--font-serif);
-      font-weight: 300;
-      font-size: clamp(1.3rem, 3vw, 1.72rem);
-      line-height: 1.42;
-      color: var(--white);
-      margin: 0;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0.5rem 0;
-      margin: 0.5rem 0;
-    }
-    .divider-line {
-      flex: 1;
-      height: 1px;
-      background: rgba(79,195,161,0.18);
-    }
-    .divider-dots {
-      color: rgba(79,195,161,0.42);
-      font-size: 0.58rem;
-      letter-spacing: 0.5em;
-    }
-
-    .accent-word {
-      color: var(--accent);
-      font-weight: 400;
-    }
-    .accent2-word { color: var(--accent2); font-weight: 400; }
-    .accent3-word { color: var(--accent3); font-weight: 400; }
-
-    .box-block {
-      background: rgba(10,20,35,0.95);
-      border: 1px solid rgba(79,195,161,0.22);
-      padding: clamp(1.2rem, 4vw, 2rem);
-      margin: 0.4rem 0;
-    }
-    .box-block-label {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.58rem;
-      letter-spacing: 0.36em;
-      text-transform: uppercase;
-      color: rgba(79,195,161,0.72);
-      margin-bottom: 0.9rem;
-    }
-    .box-note {
-      margin-top: 1.1rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid rgba(79,195,161,0.14);
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.88rem;
-      color: rgba(79,195,161,0.85);
-      line-height: 1.72;
-    }
-
-    .highlight-block {
-      text-align: center;
-      padding: 1.5rem 0;
-    }
-    .highlight-block .hl1 {
-      font-family: var(--font-serif);
-      font-weight: 300;
-      font-size: 1.8rem;
-      color: var(--accent);
-      margin: 0;
-    }
-    .highlight-block .hl2 {
-      font-family: var(--font-serif);
-      font-weight: 300;
-      font-size: 1.5rem;
-      color: var(--white);
-      margin: 0.35rem 0 0;
-    }
-    .highlight-block .hl-note {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin: 0.7rem 0 0;
-    }
-
-    /* ── CHAPTER FLOW ── */
-    .chapter-flow {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    /* ── PROLOGUE LINES ── */
-    .prologue-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 0.88rem;
-    }
-    .prologue-lines p {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 1rem;
-      line-height: 1.88;
-      color: rgba(220,235,248,0.92);
-      margin: 0;
-    }
-
-    /* ── CLOSING ── */
-    .closing-card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      padding: clamp(1.5rem, 5vw, 2.5rem);
-      margin-bottom: 2.5rem;
-      position: relative;
-      text-align: left;
-    }
-    .reflection-text {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.95rem;
-      color: var(--text);
-      line-height: 1.78;
-      margin: 0;
-    }
-    .reflection-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.82rem;
-    }
-    .closing-question {
-      font-family: var(--font-serif);
-      font-weight: 300;
-      font-size: clamp(1.3rem, 3vw, 1.72rem);
-      color: var(--white);
-      line-height: 1.42;
-      margin-bottom: 2.2rem;
-    }
-    .closing-question span { color: var(--accent); }
-
-    /* ── PDF BUTTON ── */
-    .pdf-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.88rem 2rem;
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.68rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--white);
-      text-decoration: none;
-      border: 1px solid rgba(79,195,161,0.48);
-      background: transparent;
-      transition: all 0.35s ease;
-    }
-    .pdf-btn:hover {
-      border-color: var(--accent);
-      background: rgba(79,195,161,0.08);
-    }
-    .pdf-note {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.58rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.18);
-      margin-top: 0.7rem;
-    }
-
-    /* ── HOME BUTTON ── */
-    .home-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 1.8rem;
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.68rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
-      border: 1px solid rgba(79,195,161,0.28);
-      background: transparent;
-      transition: all 0.35s ease;
-      margin-top: 1.5rem;
-    }
-    .home-btn:hover {
-      color: var(--accent);
-      border-color: rgba(79,195,161,0.7);
-      background: rgba(79,195,161,0.05);
-    }
-
-    /* ── FOOTER ── */
-    footer.site-footer {
-      background: var(--bg3);
-      border-top: 1px solid rgba(255,255,255,0.05);
-      padding: 3rem 1.5rem 2.5rem;
-      text-align: center;
-    }
-    .footer-runes {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.65rem;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: rgba(79,195,161,0.35);
-    }
-    .footer-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 1.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      font-family: var(--font-body);
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(168,184,200,0.5);
-    }
-    .footer-bottom a {
-      color: rgba(168,184,200,0.5);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    .footer-bottom a:hover { color: var(--accent); }
-
-    /* ── ANIMATIONS ── */
-    @keyframes starPulse {
-      0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 8px rgba(79,195,161,0.45)); }
-      50% { opacity: 1; filter: drop-shadow(0 0 18px rgba(79,195,161,0.75)); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nav-star, .hero-star-img { animation: none; }
-    }
-
-    @media (max-width: 600px) {
-      .hero { padding: 7rem 1rem 3rem; }
-      .section-prologue, .section-chapter, .section-closing { padding-left: 1rem; padding-right: 1rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Source+Sans+3:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Leseprobe — Die Brücke zwischen Reiz und Reaktion","url":"https://nordic-awareness.com/leseprobe","description":"Drei Auszüge aus dem Buch über die Pause zwischen Reiz und Reaktion.","mainEntity":{"@type":"Book","name":"Die Brücke zwischen Reiz und Reaktion","alternateName":"Wie du aufhörst, dich selbst zu verwechseln","description":"Wie du aufhörst, dich selbst zu verwechseln — für Menschen, die nicht meditieren wollen.","author":{"@type":"Person","name":"Mike Trepte"},"inLanguage":"de","publisher":{"@type":"Organization","name":"Nordic Awareness","url":"https://nordic-awareness.com"},"url":"https://nordic-awareness.com/buch","workExample":{"@type":"Book","bookFormat":"https://schema.org/EBook","potentialAction":{"@type":"ReadAction","target":"https://nordic-awareness.com/leseprobe"}}}}
+  </script>
 </head>
 <body>
 
-<!-- ── NAV ── -->
-<nav class="topnav">
-  <a href="/">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M19 12H5M12 5l-7 7 7 7"/>
-    </svg>
-    Zur Hauptseite
-  </a>
-  <div class="nav-brand">
-    <img
-      class="nav-star"
-      src="https://raw.githubusercontent.com/mike3011/Bilder/refs/heads/main/wei%C3%9Fer_Nordstern_Logo_Nordic_Awareness.png"
-      alt="Nordstern"
-    />
-    <span>Nordic Awareness</span>
+<!-- ── NAVIGATION ──────────────────────────────────────────────── -->
+<nav id="nav" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-wrap"><img src="logo.png" alt="Nordic Awareness Nordstern"></span>
+      Nordic Awareness
+    </a>
+    <ul class="nav-links">
+      <li><a href="das-system.html">Das System</a></li>
+      <li><a href="buch.html">Das Buch</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="der-spiegel.html">Der Spiegel</a></li>
+      <li><a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a></li>
+      <li><a href="ueber-uns.html">Über mich</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="das-system.html">Das System</a>
+    <a href="buch.html">Das Buch</a>
+    <a href="angebote.html">Angebote</a>
+    <a href="der-spiegel.html">Der Spiegel</a>
+    <a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a>
+    <a href="ueber-uns.html">Über mich</a>
+    <a href="kontakt.html">Kontakt</a>
   </div>
 </nav>
 
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-fade"></div>
-  <div class="hero-inner">
-    <p class="hero-label">Nordic Awareness · Leseprobe</p>
-    <img
-      class="hero-star-img"
-      src="https://raw.githubusercontent.com/mike3011/Bilder/refs/heads/main/wei%C3%9Fer_Nordstern_Logo_Nordic_Awareness.png"
-      alt="Nordstern"
-    />
-    <h1>Greifen.</h1>
-    <p class="hero-chapter">Kapitel 1 · Nordic Awareness — Zwischen Reiz und Reaktion</p>
-    <p class="hero-sub">Was passiert in dem Moment — bevor wir reagieren?</p>
-    <div class="hero-meta">
-      <div class="hero-meta-line"></div>
-      <span>Mike Trepte · März 2026</span>
-      <div class="hero-meta-line"></div>
+<!-- ── PAGE HERO ────────────────────────────────────────────────── -->
+<section class="page-hero text-center" style="padding-top: 7rem; padding-bottom: 3rem;">
+  <div class="container-sm">
+    <span class="label">Leseprobe</span>
+    <h1 class="mb-md">Drei Auszüge.</h1>
+    <p style="font-family: var(--font-display); font-style: italic; font-size: 1.4rem; color: var(--white);">Kein Klappentext. Einfach lesen — und schauen, was es mit dir macht.</p>
+  </div>
+</section>
+
+<!-- ── AUSZUG 1: DIE BANANE ─────────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+    <div class="card mb-lg">
+      <span class="label">Aus Kapitel 1 — Greifen</span>
+      <h2 class="mb-md">Die Banane in der Kokosnuss</h2>
+      <p>Vielleicht kennst du diese Geschichte.</p>
+      <p>Eine alte Fangmethode aus Teilen Asiens und Afrikas: Man nimmt eine Kokosnuss. Bohrt ein Loch hinein, gerade groß genug für eine Affenhand. Und legt eine Banane hinein.</p>
+      <p>Der Affe kommt. Greift hinein. Umschließt die Banane mit der Faust.</p>
+      <p>Und kann die Hand nicht mehr herausziehen. Nicht wegen des Lochs. Sondern wegen der Faust. Wegen des Festhaltens.</p>
+      <p>Er könnte loslassen. Die Banane loslassen, die Hand herausziehen, frei sein.</p>
+      <p>Er tut es nicht.</p>
+      <p>Wir lachen über den Affen.</p>
+      <p>Und erkennen uns.</p>
+      <p class="border-left opacity-60" style="font-style: italic; margin-top: 1.5rem;">Was hältst du gerade fest? Nicht rhetorisch. Was ist deine Banane?</p>
     </div>
   </div>
 </section>
 
-<!-- ── PROLOGUE ── -->
-<section class="section-prologue">
-  <div class="content-wrap">
-    <div class="card">
-      <div class="card-top-line"></div>
-      <p class="card-label">14. März 2026 · Tromsø · 20:30 Uhr</p>
-      <div class="prologue-lines">
-        <p>Meine Frau und ich sitzen auf einer Bank an der Südspitze der Insel. Sonst niemand. Ein paar hundert Meter entfernt: Kameras, Handys, Selfies vor den Nordlichtern. Wir hatten uns bewusst abseits gesetzt.</p>
-        <p>Dann kamen die Lichter.</p>
-        <p>Zuerst ein Schleier. Dann ein Band. Ruhig, fast schwerelos. Grün, mit einem Ton, der sich nicht genau beschreiben lässt.</p>
-        <p>Ich habe nicht fotografiert. Nicht bewertet. Einfach zugeschaut.</p>
-        <p>Irgendwann waren die Gedanken weg. Nicht plötzlich. Eher so, als hätten sie ihre Bedeutung verloren.</p>
-        <p>Was blieb, war eine Stille, die ich so nicht kannte.</p>
-      </div>
+<!-- ── AUSZUG 2: DIE LANDKARTE ──────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+    <div class="card mb-lg">
+      <span class="label">Aus Kapitel 2 — Heimdall schläft nie</span>
+      <h2 class="mb-md">Könnte die Sechs auch eine Neun sein?</h2>
+      <p>Es gibt einen Satz, den ich irgendwann in einer Ausbildung gehört habe. Ich habe genickt. Ich habe ihn abgelegt. Ich habe ihn jahrelang kognitiv verstanden — und gleichzeitig innerlich abgewehrt.</p>
+      <p style="font-style: italic;">Die Landkarte ist nicht das Gebiet.</p>
+      <p>Was das bedeutet: Du siehst die Realität nicht direkt. Du siehst das, was dein Gehirn aus deiner gesamten Vergangenheit gebaut hat — aus deinen Prägungen, deinen Erlebnissen, deinen Wunden, deinen Gewohnheiten. Das ist deine Karte. Und diese Karte liegt über allem, was du wahrnimmst.</p>
+      <p>Wenn ich das in Seminaren vorstelle, passiert meistens dasselbe: Stille. Und dann, leise oder laut, der Gedanke — <em>bei mir ist das anders. Ich sehe die Dinge, wie sie sind.</em></p>
+      <p>Ich kenne diesen Gedanken. Ich hatte ihn selbst.</p>
+      <p>Stell dir zwei Menschen vor, die sich gegenüberstehen. Zwischen ihnen liegt eine Zahl auf dem Boden. Der eine sieht eine Sechs. Der andere sieht eine Neun. Beide haben recht. Beide sehen dasselbe Ding — und sehen etwas völlig anderes.</p>
+      <p>Keiner lügt. Keiner irrt sich. Jeder schaut von seinem Platz aus.</p>
+      <p class="border-left opacity-60" style="font-style: italic; margin-top: 1.5rem;">Das ist der erste Schritt zwischen Reiz und Reaktion. Nicht denken. Nicht fühlen. Nur: kurz heraustreten. Und fragen — könnte die Sechs, die ich gerade sehe, auch eine Neun sein?</p>
     </div>
   </div>
 </section>
 
-<!-- ── CHAPTER ── -->
-<section class="section-chapter">
-  <div class="content-wrap">
-    <div class="chapter-flow">
-
-      <p class="prose-p">Ich liebe Schimpansen. Das klingt nach einer merkwürdigen Eröffnung für ein Kapitel über einen der grundlegendsten menschlichen Reflexe. Aber bleib kurz dabei.</p>
-
-      <p class="prose-p">Im Zoo passiert zur richtigen Zeit am richtigen Gehege etwas Bemerkenswertes. Die kleinen Racker ärgern ihre Eltern. Die Geschwister jagen sich. Einer hängt am Seil, ein anderer schaukelt sich an den Ästen hoch, ein dritter springt von Ast zu Ast, und keiner bleibt auch nur für eine Sekunde still.</p>
-
-      <p class="prose-p">Jeder Ast ist ein Anlaufpunkt. Und kein Affe bleibt.</p>
-
-      <p class="prose-p">Es gibt einen Begriff aus der Meditationslehre, der genau das beschreibt: <span class="accent-word">Monkey Mind</span>. Das Gehirn. Unruhig. Sprunghaft. Von Gedanke zu Gedanke, von Ast zu Ast, ohne Pause.</p>
-
-      <p class="prose-p">Stell dir vor, du sitzt am Rand eines Waldes. In diesem Wald tummeln sich Affen, Dutzende von ihnen. Jeder Affe ist ein Gedanke. Manche springen schnell, manche langsam. Manche schreien, manche sitzen kurz still. Aber keiner bleibt wirklich.</p>
-
-      <div class="pull-quote"><p>Und der Wald — das bist du.</p></div>
-
-      <p class="prose-p">Das Ziel der Meditation wäre es, dass die Affen zur Ruhe kommen. Nicht, dass du sie vertreibst. Nicht, dass du sie einsperrst. Sondern dass sie zur Ruhe finden. Und du dann, in dieser Stille, den Wald in seiner Gänze wahrnehmen kannst. Das Licht zwischen den Blättern. Den Boden unter dir. Den Himmel oben.</p>
-
-      <p class="prose-p">Das klingt schön. Und wer sich einmal ernsthaft damit beschäftigt hat, kennt den nächsten Satz bereits:</p>
-
-      <div class="pull-quote"><p>So einfach ist es nicht.</p></div>
-
-      <p class="prose-p">Seit 2018 sitze ich auf einem Meditationskissen. Jeden Morgen. Gut gemeint. Diszipliniert. Mit allen Techniken, die Bücher, Kurse und Apps anbieten. Und die Affen? Die schrien lauter als je zuvor. Was kaufst du heute noch ein? Hast du die Nachricht beantwortet? Was ist mit dem Termin nächste Woche? Wann rufst du zurück? Hast du genug gemacht? Reicht das? Bist du genug?</p>
-
-      <p class="prose-p">Acht Jahre. Und dann, irgendwann, wurde klar, was das eigentliche Problem war. Es war nicht die Technik. Es war nicht das fehlende Talent. Es war das Greifen selbst. Das Festhalten an der Idee, dass Meditation so und nicht anders funktionieren muss. Die Erwartung als Falle.</p>
-
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-dots">· · ·</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <p class="prose-p">Die Banane in der Kokosnuss, wenn man so will. Vielleicht kennst du diese Geschichte. Eine alte Fangmethode aus Teilen Asiens und Afrikas: Man nimmt eine Kokosnuss. Bohrt ein Loch hinein, gerade groß genug für eine Affenhand. Und legt eine Banane hinein.</p>
-
-      <p class="prose-p">Der Affe kommt. Greift hinein. Umschließt die Banane mit der Faust. Und kann die Hand nicht mehr herausziehen. Nicht wegen des Lochs. Sondern wegen der Faust. Wegen des Festhaltens.</p>
-
-      <p class="prose-p">Er könnte loslassen. Die Banane loslassen, die Hand herausziehen, frei sein. Er tut es nicht.</p>
-
-      <div class="pull-quote"><p>Wir lachen über den Affen. Und erkennen uns.</p></div>
-
-      <div class="box-block">
-        <p class="box-block-label">Gedankenexperiment</p>
-        <p class="prose-p">Stell dir einmal vor, nur kurz als Gedankenexperiment, du hältst gerade eines der letzten Exemplare dieses Buches in den Händen. Keine weitere Auflage. Kein Nachdruck. Was auf den nächsten Seiten steht, wäre für dich verloren, wenn du es jetzt weglegen würdest.</p>
-        <p class="prose-p" style="margin-top:0.75rem">Spürst du es?</p>
-        <p class="prose-p" style="margin-top:0.75rem">Dieses leichte Zögern vielleicht. Eine kaum wahrnehmbare Enge. Ein kurzes: warte mal.</p>
-        <div class="box-note">Ich kann dich beruhigen: Das ist nicht das letzte Exemplar. Dein System, gebaut für die Savanne und nicht für Buchhandlungen, reagiert in Millisekunden. Nicht auf eine echte Bedrohung. Auf ein paar Worte auf einer Seite.</div>
-      </div>
-
-      <p class="prose-p">Das nennt sich <span class="accent-word">Fear of Missing Out</span>. FOMO. Die Angst, etwas zu verpassen. Sie treibt uns zu Veranstaltungen, die wir eigentlich nicht brauchen. Sie lässt uns Angebote kaufen, die wir nicht wollten, bis jemand das Wort <em>begrenzt</em> danebenschrieb. Sie ist schnell. Schneller als jeder Gedanke.</p>
-
-      <div class="pull-quote"><p>Was hältst du gerade fest?</p></div>
-
-      <p class="prose-p">Nicht rhetorisch. Was ist deine Banane? Vielleicht ist es ein Gedanke, den du immer wieder denkst. Eine Geschichte über dich, die du seit Jahren erzählst: Ich bin so. Das war schon immer so. So funktioniert das bei mir nun mal. Vielleicht ist es ein Bild von dir selbst — als Beschützer, als Versorger, als der Ruhige, als die Starke — das mehr Gewicht trägt als du.</p>
-
-      <p class="prose-p">Oder, das Paradoxeste von allem, vielleicht ist es die Idee, dass du endlich loslassen solltest. Ruhiger werden. Ankommen. Meditieren lernen. Das Greifen selbst ist das Problem. Nicht das Ziel.</p>
-
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-dots">· · ·</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <p class="prose-p">Der Psychologe Daniel Kahneman hat unser Denken in zwei Systeme aufgeteilt: ein schnelles und ein langsames. Das schnelle System reagiert automatisch, ohne zu fragen, ohne zu prüfen. Es greift, bevor das langsame auch nur die Frage stellen kann, ob Greifen gerade sinnvoll ist. Zwischen dem Reiz und deiner Reaktion liegt oft weniger als eine Sekunde.</p>
-
-      <p class="prose-p">Du entscheidest nicht bewusst, ob du greifst. Du stellst fest, dass du es bereits getan hast. Das ist kein Charakterfehler. Es ist Biologie. Und wer das einmal wirklich verstanden hat, hört auf, sich dafür zu verurteilen.</p>
-
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-dots">· · ·</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <p class="prose-p">Ich beobachte Greifen in seinen feineren Formen, oft in Führungskräfteseminaren. Menschen, die eine Führungsrolle nicht deshalb übernommen haben, weil sie führen wollen, sondern weil hinter der Rolle etwas anderes wartet. Der Firmenparkplatz. Der nächste Gehaltssprung. Der Titel auf der Visitenkarte. Und dahinter die nächste Sprosse, und die nächste.</p>
-
-      <p class="prose-p">Ich sage das ohne Urteil. Ich habe selbst diese Sprossen erklommen: Führungsausbildung bei der Bundeswehr, dann die Industrie, Projektleiter, Produktmanager, irgendwann der Schritt in die Selbständigkeit. Was ich dabei gelernt habe: Die Karriere, die trägt, entsteht nicht auf dem Rücken anderer. Sie entsteht durch andere.</p>
-
-      <div class="pull-quote"><p>Aber das Greifen nach Status — das ist dieselbe Kokosnuss. Nur in Anzug und Krawatte.</p></div>
-
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-dots">· · ·</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <p class="prose-p">Stell dir noch ein anderes Bild vor. Ein Mensch steht in einem reißenden Fluss. Das Wasser rauscht vorbei. Die Strömung ist stark. Und er hält sich an einem Baum fest, der aus dem Ufer ragt. Er klammert sich. Beide Hände. Knöchel weiß.</p>
-
-      <p class="prose-p">Er hält sich für klug. Festhalten ist der Instinkt: Wenn Gefahr ist, halte dich fest. Aber er ist nicht in Gefahr. Er ist in einem Fluss.</p>
-
-      <div class="pull-quote"><p>Und Flüsse sind dazu da, um getragen zu werden.</p></div>
-
-      <p class="prose-p">2007 haben wir, meine Frau und ich, unsere erste Buchhandlung übernommen. Die Buchhandlung unibuch in Kassel war der Anfang. Was wir nicht wussten: Die Konkurrenz schläft nicht. Diese Konkurrenz war Amazon. Der Fluss wurde schneller. Also haben wir gegriffen. Die nächste Buchhandlung. Die übernächste. Expansion. Kredite. Wachstum. Dreizehn Jahre lang. Ein leises Rauschen, das nie ganz aufhörte.</p>
-
-      <p class="prose-p">Festhalten. Beide Hände. Knöchel weiß.</p>
-
-      <div class="highlight-block">
-        <p class="hl1">Nach dreizehn Jahren war der Tag da.</p>
-        <p class="hl2">Schuldenfrei.</p>
-        <p class="hl-note">Kein Feuerwerk. Eher ein tiefes, stilles Ausatmen.</p>
-      </div>
-
-      <p class="prose-p">2021 haben wir die Buchhandlungen verkauft. Nicht weil wir mussten. Nicht weil wir als Unternehmer gescheitert waren. Wir haben aus einer Position der Stärke entschieden loszulassen. Was uns bewogen hat, war das Bedürfnis nach einer Freiheit, die ein Unternehmer schlicht nicht hat: Zeit. Freie Zeit. Raum zum Durchatmen.</p>
-
-      <div class="pull-quote"><p>Manchmal muss man greifen, um irgendwann nicht mehr greifen zu müssen. Das ist kein Widerspruch. Es ist Realität.</p></div>
-
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-dots">· · ·</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <p class="prose-p">In meiner Coachingausbildung hat unser Trainer einmal eine nackte Holzfigur hereingetragen. Ein Neugeborenes, geschnitzt aus hellem Holz. Wir durften Post-its drankleben. Alle Erwartungen, Attribute, Ansprüche, die das Leben an uns stellt. Du musst pünktlich sein. Du musst loyal sein. Du musst stark wirken. Du musst erfolgreich sein. Du musst dazugehören.</p>
-
-      <p class="prose-p">Schicht für Schicht. Erwartung für Erwartung. Bis das Baby kaum noch zu sehen war.</p>
-
-      <p class="prose-p">Darunter liegt noch immer das freie, neugierige, klare Wesen, das wir einmal waren. Das ist keine romantische Überhöhung. Das ist einfach wahr.</p>
-
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-dots">· · ·</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <div class="pull-quote"><p>Greifen ist nicht dein Fehler. Es ist älter als jede Gesellschaft, die je gebaut wurde.</p></div>
-
-      <p class="prose-p">Das Gehirn, das du heute trägst, ist im Wesentlichen dasselbe wie vor zehntausend Jahren. Es kennt Hunger. Es kennt Bedrohung. Es kennt Verlust. Und es kennt das Einzige, das in solchen Momenten helfen konnte: Greifen. Die Welt hat sich verändert. Das System dahinter nicht. Das macht das Greifen nicht falsch. Es macht es erklärbar.</p>
-
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-dots">· · ·</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <p class="prose-p">Du erinnerst dich vielleicht an die Nacht aus dem Prolog. Tromsø. März 2026. Die Südspitze der Insel. Die Nordlichter entstehen, wenn geladene Teilchen der Sonne auf die Atmosphäre unserer Erde treffen. Das ist Physik. Messbar. Real. Und trotzdem so weit außerhalb dessen, was der Verstand greifen kann, dass er irgendwann aufhört, es zu versuchen.</p>
-
-      <div class="pull-quote"><p>Und genau dort, wo der Verstand aufhört zu greifen, entsteht Stille.</p></div>
-
-      <p class="prose-p">In dieser Nacht hat die äußere Natur etwas in der inneren Natur berührt. Das Große draußen — das Wasser, das Licht, die Kälte, die Weite — hat das Kleine drinnen gefunden. Und das Kleine drinnen wurde ruhig.</p>
-
-      <p class="prose-p">Körperlich war etwas, das ich seit Jahren mit mir getragen hatte, leichter. Nicht weg. Aber leichter. Weniger Gewicht auf den Schultern. Das Herz: Ich trage eine alte Metapher in mir. Mein Herz als Burg. In dieser Nacht am Fjord waren die Mauern ein Stück niedriger. Das Tor stand einen Spalt weit auf.</p>
-
-      <p class="prose-p">Und der Verstand: keine Wolken mehr. Nur Himmel. Die Affen im Wald fanden zur Ruhe. Nicht durch Kampf oder Technik. Weil kein Ast mehr nötig war.</p>
-
-      <div class="divider">
-        <div class="divider-line"></div>
-        <span class="divider-dots">· · ·</span>
-        <div class="divider-line"></div>
-      </div>
-
-      <p class="prose-p">Loslassen. Das Gegenteil von Greifen. Und es klingt einfacher, als es ist. Weil Loslassen in unserer Sprache wie eine Handlung klingt. Als wäre da eine Faust, und du öffnest sie einfach.</p>
-
-      <p class="prose-p">Aber Kahneman weiß es besser. Menschen empfinden Verlust stärker als Gewinn — nicht ein bisschen stärker, sondern deutlich stärker. Was das für den Affen bedeutet: Der Gedanke, die Banane zu verlieren, wiegt emotional schwerer als der Gedanke, die Freiheit zu gewinnen. Auch wenn die Freiheit objektiv wertvoller ist. Auch wenn er das, in einem tieferen Teil von sich, längst weiß.</p>
-
-      <div class="pull-quote"><p>Loslassen ist kein Tun. Es ist ein Aufhören.</p></div>
-
-      <p class="prose-p">Man kann Loslassen nicht erzwingen. Man kann nur die Bedingungen schaffen, unter denen es vielleicht entsteht. Weniger Druck. Mehr Raum. Weniger Wollen. Mehr Wahrnehmen.</p>
-
-      <p class="prose-p">Und dann, das ist mein schönstes Bild für das Ende dieses Kapitels: Die Hand aus der Kokosnuss ziehen. Die Banane fallenlassen. Sich nach hinten fallen lassen in den reißenden Fluss. Dem Fluss einfach vertrauen.</p>
-
-      <p class="prose-p">Vielleicht trägt er dich dorthin, wo du nie hingegriffen hättest. Vielleicht treibst du irgendwann an eine Bananenplantage vorbei. Und dann hast du so viele Bananen, dass du sie gar nicht mehr zählen kannst.</p>
-
-      <div class="pull-quote"><p>Nicht mehr greifen müssen. Das ist vielleicht alles.</p></div>
-
+<!-- ── AUSZUG 3: DER ARCHIVAR ───────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+    <div class="card mb-lg">
+      <span class="label">Aus Kapitel 9 — Loki lacht</span>
+      <h2 class="mb-md">Das Archiv endet gestern</h2>
+      <p>Du kennst ihn schon.</p>
+      <p>Nicht von hier — von früher. Von dem Moment, wo du dir sicher warst, etwas richtig zu machen. Und es dann doch nicht war. Von der Entscheidung, die sich so klar angefühlt hat, dass du gar nicht mehr nachgefragt hast.</p>
+      <p>Er hat alles, was in deinem Leben je passiert ist, abgespeichert. Jede Erfahrung. Jedes Muster. Jedes Mal, das funktioniert hat. Jedes Mal, das schiefgegangen ist. Er ist der Archivar deines Lebens — hochintelligent, blitzschnell, und absolut gut gemeint.</p>
+      <p>Aber das Archiv endet gestern.</p>
+      <p>Was morgen kommt, steht dort nicht. In einer Welt, die sich so schnell verändert wie heute, wird seine Gewissheit zur Falle. Nicht weil er lügt. Sondern weil er mit einer Steinschleuder antritt — in einer Zeit, die ein Laserschwert braucht.</p>
+      <p style="font-style: italic;">Loki lügt nicht. Loki übertreibt. Er greift ins Archiv — und schickt das Beste, was er hat. Es ist nur nicht immer das, was du jetzt brauchst.</p>
     </div>
   </div>
 </section>
 
-<!-- ── CLOSING ── -->
-<section class="section-closing">
-  <div class="content-wrap-narrow">
-
-    <div class="closing-card">
-      <div class="card-top-line"></div>
-      <p class="card-label">Einladung · Nicht Aufforderung</p>
-      <div class="reflection-list">
-        <p class="reflection-text">Setz das Buch kurz ab, wenn du möchtest. Oder lies weiter und spür einfach mit.</p>
-        <p class="reflection-text"><span class="accent-word">Körper zuerst.</span> Was macht gerade dieses Kapitel körperlich mit dir? Irgendwo ein leichtes Ziehen? Eine Enge? Schultern, die sich hochziehen — oder loslassen?</p>
-        <p class="reflection-text"><span class="accent2-word">Herz danach.</span> Was bewegt sich in deiner Emotionswelt? Resonanz? Widerstand? Erschöpfung? Erleichterung?</p>
-        <p class="reflection-text"><span class="accent3-word">Kopf zuletzt.</span> Was denkt dein Verstand dazu? Was bewertet, analysiert, hinterfragt er?</p>
-        <p class="reflection-text" style="color: rgba(200,216,232,0.4);">Es gibt keine richtigen Antworten. Es gibt nur deine.</p>
-      </div>
+<!-- ── CTA ──────────────────────────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+    <div class="card text-center mb-lg">
+      <h2 class="mb-md">Weiterlesen?</h2>
+      <p class="mb-md">Das Buch erscheint in Kürze als E-Book und Taschenbuch. Trag dich unverbindlich ein — du erfährst es als Erstes.</p>
+      <a href="buch-interesse.html" class="btn">Eintragen — unverbindlich</a>
+      <p style="margin-top:1rem; font-size:0.85rem;"><a href="buch.html" style="color:var(--aurora);">← Zurück zur Buchseite</a></p>
     </div>
-
-    <p class="closing-question">
-      Woran hältst du gerade fest —<br>
-      <span>und weißt es vielleicht schon?</span>
-    </p>
-
-    <a
-      href="https://nextcloud.managershop.com/index.php/s/KWNzdTXYDWAWip7"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="pdf-btn"
-    >
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-      </svg>
-      Als PDF herunterladen
-    </a>
-    <p class="pdf-note">Kostenlos · Kein Angebot · Nur ein Anfang</p>
-
-    <br>
-    <a href="/" class="home-btn">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19 12H5M12 5l-7 7 7 7"/>
-      </svg>
-      Zur Hauptseite
-    </a>
-
   </div>
 </section>
 
-<!-- ── FOOTER ── -->
-<footer class="site-footer">
-  <div class="footer-runes">
-    <span>Wachheit</span>
-    <span>Resonanz</span>
-    <span>Klarheit</span>
-    <span>Mut</span>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Nordic Awareness</span>
-    <a href="/#impressum">Impressum</a>
-    <a href="/#datenschutz">Datenschutz</a>
-    <span>Nordic-Awareness.com</span>
+<!-- ── FOOTER ────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <ul class="footer-links">
+      <li><a href="das-system.html">Das System</a></li>
+      <li><a href="buch.html">Das Buch</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="ueber-uns.html">Über mich</a></li>
+      <li><a href="der-spiegel.html">Der Spiegel</a></li>
+      <li><a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Nordic Awareness — Nadine Rau u. Mike Trepte GbR</p>
+    <p class="footer-legal">Nordic Awareness ist ein privates Herzensprojekt — kein kommerzielles Angebot. Beruflich: <a href="https://leadership-masters.info" style="color:var(--aurora);">Leadership Masters</a>.</p>
+    <p class="footer-legal">Verwendete Bilder stammen aus eigenen oder lizenzierten Quellen.</p>
   </div>
 </footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Mobile menu
+  const toggle = document.getElementById('navToggle');
+  const mobile = document.getElementById('navMobile');
+  toggle.addEventListener('click', () => mobile.classList.toggle('open'));
+</script>
 
 </body>
 </html>

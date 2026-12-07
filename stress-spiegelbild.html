@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stress-Spiegelbild — ein stiller Blick ins Wasser | Nordic Awareness</title>
+<meta name="description" content="Ein non-direktives Selbstreflexions-Werkzeug. Kein Test, kein Score — ein Spiegel. Der Körper kommt zuerst. Am Ende keine Note, sondern eine Frage.">
+<link rel="canonical" href="https://nordic-awareness.com/stress-spiegelbild">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nordic-awareness.com/stress-spiegelbild">
+<meta property="og:title" content="Stress-Spiegelbild — ein stiller Blick ins Wasser | Nordic Awareness">
+<meta property="og:description" content="Ein non-direktives Selbstreflexions-Werkzeug: Was zeigt dein Körper gerade? Kein Test, kein Score — ein Spiegel.">
+<meta property="og:site_name" content="Nordic Awareness">
+<meta property="og:locale" content="de_DE">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Stress-Spiegelbild — ein stiller Blick ins Wasser","url":"https://nordic-awareness.com/stress-spiegelbild","description":"Non-direktives Selbstreflexions-Werkzeug zu Stress und Körperwahrnehmung. Kein Test, kein Score — ein Spiegel."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap">
+<style>
+  :root{
+    --fjord:#0d1619;
+    --fjord-2:#14201f;
+    --ink:#e7eeec;
+    --muted:#8ea3a0;
+    --aurora:#6fb3a8;
+    --glow:#c98a5e;
+    --line:rgba(111,179,168,0.18);
+    --font-d:'Spectral',Georgia,serif;
+    --font-u:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--fjord);color:var(--ink);
+    font-family:var(--font-u);font-weight:300;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 1.5rem;}
+  h1,h2,h3{font-family:var(--font-d);font-weight:300;line-height:1.25;margin:0;}
+  p{margin:0 0 1rem;}
+  .quiet{color:var(--muted);}
+  .center{text-align:center;}
+
+  /* ── HERO ── */
+  header.hero{padding:6rem 0 2.5rem;text-align:center;}
+  .hero .kicker{font-size:0.72rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--aurora);}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.2rem);font-style:italic;margin:1rem 0 1.2rem;}
+  .hero .lead{font-family:var(--font-d);font-size:1.25rem;color:var(--ink);max-width:33rem;margin:0 auto;}
+  .hero .sub{max-width:34rem;margin:1.4rem auto 0;color:var(--muted);font-size:0.96rem;}
+
+  /* ── BLOCKS ── */
+  section.block{padding:2.6rem 0;border-top:1px solid var(--line);}
+  .block-head .idx{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--aurora);}
+  .block-head h2{font-size:1.55rem;margin:0.5rem 0 0.7rem;}
+  .block-head .intro{color:var(--muted);font-size:0.98rem;max-width:38rem;margin-bottom:2rem;}
+
+  /* ── SLIDER ── */
+  .q{margin:0 0 2.4rem;}
+  .q .frage{font-family:var(--font-d);font-size:1.12rem;font-style:italic;color:var(--ink);margin-bottom:1.1rem;}
+  .q .track-wrap{position:relative;padding:0.2rem 0;}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:2px;
+    background:linear-gradient(to right,rgba(111,179,168,0.15),rgba(111,179,168,0.5));
+    border-radius:2px;outline:none;margin:0.7rem 0;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+    background:var(--fjord);border:2px solid var(--aurora);
+    box-shadow:0 0 0 0 rgba(111,179,168,0.0);transition:box-shadow .2s,transform .2s;cursor:grab;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:24px;height:24px;border-radius:50%;background:var(--fjord);
+    border:2px solid var(--aurora);cursor:grab;
+  }
+  input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.06);}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(111,179,168,0.22);}
+  input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 6px rgba(111,179,168,0.22);}
+  input[type=range]:focus-visible{outline:none;}
+  .poles{display:flex;justify-content:space-between;gap:1rem;font-size:0.8rem;color:var(--muted);margin-top:0.1rem;}
+  .poles .r{text-align:right;}
+  .midmark{font-size:0.7rem;color:var(--muted);text-align:center;margin-top:0.3rem;letter-spacing:0.06em;opacity:0.7;}
+
+  /* ── REVEAL BUTTON / ACTIONS ── */
+  .actions{padding:1rem 0 2rem;text-align:center;}
+  button.btn{
+    font-family:var(--font-u);font-weight:400;font-size:0.95rem;letter-spacing:0.02em;
+    color:var(--fjord);background:var(--aurora);border:none;border-radius:2px;
+    padding:0.9rem 2rem;cursor:pointer;transition:transform .2s,background .2s;
+  }
+  button.btn:hover{transform:translateY(-1px);background:#7fc1b6;}
+  button.btn:focus-visible{outline:3px solid rgba(111,179,168,0.5);outline-offset:3px;}
+  button.ghost{
+    background:transparent;color:var(--aurora);border:1px solid var(--line);
+  }
+  button.ghost:hover{background:rgba(111,179,168,0.06);}
+
+  /* ── RESULT ── */
+  #result{display:none;padding:1rem 0 1rem;}
+  #result.shown{display:block;animation:fade .9s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .mirror-box{margin:1rem auto 0.5rem;max-width:640px;}
+  .mirror-box svg{width:100%;height:auto;display:block;}
+  .form-label{text-align:center;font-family:var(--font-d);font-style:italic;color:var(--muted);font-size:1.05rem;margin-top:0.8rem;margin-bottom:0.2rem;}
+  .mirror-labels{display:flex;max-width:640px;margin:0.45rem auto 0;padding:0 2px;}
+  .mirror-labels span{flex:1 1 0;min-width:0;text-align:center;font-size:clamp(0.56rem,1.7vw,0.7rem);letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+  .legend{max-width:34rem;margin:0.4rem auto 0;font-size:0.84rem;line-height:1.6;}
+  .btn-row{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;}
+  .details{max-width:34rem;margin:1.8rem auto 0;border:1px solid var(--line);border-radius:3px;}
+  .details summary{cursor:pointer;padding:0.9rem 1.1rem;font-size:0.9rem;color:var(--aurora);list-style:none;}
+  .details summary::-webkit-details-marker{display:none;}
+  .details summary::after{content:"  +";opacity:0.6;}
+  .details[open] summary::after{content:"  \2013";}
+  .details summary:focus-visible{outline:2px solid rgba(111,179,168,0.5);outline-offset:2px;}
+  .details .body{padding:0 1.1rem 1.1rem;color:var(--muted);font-size:0.9rem;line-height:1.7;}
+  .details .body p{margin:0 0 0.7rem;}
+  .privacy{max-width:34rem;margin:1.9rem auto 0;border:1px solid rgba(111,179,168,0.28);border-left:2px solid var(--aurora);border-radius:3px;padding:1.2rem 1.3rem;font-size:0.9rem;line-height:1.65;color:var(--ink);}
+  .privacy strong{color:var(--aurora);font-weight:400;}
+
+  .panel{border:1px solid var(--line);border-radius:3px;padding:1.6rem 1.6rem;margin:1.6rem 0;}
+  .panel h3{font-size:1.25rem;font-style:italic;margin-bottom:0.9rem;}
+  .echo{font-family:var(--font-d);font-size:1.08rem;font-style:italic;color:var(--ink);margin:0 0 1rem;padding-left:1rem;border-left:2px solid var(--aurora);}
+  .accent{color:var(--aurora);}
+  .glow-edge{border-left:2px solid var(--glow);}
+
+  .doubt{background:rgba(201,138,94,0.05);border:1px solid rgba(201,138,94,0.25);border-radius:3px;padding:1.6rem;margin:1.8rem 0;}
+  .doubt h3{color:var(--glow);}
+
+  .medical{color:var(--muted);font-size:0.88rem;border-top:1px solid var(--line);padding:2rem 0 4rem;margin-top:1.5rem;}
+  .medical strong{color:var(--ink);font-weight:400;}
+
+  footer.sig{padding:0 0 3rem;text-align:center;color:var(--muted);font-size:0.8rem;letter-spacing:0.04em;}
+  a{color:var(--aurora);}
+
+  @media (max-width:560px){
+    header.hero{padding:4rem 0 2rem;}
+    .panel,.doubt{padding:1.3rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    #result.shown{animation:none;}
+    .reflection{animation:none !important;}
+    input[type=range]::-webkit-slider-thumb{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Nordic Awareness</div>
+    <h1>Stress-Spiegelbild</h1>
+    <p class="lead">Kein Test. Kein Punktestand. Ein stilles Wasser, in das du einen Moment lang schaust.</p>
+    <p class="sub">Die Frage ist nicht, <em>wie viel</em> du trägst — manche tragen viel und kommen gut wieder herunter. Die Frage ist, ob dein System noch in die Ruhe zurückfindet. Wir gehen einmal in Ruhe durch dich hindurch, vom Körper aus. Es gibt nichts richtig zu machen. Heute reicht es, etwas zu bemerken.</p>
+  </div>
+</header>
+
+<main class="wrap" id="form"><!-- Blöcke werden hier eingefügt --></main>
+
+<div class="wrap actions">
+  <button class="btn" id="revealBtn" type="button">Spiegelbild zeigen</button>
+</div>
+
+<div class="wrap" id="result" aria-live="polite">
+  <div class="mirror-box" id="mirrorBox"></div>
+  <div class="mirror-labels" id="mirrorLabels"></div>
+  <p class="form-label">Deine Form — heute.</p>
+  <p class="legend center quiet">Je höher ein Hügel, desto weiter hast du diesen Bereich heute nach rechts gelegt — kein Wert, keine Note. Unter der Wasserlinie liegt dieselbe Form, ruhig gespiegelt.</p>
+
+  <div class="panel" id="echoPanel">
+    <h3>Was zurückkommt</h3>
+    <div id="echoes"></div>
+  </div>
+
+  <div class="panel" id="axesPanel">
+    <div id="axes"></div>
+  </div>
+
+  <div class="doubt">
+    <h3>Wenn du dieses Bild gerade anzweifelst</h3>
+    <p>Gut. Das ist zu erwarten und gehört zur Übung. Vielleicht passt das Bild nicht zu dem, wie du dich kennst — zu deinem Lebens- oder Karrieremodell. Genau dieser Widerstand ist interessanter als das Ergebnis.</p>
+    <p>Frag dich nicht <em>„stimmt das?“</em> — sondern: <em class="accent">„Was müsste wahr sein, damit ich es so beiseiteschiebe?“</em></p>
+  </div>
+
+  <div class="panel">
+    <h3>Zwei Dinge, in dieser Reihenfolge</h3>
+    <p><strong style="color:var(--ink);font-weight:400;">Zuerst: nur bemerken.</strong> Wenn dir beim Durchgehen an einer Stelle gedacht hast <em>„oh — das stimmt ja"</em>, dann hat dieser Spiegel seine Arbeit schon getan. Es muss sich heute nichts ändern. Gesehen zu haben, reicht für jetzt.</p>
+    <p><strong style="color:var(--ink);font-weight:400;">Dann, mit Abstand: ein einziger kleiner Schritt.</strong> Nicht der große Plan — der ist oft selbst schon wieder ein neuer innerer Druck. Eine kleine Sache. Eine.</p>
+  </div>
+
+  <div class="panel" style="border-left:2px solid var(--aurora);">
+    <h3>Wenn jetzt mehr Fragen da sind als Antworten</h3>
+    <p>Das ist kein Mangel. Ein ehrlicher Blick wirft oft mehr auf, als er sofort beantwortet — das gehört dazu.</p>
+    <p>Du brauchst dafür nicht zwingend jemanden von außen. Meistens braucht es etwas anderes: dein eigenes, kleines Commitment — und ein paar schlichte Gewohnheiten, die auch dann noch tragen, wenn die Motivation nachlässt. Denn Routine bleibt, Motivation schwankt.</p>
+    <!-- ANBIETER-ZEILE: bei Wiederverwendung (MikeMind, Leadership-Masters) nur diese eine Zeile anpassen oder entfernen -->
+    <p style="margin-bottom:0.75rem;">Und wenn du magst, dass jemand einen Moment mit dir draufschaut — ohne Programm, ohne Pitch: <a href="kontakt.html?quelle=stress-spiegelbild" style="color:var(--aurora);">ein Gespräch, unverbindlich →</a></p>
+    <p style="margin-bottom:0; font-size:0.9rem; color:var(--muted);">Mehr darüber, wie das alles zusammenhängt? Zum System erscheint bald ein Buch — <a href="buch-interesse.html" style="color:var(--aurora);">trag dich ein, du erfährst es als Erstes →</a></p>
+  </div>
+
+  <div class="actions" style="padding-top:0.5rem;">
+    <div class="btn-row">
+      <button class="btn ghost" id="reportBtn" type="button">Meine Spiegelung als Text speichern</button>
+      <button class="btn ghost" id="csvBtn" type="button">Meine Antworten als CSV (Daten)</button>
+    </div>
+  </div>
+
+  <details class="details">
+    <summary>So entsteht diese Spiegelung — die ganze Logik offen</summary>
+    <div class="body">
+      <p>Damit nichts im Verborgenen bleibt: Es gibt keinen geheimen Algorithmus, keine versteckte Gewichtung, keine Note im Hintergrund.</p>
+      <p><strong style="color:var(--ink);font-weight:400;">Die Hügel</strong> sind schlicht der Durchschnitt deiner Regler je Bereich. Höher heißt nur: weiter nach rechts gelegt. Einzige Umrechnung: die Schlafdauer — weniger Schlaf ergibt einen höheren Hügel.</p>
+      <p><strong style="color:var(--ink);font-weight:400;">Die Fragen, die zurückkommen</strong> sind die Bereiche, die du weit nach rechts gelegt hast — etwa das obere Drittel. Sie kommen als Frage zurück, nicht als Befund.</p>
+      <p><strong style="color:var(--ink);font-weight:400;">Der Punkt, der zählt</strong> schaut bewusst auf zwei Stellen: den Körper (Block&nbsp;A — am leichtesten zu überblenden, deshalb steht er oben) und die Erholung (Schlaf und Abschalten — ob dein System überhaupt noch herunterfährt).</p>
+      <p>Das war's. Kein Punktestand, keine Diagnose. Eine Spiegelung, mehr will sie nicht sein — und du kannst sie als Text mitnehmen.</p>
+    </div>
+  </details>
+
+  <div class="privacy">
+    <strong>Das hier bleibt bei dir.</strong> Diese gesamte Auswertung findet ausschließlich auf deinem Gerät statt, in deinem Browser. Es werden keine Daten gespeichert, nichts an einen Server gesendet, keine Cookies gesetzt, kein Tracking. Schließt du diese Seite, ist alles wieder weg — es bleibt nur, was du dir selbst als Text oder CSV herunterlädst.
+  </div>
+</div>
+
+<div class="wrap medical">
+  <p><strong>Ein Spiegelbild ist kein Stethoskop.</strong> Wenn körperliche Signale anhalten — Blutdruck, Herzklopfen, ein Ohrgeräusch, Haarausfall, Verdauung, wiederkehrende Infekte —, gehört das einmal ärztlich abgeklärt. Das eine ersetzt das andere nicht. Dieses Werkzeug stellt keine Diagnose; es zeigt mögliche Vorzeichen, keine Befunde.</p>
+</div>
+
+<footer class="sig">
+  <div class="wrap">Nordic Awareness · ein Werkzeug zum Bemerken</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ── Datenmodell: Blöcke & Regler ─────────────────────────────────
+  // higher = stärkeres Stress-Signal (rechts), sofern nicht "special".
+  var POLES = { l:"selten so / kaum", r:"fast immer so / stark" };
+
+  var BLOCKS = [
+    {
+      id:"A", titel:"Was der Körper sendet",
+      intro:"Wir gehen einmal von oben nach unten durch dich hindurch. Nicht um zu erschrecken — sondern um zu sehen, was der Körper vielleicht schon eine Weile sagt, ohne dass du hingehört hast.",
+      items:[
+        {id:"a_haare", kurz:"Haare", frage:"In letzter Zeit fällt mir mehr Haar aus als früher — beim Waschen, beim Kämmen, auf dem Kissen."},
+        {id:"a_ohren", kurz:"Ohren / Kopf", frage:"Ein Ohrgeräusch, ein Klingeln oder Druck im Kopf ist dazugekommen oder stärker geworden."},
+        {id:"a_kiefer", kurz:"Kiefer, Nacken, Schultern", frage:"Ich knirsche oder presse mit den Zähnen, oder mein Nacken und meine Schultern sind dauerhaft fest — oft, ohne dass ich es bemerke."},
+        {id:"a_herz", kurz:"Herz & Brust", frage:"Herzklopfen, Herzstolpern oder ein Engegefühl in der Brust treten auf, auch ohne Anstrengung."},
+        {id:"a_verdauung", kurz:"Verdauung", frage:"Mein Bauch reagiert — Durchfall, Verstopfung, Krämpfe, ein unruhiger Darm, oder mein Appetit ist aus dem Takt."},
+        {id:"a_haut", kurz:"Haut", frage:"Meine Haut zeigt etwas — Ausschlag, Juckreiz, Ekzeme, schlechtere Wundheilung."},
+        {id:"a_libido", kurz:"Sexualität & Libido", frage:"Mein sexuelles Verlangen und meine Erregbarkeit haben nachgelassen."},
+        {id:"a_immun", kurz:"Immunsystem", frage:"Ich werde häufiger krank als früher, oder kleine Infekte ziehen sich länger hin."},
+        {id:"a_energie", kurz:"Energie & Tank", frage:"Meine Grundenergie ist niedriger — ein Gefühl, als wäre der Tank chronisch nicht mehr voll."}
+      ]
+    },
+    {
+      id:"B", titel:"Schlaf",
+      intro:"Schlaf ist kein Regler, der einfach hoch oder runter geht. Schauen wir genauer hin.",
+      items:[
+        {id:"b_dauer", kurz:"Schlafdauer (gefühlt)", frage:"Wie viele Stunden schläfst du im Moment, gefühlt, pro Nacht?", special:"stunden", min:4, max:10, def:7, poleL:"um 4 Std", poleR:"um 10 Std", mid:"Mitte ≈ 7 Std"},
+        {id:"b_einschlafen", kurz:"Einschlafen", frage:"Wie schnell komme ich abends in den Schlaf?", poleL:"fast sofort", poleR:"ich liege lange wach"},
+        {id:"b_durchschlafen", kurz:"Durchschlafen", frage:"Wie oft wache ich nachts auf und finde schwer zurück?", poleL:"durchgehend", poleR:"immer wieder wach"},
+        {id:"b_erholung", kurz:"Morgens erholt", frage:"Wie erholt fühle ich mich am Morgen?", poleL:"erfrischt", poleR:"wie gerädert"}
+      ]
+    },
+    {
+      id:"C", titel:"Abschalten & Erholung im Wachsein",
+      intro:"Ruhe ist nicht das Fehlen von Aufgaben. Sie ist eine Fähigkeit — und die kann leiser werden, ohne dass man es merkt.",
+      items:[
+        {id:"c_leerlauf", kurz:"Leerlauf", frage:"Habe ich nichts zu tun, werde ich unruhig statt ruhig — Leerlauf fühlt sich falsch an."},
+        {id:"c_luecke", kurz:"Sofort gefüllt", frage:"Ich greife sofort zum Handy, zur nächsten Idee, zur nächsten Aufgabe, sobald eine Lücke entsteht."},
+        {id:"c_hilfsmittel", kurz:"Abschalten nur mit Hilfe", frage:"Abschalten gelingt mir nur noch mit Hilfsmitteln — Bildschirm, Alkohol, Essen, oder einfach noch mehr Tun."},
+        {id:"c_urlaub", kurz:"Anspannung bleibt", frage:"Auch im Urlaub oder am freien Tag bleibt eine innere Anspannung, die nicht weichen will."}
+      ]
+    },
+    {
+      id:"D", titel:"Die Gedankenschleife",
+      intro:"Manche Gedanken denken sich selbst. Schau, wie vertraut dir das vorkommt.",
+      items:[
+        {id:"d_drehen", kurz:"Gedanken drehen", frage:"Dieselben Themen drehen sich, auch wenn ich gerade nichts daran ändern kann."},
+        {id:"d_gespraeche", kurz:"Gespräche im Kopf", frage:"Ich führe Gespräche im Kopf, die nie stattfinden — Verteidigungen, Vorwürfe, Was-wäre-wenn."},
+        {id:"d_ungefragt", kurz:"Meldet sich ungefragt", frage:"Nachts oder am Morgen meldet sich die Schleife von selbst, ungefragt."},
+        {id:"d_grübeln", kurz:"Schwer heraus", frage:"Ich komme schwer aus dem Grübeln heraus, selbst wenn ich es bemerke."}
+      ]
+    },
+    {
+      id:"E", titel:"Das emotionale Grundrauschen",
+      intro:"Nicht die großen Ausschläge — der leise Grundton darunter.",
+      items:[
+        {id:"e_gereizt", kurz:"Schneller gereizt", frage:"Ich bin schneller gereizt als früher, oft über Kleinigkeiten."},
+        {id:"e_abstumpfung", kurz:"Weniger Freude", frage:"Dinge, die mir früher Freude machten, lösen weniger aus — eine leise Abstumpfung."},
+        {id:"e_anspannung", kurz:"Dünne Anspannung", frage:"Eine dünne Gereiztheit oder Anspannung sitzt direkt unter der Oberfläche."},
+        {id:"e_distanz", kurz:"Distanziert / ausgebrannt", frage:"Ich fühle mich öfter innerlich distanziert, zynisch oder ausgebrannt."}
+      ]
+    },
+    {
+      id:"F", titel:"Der innere Antrieb",
+      intro:"Was passiert, wenn etwas erreicht ist? Hier zeigt sich, wer das Tempo macht.",
+      items:[
+        {id:"f_entwertet", kurz:"Sofort entwertet", frage:"Kaum ist etwas erreicht, ist es entwertet, und ich setze sofort den nächsten Punkt."},
+        {id:"f_ruhe", kurz:"Ruhe hält kurz", frage:"Ruhe nach einem Erfolg hält bei mir nur Minuten."},
+        {id:"f_eigendruck", kurz:"Eigener Druck", frage:"Niemand außer mir verlangt dieses Tempo — ich erzeuge meinen eigenen Druck."},
+        {id:"f_ideen", kurz:"Mehr Ideen als Umsetzung", frage:"Ich produziere fortlaufend neue Ideen und Vorhaben, schneller als ich sie umsetzen kann."}
+      ]
+    }
+  ];
+
+  // ── Aufbau der Regler ────────────────────────────────────────────
+  var form = document.getElementById("form");
+  var ALL = []; // flache Liste aller items für Auswertung/CSV
+  var anyTouched = false; // wurde mindestens ein Regler bewegt?
+
+  function band(v){
+    if(v < 18) return "kaum";
+    if(v < 38) return "eher selten";
+    if(v < 62) return "teils, teils";
+    if(v < 82) return "oft";
+    return "fast immer";
+  }
+  function bandHours(h){
+    if(h <= 5) return "eher kurz";
+    if(h <= 6) return "knapp";
+    if(h <= 8) return "im mittleren Bereich";
+    return "lang";
+  }
+
+  BLOCKS.forEach(function(block){
+    var sec = document.createElement("section");
+    sec.className = "block";
+    var head = '<div class="block-head"><div class="idx">Block '+block.id+'</div>'+
+               '<h2>'+block.titel+'</h2>'+
+               '<p class="intro">'+block.intro+'</p></div>';
+    var body = "";
+    block.items.forEach(function(it){
+      ALL.push(it);
+      var isHours = it.special === "stunden";
+      var min = isHours ? it.min : 0;
+      var max = isHours ? it.max : 100;
+      var def = isHours ? it.def : 50;
+      var poleL = it.poleL || POLES.l;
+      var poleR = it.poleR || POLES.r;
+      body += '<div class="q">'+
+        '<div class="frage" id="lbl_'+it.id+'">'+it.frage+'</div>'+
+        '<div class="track-wrap">'+
+          '<input type="range" id="'+it.id+'" min="'+min+'" max="'+max+'" value="'+def+'" step="1" '+
+                 'aria-labelledby="lbl_'+it.id+'">'+
+          '<div class="poles"><span class="l">'+poleL+'</span><span class="r">'+poleR+'</span></div>'+
+          (isHours ? '<div class="midmark">'+it.mid+'</div>' : '')+
+        '</div>'+
+      '</div>';
+    });
+    sec.innerHTML = head + body;
+    form.appendChild(sec);
+  });
+
+  // qualitatives aria-valuetext (kein Zahlenwert)
+  ALL.forEach(function(it){
+    var el = document.getElementById(it.id);
+    function setText(){
+      if(it.special === "stunden"){ el.setAttribute("aria-valuetext", bandHours(+el.value)); }
+      else { el.setAttribute("aria-valuetext", band(+el.value)); }
+    }
+    setText();
+    el.addEventListener("input", function(){ anyTouched = true; setText(); });
+  });
+
+  function val(id){ return +document.getElementById(id).value; }
+
+  // ── Spiegelbild-Grafik: sechs sanfte Hügel (ein Bereich = ein Hügel) ──
+  function buildMirror(blocks){
+    var W=640, H=380, mid=180, n=blocks.length, i;
+    // Sechs klar getrennte Hügel: pro Block ein eigener Abschnitt mit weichem
+    // Cosinus-Bogen, der an den Rändern auf eine ruhige Uferlinie zurückfällt.
+    var seg=W/n, base=9, amp=[];
+    for(i=0;i<n;i++){ amp.push((blocks[i].v/100)*(mid-48)); }
+    function hAt(x){
+      var idx=Math.floor(x/seg); if(idx<0){idx=0;} if(idx>n-1){idx=n-1;}
+      var local=(x-idx*seg)/seg;            // 0..1 innerhalb des Hügels
+      var bump=0.5-0.5*Math.cos(2*Math.PI*local); // 0 am Rand, 1 in der Mitte
+      return base + amp[idx]*bump;
+    }
+    var top=[], x;
+    for(x=0;x<=W;x+=3){ top.push([x, +(mid-hAt(x)).toFixed(1)]); }
+    function area(pts){ var d="M 0 "+mid, k; for(k=0;k<pts.length;k++){ d+=" L "+pts[k][0]+" "+pts[k][1]; } return d+" L "+W+" "+mid+" Z"; }
+    function line(pts){ var d="M "+pts[0][0]+" "+pts[0][1], k; for(k=1;k<pts.length;k++){ d+=" L "+pts[k][0]+" "+pts[k][1]; } return d; }
+    var refl = top.map(function(p){ return [p[0], +(2*mid-p[1]).toFixed(1)]; });
+
+    return '' +
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sechs sanfte Hügel — je einer für einen Lebensbereich — über einer Wasserlinie, darunter ihre ruhige Spiegelung im Wasser.">'+
+      '<defs>'+
+        '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1619"/><stop offset="1" stop-color="#15201f"/></linearGradient>'+
+        '<linearGradient id="water" x1="0" y1="'+mid+'" x2="0" y2="'+H+'" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0c1416"/><stop offset="1" stop-color="#0a1012"/></linearGradient>'+
+        '<linearGradient id="hill" x1="0" y1="0" x2="0" y2="'+mid+'" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6fb3a8" stop-opacity="0.36"/><stop offset="1" stop-color="#6fb3a8" stop-opacity="0.10"/></linearGradient>'+
+        '<linearGradient id="refl" x1="0" y1="'+mid+'" x2="0" y2="'+H+'" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6fb3a8" stop-opacity="0.20"/><stop offset="1" stop-color="#6fb3a8" stop-opacity="0"/></linearGradient>'+
+      '</defs>'+
+      '<rect x="0" y="0" width="'+W+'" height="'+mid+'" fill="url(#sky)"/>'+
+      '<rect x="0" y="'+mid+'" width="'+W+'" height="'+(H-mid)+'" fill="url(#water)"/>'+
+      '<path d="'+area(refl)+'" fill="url(#refl)" stroke="none"/>'+
+      '<path d="'+area(top)+'" fill="url(#hill)" stroke="none"/>'+
+      '<path d="'+line(top)+'" fill="none" stroke="#6fb3a8" stroke-width="1.3" stroke-opacity="0.78" stroke-linejoin="round"/>'+
+      '<line x1="0" y1="'+mid+'" x2="'+W+'" y2="'+mid+'" stroke="#6fb3a8" stroke-width="1" stroke-opacity="0.55"/>'+
+    '</svg>';
+  }
+
+  var SHORT = {A:"Körper", B:"Schlaf", C:"Abschalten", D:"Gedanken", E:"Gefühl", F:"Antrieb"};
+
+  // ── Echos als Fragen ─────────────────────────────────────────────
+  function buildEchoes(){
+    if(!anyTouched){
+      return '<p class="quiet">Du hast die Regler nicht bewegt — das Spiegelbild zeigt deshalb nur die neutrale Ausgangslage, noch kein Bild von dir. Geh die Bereiche in Ruhe durch und leg jeden Regler dorthin, wo er heute für dich liegt.</p>';
+    }
+    var cands = [];
+    ALL.forEach(function(it){
+      if(it.special) return; // Schlafdauer separat
+      var v = val(it.id);
+      if(v >= 66){ cands.push({kurz:it.kurz, v:v}); }
+    });
+    cands.sort(function(a,b){ return b.v - a.v; });
+    cands = cands.slice(0,4);
+
+    var html = "";
+    // Sonderfall sehr kurzer Schlaf
+    var hours = val("b_dauer");
+    if(hours <= 5){
+      html += '<p class="echo">Deinen Schlaf hast du kurz angesetzt. Was wäre, wenn ausgerechnet das die Stelle ist, an der sich alles andere entscheidet?</p>';
+    }
+    if(cands.length === 0 && !html){
+      return '<p class="quiet">Du hast heute wenig weit nach rechts gelegt. Vielleicht ist gerade Ruhe. Vielleicht schaust du ein anderes Mal genauer hin — beides ist in Ordnung.</p>';
+    }
+    cands.forEach(function(c){
+      html += '<p class="echo">„'+c.kurz+'“ hast du weit nach rechts gelegt. Was wäre, wenn das stimmt?</p>';
+    });
+    return html;
+  }
+
+  // ── Die zwei Achsen ──────────────────────────────────────────────
+  function buildAxes(){
+    if(!anyTouched){
+      return '<h3>Der Punkt, der zählt</h3><p class="quiet">Ohne bewegte Regler lässt sich hier ehrlicherweise nichts spiegeln — dieser Abschnitt wartet auf deine Antworten.</p>';
+    }
+    // Körper-Achse (Block A)
+    var aIds = ["a_haare","a_ohren","a_kiefer","a_herz","a_verdauung","a_haut","a_libido","a_immun","a_energie"];
+    var aHigh = aIds.filter(function(id){ return val(id) >= 62; }).length; // 62 = Beginn des Bandes „oft“ (siehe band()) — konsistent mit der qualitativen Beschriftung
+
+    // Erholungs-Achse (B ohne Dauer + C) + kurzer Schlaf
+    var rIds = ["b_einschlafen","b_durchschlafen","b_erholung","c_leerlauf","c_luecke","c_hilfsmittel","c_urlaub"];
+    var rSum = 0; rIds.forEach(function(id){ rSum += val(id); });
+    var rAvg = rSum / rIds.length;
+    var hours = val("b_dauer");
+    var rConcern = (rAvg >= 58) || (hours <= 5);
+
+    var html = '<h3>Der Punkt, der zählt</h3>';
+
+    if(aHigh >= 3){
+      html += '<p class="echo glow-edge">Im Körper steht heute vieles rechts. Das sind die Vorzeichen, die man am leichtesten überblendet — „ist nicht wichtig“. Genau deshalb stehen sie bei diesem Spiegel ganz oben.</p>';
+    } else {
+      html += '<p class="quiet">Der Körper meldet heute eher leise. Das kann stimmen — oder es ist die Übung, genauer hinzuhören. Der Körper sagt es selten laut, bevor es muss.</p>';
+    }
+
+    if(rConcern){
+      html += '<p class="echo">Und die eigentlich tragende Frage: Dein System fährt im Moment schwer herunter. Unabhängig davon, wie viel du trägst — <span class="accent">ob es zurück in die Ruhe findet, ist das Signal</span>.</p>';
+    } else {
+      html += '<p class="quiet">Was trägt: Dein System scheint noch in die Ruhe zurückzufinden. Das ist die Fähigkeit, auf die es ankommt — mehr als die Frage, wie viel gerade obenauf liegt.</p>';
+    }
+    return html;
+  }
+
+  // ── Reveal ───────────────────────────────────────────────────────
+  var result = document.getElementById("result");
+  document.getElementById("revealBtn").addEventListener("click", function(){
+    // Jeder Block wird zu einem Hügel: Mittelwert seiner Regler (0..100).
+    // Beim Schlaf zählt kurzer Schlaf als stärkeres Signal (nach rechts).
+    var blockVals = BLOCKS.map(function(b){
+      var sum = 0;
+      b.items.forEach(function(it){
+        var v = val(it.id);
+        if(it.special === "stunden"){ v = Math.round((it.max - v) / (it.max - it.min) * 100); }
+        sum += v;
+      });
+      return { label: SHORT[b.id], v: Math.round(sum / b.items.length) };
+    });
+    document.getElementById("mirrorBox").innerHTML = buildMirror(blockVals);
+    document.getElementById("mirrorLabels").innerHTML = blockVals.map(function(b){ return '<span>'+b.label+'</span>'; }).join('');
+    document.getElementById("echoes").innerHTML = buildEchoes();
+    document.getElementById("axes").innerHTML = buildAxes();
+    result.classList.add("shown");
+    result.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  // ── CSV-Export ───────────────────────────────────────────────────
+  document.getElementById("csvBtn").addEventListener("click", function(){
+    var stamp = new Date();
+    var iso = stamp.toISOString().slice(0,19).replace("T"," ");
+    var rows = ["bereich;frage;wert;einheit;qualitativ;zeitpunkt"];
+    ALL.forEach(function(it){
+      var v = val(it.id);
+      var isStd = it.special === "stunden";
+      var einheit = isStd ? "stunden" : "0-100 (0 = selten/kaum, 100 = fast immer/stark)";
+      var qualitativ = isStd ? bandHours(v) : band(v);
+      var bereich = it.kurz.replace(/;/g," ");
+      var frage = it.frage.replace(/;/g," ");
+      rows.push(bereich+";"+frage+";"+v+";"+einheit+";"+qualitativ+";"+iso);
+    });
+    var csv = "﻿" + rows.join("\r\n"); // BOM für Excel-DE / Umlaute
+    var blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "stress-spiegelbild_" + stamp.toISOString().slice(0,10) + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  });
+
+  // ── Text-Export: die gezeigte Spiegelung zum Mitnehmen ───────────
+  function htmlToLines(h){
+    return h.replace(/<h3>.*?<\/h3>/i,"")
+            .split(/<\/p>/i)
+            .map(function(s){ return s.replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim(); })
+            .filter(function(s){ return s.length; });
+  }
+  function downloadText(filename, text){
+    var blob = new Blob(["﻿"+text], {type:"text/plain;charset=utf-8;"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+  document.getElementById("reportBtn").addEventListener("click", function(){
+    var stamp = new Date();
+    var L = [];
+    L.push("STRESS-SPIEGELBILD — DEINE SPIEGELUNG");
+    L.push(stamp.toLocaleString("de-DE") + "  ·  nur auf deinem Gerät erstellt, nichts gespeichert oder gesendet");
+    L.push("");
+    L.push("— Was zurückkommt —");
+    htmlToLines(buildEchoes()).forEach(function(t){ L.push(t); });
+    L.push("");
+    L.push("— Der Punkt, der zählt —");
+    htmlToLines(buildAxes()).forEach(function(t){ L.push(t); });
+    L.push("");
+    L.push("— Wenn du dieses Bild gerade anzweifelst —");
+    L.push("Gut. Das ist zu erwarten und gehört zur Übung. Frag dich nicht „stimmt das?“ — sondern: „Was müsste wahr sein, damit ich es so beiseiteschiebe?“");
+    L.push("");
+    L.push("— Zwei Dinge, in dieser Reihenfolge —");
+    L.push("Zuerst: nur bemerken. Gesehen zu haben, reicht für jetzt.");
+    L.push("Dann, mit Abstand: ein einziger kleiner Schritt. Nicht der große Plan — der ist oft selbst schon wieder ein neuer Sollwert.");
+    L.push("");
+    L.push("— Deine Regler heute (qualitativ, wie auf dem Bildschirm) —");
+    BLOCKS.forEach(function(b){
+      L.push(SHORT[b.id] + ":");
+      b.items.forEach(function(it){
+        var v = val(it.id);
+        var q = it.special === "stunden" ? bandHours(v) : band(v);
+        L.push("   · " + it.kurz + ": " + q);
+      });
+    });
+    L.push("");
+    L.push("Hinweis: Ein Spiegelbild ist kein Stethoskop. Halten körperliche Signale an, gehört das einmal ärztlich abgeklärt. Dieses Werkzeug stellt keine Diagnose.");
+    L.push("Diese Auswertung fand vollständig auf deinem Gerät statt — keine Speicherung, keine Übertragung, keine Cookies.");
+    downloadText("stress-spiegelbild_" + stamp.toISOString().slice(0,10) + ".txt", L.join("\r\n"));
+  });
+
+})();
+</script>
+</body>
+</html>

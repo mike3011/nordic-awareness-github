@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wie Veränderung verläuft — Sieben Phasen | Nordic Awareness</title>
+  <meta name="description" content="Wie innere Veränderung wirklich verläuft: sieben Phasen — vom ersten stillen Moment der Ahnung bis zu dem Punkt, an dem Wahrnehmung zur Gewohnheit wird.">
+  <link rel="canonical" href="https://nordic-awareness.com/customer-journey">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nordic-awareness.com/customer-journey">
+  <meta property="og:title" content="Wie Veränderung verläuft | Nordic Awareness">
+  <meta property="og:description" content="Sieben Phasen innerer Veränderung — vom ersten Gefühl bis zur Eigenständigkeit. Offen einsehbar.">
+  <meta property="og:site_name" content="Nordic Awareness">
+  <meta property="og:locale" content="de_DE">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Wie Veränderung verläuft — Nordic Awareness","url":"https://nordic-awareness.com/customer-journey","description":"Sieben Phasen innerer Veränderung: vom ersten stillen Moment der Ahnung bis zu dem Punkt, an dem Wahrnehmung zur Gewohnheit wird."}
+  </script>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Source+Sans+3:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .journey-step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 0 2rem;
+      align-items: start;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .journey-step::before {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 56px;
+      bottom: -3rem;
+      width: 1px;
+      background: linear-gradient(to bottom, rgba(79,195,161,0.4), rgba(79,195,161,0.05));
+    }
+    .journey-step:last-child::before { display: none; }
+    .step-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(79,195,161,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--aurora);
+      background: var(--bg-card);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .step-content { padding-top: 0.75rem; }
+    .step-phase {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--aurora);
+      margin-bottom: 0.4rem;
+    }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--heading);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .step-body {
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 0.75rem;
+    }
+    .step-quote {
+      border-left: 2px solid rgba(79,195,161,0.3);
+      padding-left: 1.25rem;
+      font-style: italic;
+      color: rgba(154,176,196,0.7);
+      font-size: 0.95rem;
+      margin-top: 0.75rem;
+    }
+    .touchpoint {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--aurora);
+      background: rgba(79,195,161,0.08);
+      border: 1px solid rgba(79,195,161,0.2);
+      border-radius: 3px;
+      padding: 0.2rem 0.6rem;
+      margin: 0.2rem 0.2rem 0 0;
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav" class="scrolled">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-wrap"><img src="logo.png" alt="Nordic Awareness Nordstern"></span>
+      Nordic Awareness
+    </a>
+    <ul class="nav-links">
+      <li><a href="das-system.html">Das System</a></li>
+      <li><a href="buch.html">Das Buch</a></li>
+      <li><a href="angebote.html">Angebote</a></li>
+      <li><a href="der-spiegel.html">Der Spiegel</a></li>
+      <li><a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a></li>
+      <li><a href="ueber-uns.html">Über mich</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="das-system.html">Das System</a>
+    <a href="buch.html">Das Buch</a>
+    <a href="angebote.html">Angebote</a>
+    <a href="der-spiegel.html">Der Spiegel</a>
+    <a href="was-der-koerper-zeigt.html">Was der Körper zeigt</a>
+    <a href="ueber-uns.html">Über mich</a>
+    <a href="kontakt.html">Kontakt</a>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────────── -->
+<section class="stars-bg" style="min-height:55vh; display:flex; align-items:center; padding-top:7rem; padding-bottom:4rem;">
+  <div class="stars-glow"></div>
+  <div class="container-sm text-center">
+    <span class="label">Wie Veränderung verläuft</span>
+    <h1 style="margin-bottom:1.5rem;">
+      Vom ersten Gefühl<br>
+      <span class="aurora-text">zur echten Veränderung.</span>
+    </h1>
+    <p style="font-family:var(--font-display); font-size:clamp(1.1rem,2.5vw,1.5rem); font-style:italic; color:rgba(168,184,200,0.8); max-width:560px; margin:0 auto; line-height:1.7;">
+      Sieben Phasen — vom ersten Gefühl bis zur Eigenständigkeit.
+    </p>
+  </div>
+</section>
+
+<!-- ── INTRO ─────────────────────────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+    <p style="font-size:1.1rem; line-height:1.85; color:var(--text); max-width:660px;">
+      Niemand beschäftigt sich mit Wahrnehmung, weil gerade alles gut läuft. Menschen kommen zu diesem Thema, weil etwas nicht mehr stimmt — und sie spüren, dass der nächste Tipp, das nächste Buch, das nächste Programm es nicht lösen wird. Was fehlt, ist nicht mehr Wissen. Was fehlt, ist <strong style="color:var(--heading);">Erkennen</strong>.
+    </p>
+    <p style="font-size:1.1rem; line-height:1.85; color:var(--text); max-width:660px; margin-top:1rem;">
+      Diese Seite beschreibt, wie das aussieht — vom ersten stillen Moment der Ahnung bis zu dem Punkt, an dem ein Mensch nicht mehr fragt, wie er sich verändern soll, sondern es einfach tut.
+    </p>
+  </div>
+</section>
+
+<!-- ── JOURNEY STEPS ─────────────────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+
+    <!-- Schritt 1 -->
+    <div class="journey-step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <div class="step-phase">Auslöser</div>
+        <div class="step-title">Das Gefühl, das nicht weggeht.</div>
+        <p class="step-body">
+          Es gibt einen Moment — meistens keinen dramatischen, eher einen leisen — in dem jemand merkt: Das reicht nicht mehr. Die Erschöpfung, die sich nicht schläft. Der Stress, der nach dem Urlaub direkt wiederkehrt. Das Wissen, was man tun müsste, und das Nicht-Tun trotzdem. Dieser Moment ist der Anfang.
+        </p>
+        <p class="step-quote">„Ich weiß eigentlich, was ich ändern müsste. Ich tue es trotzdem nicht."</p>
+      </div>
+    </div>
+
+    <!-- Schritt 2 -->
+    <div class="journey-step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <div class="step-phase">Orientierung</div>
+        <div class="step-title">Jemand sucht — und landet.</div>
+        <p class="step-body">
+          Über eine Empfehlung, eine Social-Media-Post, eine Suche nach „Stressmanagement Seminar" oder „Burnout Prävention" — jemand stößt auf Nordic Awareness. Der erste Eindruck zählt: kein Versprechen, das zu gut klingt. Kein Funnel. Eine Seite, die ehrlich ist. Und ein Satz, der trifft.
+        </p>
+        <p class="step-quote">„Das ist wie Odin bei mir gerade" — plötzlich hat das Muster einen Namen.</p>
+      </div>
+    </div>
+
+    <!-- Schritt 3 -->
+    <div class="journey-step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <div class="step-phase">Erster Kontakt</div>
+        <div class="step-title">Der Spiegel — kostenlos, ehrlich, sofort.</div>
+        <p class="step-body">
+          Der erste echte Schritt kostet nichts und verpflichtet zu nichts: Der Spiegel ist ein kurzer Selbsttest, der keine richtigen oder falschen Antworten kennt. Er zeigt, welche Figur gerade das Steuer hält. Viele Menschen machen ihn und schreiben uns danach — weil er etwas benennt, das sie schon lange spüren, aber noch nicht sagen konnten.
+        </p>
+        <p class="step-quote">„Ich habe den Test gemacht und sofort meiner Frau geschickt. Sie war auch Loki."</p>
+      </div>
+    </div>
+
+    <!-- Schritt 4 -->
+    <div class="journey-step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <div class="step-phase">Vertiefung</div>
+        <div class="step-title">Neugier wird zu echtem Interesse.</div>
+        <p class="step-body">
+          Nach dem Spiegel lesen viele weiter: Das System, die Figuren, Was der Körper zeigt. Manche schauen sich die Orientierungswerte an und vergleichen mit ihren eigenen Wearable-Daten. Der Gedanke wächst: Das hier ist anders. Das erklärt etwas, das ich bisher nicht erklären konnte.
+        </p>
+        <p class="step-body">
+          Wer ein Wearable trägt — einen Ring, eine Uhr, ein Band — beginnt, seine Daten in neuem Licht zu sehen. HRV nicht als Sportmetrik, sondern als Stresssignal. Schlaf nicht als verlorene Zeit, sondern als aktive Regeneration.
+        </p>
+      </div>
+    </div>
+
+    <!-- Schritt 5 -->
+    <div class="journey-step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <div class="step-phase">Das Gespräch</div>
+        <div class="step-title">Manchmal will man nicht allein schauen.</div>
+        <p class="step-body">
+          Vieles geht allein. Und manchmal hilft ein echtes Gespräch — mit Mike oder Nadine — in dem jemand sagt, was ihn bewegt, und wir sagen ehrlich, was wir sehen. Offen, direkt, ohne Druck. Mehr ist es nicht.
+        </p>
+        <p class="step-quote">„Kein Agenturprodukt. Zwei Menschen und ihre Erfahrung."</p>
+      </div>
+    </div>
+
+    <!-- Schritt 6 -->
+    <div class="journey-step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <div class="step-phase">Transformation</div>
+        <div class="step-title">Messen, einordnen, verändern.</div>
+        <p class="step-body">
+          Jetzt beginnt die eigentliche Arbeit — allein oder begleitet: Körpermessung (BIA oder Wearable-Daten), regelmäßiges Hinschauen, die Figuren als Sprache für das, was im Alltag passiert. Kein Plan, der nach zwei Wochen scheitert — ein Kompass, der bleibt.
+        </p>
+        <p class="step-body">
+          Wearables wie der RingConn Smart Ring spielen hier eine zentrale Rolle: Sie zeigen, was das Gespräch nicht zeigen kann. Schläft jemand wirklich besser, nachdem er den Abend-Rhythmus verändert hat? Was passiert mit der HRV in stressreichen Wochen? Die Daten erzählen die Geschichte zwischen den Gesprächen.
+        </p>
+      </div>
+    </div>
+
+    <!-- Schritt 7 -->
+    <div class="journey-step">
+      <div class="step-number">7</div>
+      <div class="step-content">
+        <div class="step-phase">Integration</div>
+        <div class="step-title">Heimdall übernimmt. Dauerhaft.</div>
+        <p class="step-body">
+          Das Ziel von Nordic Awareness ist keine Abhängigkeit — sondern ein Mensch, der gelernt hat, seinen eigenen Körper zu lesen und seine eigenen Muster zu erkennen. Heimdall, die Figur des Wächters, steht für genau das: bemerken, unterbrechen, wählen. Wer das kann, braucht keine Anleitung mehr.
+        </p>
+        <p class="step-body">
+          Viele bleiben trotzdem in Kontakt — weil sie eine Frage haben, etwas teilen wollen oder Nordic Awareness weitergeben an Menschen, denen es guttun könnte. Darüber freuen wir uns. Mehr müssen wir dazu nicht sagen.
+        </p>
+        <p class="step-quote">„Das verändert nicht, wie du trainierst. Das verändert, wie du dich kennst."</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ÜBERBLICK ──────────────────────────────────────────────────── -->
+<section>
+  <div class="container-sm">
+    <span class="label">Auf einen Blick</span>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.4rem); font-weight:300; margin-bottom:2rem;">Die sieben Phasen</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem;">
+      <div class="card" style="padding:1.25rem; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:2rem; color:var(--aurora); margin-bottom:0.5rem;">1</div>
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Auslöser</div>
+        <div style="font-size:0.9rem; color:var(--text); margin-top:0.4rem;">Das Gefühl, das nicht weggeht</div>
+      </div>
+      <div class="card" style="padding:1.25rem; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:2rem; color:var(--aurora); margin-bottom:0.5rem;">2</div>
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Orientierung</div>
+        <div style="font-size:0.9rem; color:var(--text); margin-top:0.4rem;">Erster Kontakt mit Nordic Awareness</div>
+      </div>
+      <div class="card" style="padding:1.25rem; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:2rem; color:var(--aurora); margin-bottom:0.5rem;">3</div>
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Erster Kontakt</div>
+        <div style="font-size:0.9rem; color:var(--text); margin-top:0.4rem;">Der Spiegel</div>
+      </div>
+      <div class="card" style="padding:1.25rem; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:2rem; color:var(--aurora); margin-bottom:0.5rem;">4</div>
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Vertiefung</div>
+        <div style="font-size:0.9rem; color:var(--text); margin-top:0.4rem;">Neugier & eigene Daten</div>
+      </div>
+      <div class="card" style="padding:1.25rem; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:2rem; color:var(--aurora); margin-bottom:0.5rem;">5</div>
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Das Gespräch</div>
+        <div style="font-size:0.9rem; color:var(--text); margin-top:0.4rem;">Wenn man nicht allein schauen will</div>
+      </div>
+      <div class="card" style="padding:1.25rem; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:2rem; color:var(--aurora); margin-bottom:0.5rem;">6</div>
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Die Praxis</div>
+        <div style="font-size:0.9rem; color:var(--text); margin-top:0.4rem;">Messen, einordnen, verändern</div>
+      </div>
+      <div class="card" style="padding:1.25rem; text-align:center;">
+        <div style="font-family:var(--font-display); font-size:2rem; color:var(--aurora); margin-bottom:0.5rem;">7</div>
+        <div style="font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Integration</div>
+        <div style="font-size:0.9rem; color:var(--text); margin-top:0.4rem;">Eigenständigkeit & Empfehlung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────────── -->
+<section class="stars-bg" style="padding:5rem 0;">
+  <div class="stars-glow"></div>
+  <div class="container-sm text-center" style="position:relative; z-index:2;">
+    <span class="label">Wo stehst du?</span>
+    <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:300; margin-bottom:1.5rem;">
+      Der erste Schritt kostet<br>
+      <em style="color:var(--aurora);">fünf Minuten.</em>
+    </h2>
+    <p style="color:var(--text); font-size:1.05rem; max-width:440px; margin:0 auto 2.5rem; line-height:1.8;">
+      Mach den Spiegel. Kostenlos. Ohne Anmeldung. Und sieh, welche Figur gerade das Steuer hält.
+    </p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="der-spiegel.html" class="btn">Den Spiegel machen</a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+    <span style="font-size:0.8rem; color:var(--muted);">© 2026 Nordic Awareness · Mike Trepte & Nadine Rau</span>
+    <div style="display:flex; gap:2rem;">
+      <a href="impressum.html" style="font-size:0.8rem; color:var(--muted);">Impressum</a>
+      <a href="datenschutz.html" style="font-size:0.8rem; color:var(--muted);">Datenschutz</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('navToggle');
+  const mobile = document.getElementById('navMobile');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+  toggle.addEventListener('click', () => {
+    mobile.classList.toggle('open');
+  });
+</script>
+</body>
+</html>
