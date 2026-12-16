@@ -2,9 +2,10 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CONTINUUM – Digitales Bewusstsein und was von dir bleibt | Nordic Awareness</title>
-  <meta name="description" content="Wie du deine Stimme, Gedanken und Geschichten für andere bewahren kannst. Mike Trepte über ein persönliches Lebensarchiv und die Frage nach digitalem Bewusstsein.">
+  <meta name="description" content="Was macht dich aus? 32 offene Fragen für dein Tagebuch. Stimme, Mimik und Gedanken privat festhalten und der Frage nach digitalem Bewusstsein nachgehen.">
   <meta name="author" content="Mike Trepte">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0d1520">
@@ -14,7 +15,7 @@
   <meta property="og:site_name" content="Nordic Awareness">
   <meta property="og:url" content="https://nordic-awareness.com/continuum.html">
   <meta property="og:title" content="CONTINUUM – Was soll von dir bleiben?">
-  <meta property="og:description" content="Eine Sprachnachricht, ein Video für später und die offene Frage, ob digitales Bewusstsein je möglich sein wird.">
+  <meta property="og:description" content="32 Fragen für ein persönliches Lebensarchiv in deiner eigenen Stimme. Was macht dich aus, und was soll von dir bleiben?">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="nordic-shell.css">
   <script type="application/ld+json">
@@ -23,7 +24,7 @@
     "@type": "Article",
     "mainEntityOfPage": "https://nordic-awareness.com/continuum.html",
     "headline": "CONTINUUM – Was soll von dir bleiben?",
-    "description": "Ein persönliches Lebensarchiv aus Originalaufnahmen, die Möglichkeit eines KI-Avatars und die offene Frage nach digitalem Bewusstsein.",
+    "description": "Ein persönliches Lebensarchiv mit 32 Fragen zur Selbstreflexion, Audio- und Videoaufnahmen sowie Gedanken zu KI-Avataren und digitalem Bewusstsein.",
     "inLanguage": "de",
     "author": {"@type": "Person", "name": "Mike Trepte", "url": "https://nordic-awareness.com/ueber-uns.html"},
     "isPartOf": {"@type": "WebSite", "name": "Nordic Awareness", "url": "https://nordic-awareness.com/"},
@@ -60,11 +61,39 @@
     .steps li { position: relative; border-top: 1px solid #33505b; padding: 1.4rem 0 1.4rem 3.4rem; counter-increment: step; }
     .steps li::before { content: counter(step,decimal-leading-zero); font: italic 1.7rem var(--font-display); color: var(--sand); position:absolute; left:0; top:1.55rem; }
     .steps strong { display: block; font-size: 1.02em; color: var(--heading); margin-bottom: .3rem; }
-    .prompts { margin-top: 1.7rem; border-top: 1px solid #33505b; padding-top: 1.7rem; }
-    .prompts h3 { font-size: 1.75rem; }
-    .prompts ul { padding-left: 1.2rem; margin-top: 1rem; }
-    .prompts li { padding: .35rem 0 .35rem .25rem; }
-    .prompts li::marker { color: var(--aurora); }
+    .opening .jump + .jump { margin-left: 1.4em; }
+    .essay strong { color: var(--heading); }
+    .essay h3 { margin: 2rem 0 1rem; font-size: 1.8rem; }
+    .journal { background: #0c1924; border: 1px solid #41616a; padding: clamp(1rem, 3vw, 2rem); margin: 2rem 0; border-radius: 12px; }
+    .journal [hidden] { display: none; }
+    .qnav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+    .qnav { justify-content: space-between; font-size: .9rem; color: var(--sea); gap: .3rem; }
+    .journal h3 { margin: 1.6rem 0; font-size: clamp(1.7rem, 3.2vw, 2.25rem); color: var(--sand); line-height: 1.24; text-wrap: pretty; }
+    .journal .fine { margin: 1rem 0; font-size: .94rem; line-height: 1.55; color: #b6cbd7; }
+    .journal button, .journal select, .journal a { display: inline-flex; gap: .55rem; justify-content: center; align-items: center; min-height: 46px; padding: .65rem .95rem; border: 1px solid #518679; background: transparent; color: #a7efdb; border-radius: 6px; cursor: pointer; font: 600 .95rem/1.35 var(--font-body); text-decoration: none; }
+    .journal select { color-scheme: dark; background: #102634; padding: .3rem; }
+    .qnav button { width: 46px; padding: 0; font-size: 1.4rem; }
+    .journal button:disabled, .journal select:disabled { opacity: .43; cursor: default; }
+    .journal #audio, .journal #save { color: #09171f; background: var(--sea); }
+    .journal #stop { color: #ffcebd; border-color: #db9383; }
+    .journal button:enabled:hover, .journal a:hover { border-color: var(--white); filter: brightness(1.1); }
+    .journal button svg { width: 1.2rem; height: 1.2rem; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .journal video, .journal audio { display: block; width: 100%; max-height: 38vh; margin: .9rem 0; background: #071119; border-radius: .4rem; }
+    .journal .time { font-variant-numeric: tabular-nums; color: #ffbaa4; }
+    .journal #status { color: var(--sand); font-size: 1rem; }
+    .journal #status:empty { margin: 0; }
+    .journal #note { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid #33505b; font-size: 1rem; }
+    .journal #note span { color: #b6cbd7; }
+    .journal textarea { background: #112633; color: #e8f0f8; resize: vertical; width: 100%; font: inherit; margin: .6rem 0 .85rem; border: 1px solid #527482; border-radius: 5px; padding: .75rem; }
+    .journal textarea::placeholder { color: #a4bbca; }
+    .journal textarea:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+    .journal .fine:last-child { margin-bottom: 0; }
+    @media (max-width: 520px) {
+      .journal { margin-inline: -.5rem; }
+      .actions > * { width: 100%; }
+      .actions { text-align: center; }
+      .opening .jump + .jump { display:block; margin: .75rem 0 0; }
+    }
     .byline { font: italic 1.55rem var(--font-display); color: var(--sand); margin: 1.7rem 0; }
     .aside { font-size: .89em; padding-top: 1.6rem; margin: 2.2rem 0 1.7rem; border-top: 1px solid var(--rule); }
     @media (min-width: 851px) and (max-width: 960px) {
@@ -97,8 +126,9 @@
         <div>
           <p class="eyebrow">Continuum <span aria-hidden="true">·</span> Memento mori</p>
           <h1>Was soll von<br>dir <em>bleiben?</em></h1>
-          <p class="lead">Stell dir vor, du könntest die Stimme eines Menschen, der dir fehlt, noch einmal hören. Welche Geschichte würdest du dir von ihm erzählen lassen?</p>
-          <a class="jump" href="#anfangen">Wie du selbst anfangen kannst <span aria-hidden="true">↓</span></a>
+          <p class="lead">Auf einem Video sieht man, wie du lachst. Wie aber erfährt jemand, was dich im Stillen beschäftigt hat, woran du gezweifelt hast und wie du zu dem Menschen geworden bist, der du heute bist?</p>
+          <a class="jump" href="#tagebuch">Zum Fragen-Tagebuch ↓</a>
+          <a class="jump" href="#anfangen">Wie fange ich an?</a>
         </div>
         <svg viewBox="0 0 520 470" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <defs>
@@ -180,56 +210,128 @@
       <blockquote class="letter">„Heute haben wir dich zum ersten Mal auf dem Ultraschall gesehen. Deine Mutter hat sofort gewusst, wo dein Kopf ist. Ich hab dreimal gefragt.“</blockquote>
       <p>Vielleicht erzählt er noch, wie die beiden auf den Namen gekommen sind. Vielleicht hört man aus dem Hintergrund, wie seine Frau ihn korrigiert. Und dann lachen beide.</p>
       <p>Was für ein Geschenk könnte es sein, mit 18 zu erfahren, wie sehr sich die eigenen Eltern auf einen gefreut haben. Und die beiden zusammen lachen zu hören.</p>
-      <p>Für dieses Video braucht es keine künstliche Intelligenz.</p>
+      <p>Für dieses Video braucht es keine künstliche Intelligenz. Aber was wäre, wenn das Kind mit 25 eine Frage an seinen Vater hat, an die der damals am Küchentisch gar nicht gedacht hat?</p>
     </section>
 
     <section class="essay">
-      <p class="eyebrow">Die Idee hinter Continuum</p>
-      <h2>Was würde ich von mir aufheben?</h2>
-      <p>Ich erzähle gelegentlich Witze, über die ich als Einziger lache. Mir reicht das völlig. Wenn ich mir vorstelle, was einmal von mir bleiben soll, dann gehört das dazu.</p>
-      <p>Bei Nordic Awareness erinnert mich <a href="elli.html">Elli</a> daran, dass meine Zeit begrenzt ist. Warum sollte ich mit der ersten Aufnahme warten, bis mir ein Arzt das sagt?</p>
-      <p>Ich stelle mir CONTINUUM wie ein Gefäß vor, das ich zu Lebzeiten selbst töpfere und nach und nach fülle. Heute erzähle ich, warum mir Freiheit so wichtig ist. In zehn Jahren höre ich mir das noch einmal an. Vielleicht denke ich dann ganz anders darüber. Ich würde beide Aufnahmen behalten.</p>
-      <p>So entsteht mit der Zeit ein persönliches Lebensarchiv. Und während ich darüber nachdenke, was ich einem Menschen für später sagen möchte, fällt mir vielleicht auf, dass ich es ihm heute schon sagen kann.</p>
+      <p class="eyebrow">Die Idee hinter CONTINUUM</p>
+      <h2>Woran würdest du mich erkennen?</h2>
+      <p>Ich erzähle gelegentlich Witze, über die ich als Einziger lache. Mir reicht das völlig.</p>
+      <p>Auf einem Video könntest du sehen, wer am Tisch lacht. Was du dem Video vielleicht nicht entnehmen kannst, ist, wie viel Spaß ich an der ganzen Sache habe, auch wenn sonst keiner lacht.</p>
+      <p>Und bei einer Entscheidung, die mein Leben verändert hat? Da siehst du irgendwann, was ich gemacht habe. Was ich mir in den Nächten davor für Gedanken gemacht habe, weißt du nur, wenn ich es dir erzähle.</p>
+      <blockquote class="letter">Wenn ich mir vorstelle, ich könnte mich eines Tages mit einem digitalen Abbild von mir unterhalten, würde ich es vermutlich als Erstes fragen, warum ich mich damals so entschieden habe.</blockquote>
+      <p>Ob es irgendwann ein digitales Bewusstsein geben kann, das mich überlebt, weiß ich nicht. Ich möchte mir die Möglichkeit offenhalten. Was ich heute dafür tun kann, ist erstaunlich einfach.</p>
+      <p><strong>Ich würde ein Tagebuch führen. Und ich würde es so oft wie möglich einsprechen.</strong></p>
+      <a class="jump" href="#tagebuch">Eine Frage für mein Tagebuch auswählen ↓</a>
+    </section>
+
+    <section class="essay" id="anfangen">
+      <p class="eyebrow">Heute Abend</p>
+      <h2>Was war heute in dir los?</h2>
+      <p>Nimm einen Augenblick, der dich heute noch beschäftigt. Vielleicht hast du jemandem zugesagt, ihm am Samstag zu helfen. Ein Satz würde reichen, um das im Kalender festzuhalten.</p>
+      <p>Für dein Tagebuch interessiert mich die Sekunde, bevor du zugesagt hast. Was hast du da in deinem Körper gespürt? Welcher Gedanke war als Erstes da? Was hättest du am liebsten geantwortet? Und wie kam es zu der Antwort, die du gegeben hast?</p>
+      <p>Sprich das Datum und die Frage am Anfang mit ein. Erzähl so lange, wie du etwas zu erzählen hast. Wenn du dich mitten im Satz korrigierst, lass das ruhig drin. Vielleicht hörst du dir gerade selbst beim Denken zu.</p>
+      <p>Schreib auch die Gedanken auf, die dir erst am nächsten Morgen kommen. Wenn du lieber mit der Hand schreibst, fotografiere die Seite und lege sie zur Aufnahme.</p>
+    </section>
+
+    <section class="essay">
+      <p class="eyebrow">Midgard · Bifröst · Asgard</p>
+      <h2>Von wem stammt dieses „Ich muss“?</h2>
+      <p>Bleiben wir bei dem Samstag. Du hast zugesagt. Was der andere von dir gesehen und gehört hat, gehört in der Bildwelt von Nordic Awareness zu <strong>Midgard</strong>. Wie wolltest du in diesem Moment auf ihn wirken?</p>
+      <p>Jetzt hörst du dich sagen „Ich muss doch …“ und hältst kurz inne. Genau da steht für mich <a href="heimdall.html">Heimdall</a>. Er gibt die Brücke frei, die <strong>Bifröst</strong>. Du kannst dich fragen, wessen Stimme du da gerade hörst.</p>
+      <p>Vielleicht haben deine Eltern oder ein Lehrer dir diesen Satz mit auf den Weg gegeben und es gut mit dir gemeint. Vielleicht würdest du ihn heute aus eigener Überzeugung genauso sagen. Wie findest du das heraus?</p>
+      <blockquote class="letter">Wenn du für einen Moment all das beiseitelegen könntest, was du sein solltest, wer wärst du dann?</blockquote>
+      <p>Wenn ich in Gedanken über diese Brücke nach <strong>Asgard</strong> gehe, frage ich mich, was meinen inneren Kern ausmacht. Was war schon da, bevor mir jemand gesagt hat, wie ich zu sein habe? Um dem auf die Spur zu kommen, brauche ich manchmal länger als einen Abend.</p>
+      <p>Vielleicht sagst du nach wie vor zu. Von außen wäre überhaupt kein Unterschied zu sehen. Für dich könnte es einen großen machen.</p>
+      <a class="jump" href="das-system.html">Mehr über die drei Bilder bei Nordic Awareness</a>
     </section>
 
     <div class="band">
-      <section class="prompt" id="anfangen">
-        <p class="eyebrow">Deine erste Aufnahme</p>
-        <h2>Wem möchtest du etwas erzählen?</h2>
-        <p>Stell dir vor, der Mensch sitzt dir gegenüber. Fang so an, wie du auch sonst mit ihm reden würdest.</p>
-        <ol class="steps">
-          <li><strong>Nimm deine Stimme auf.</strong>Öffne die Aufnahme-App auf deinem Handy. Erzähl von einem ganz gewöhnlichen Tag, den ihr miteinander verbracht habt. Was hat ihn für dich besonders gemacht? Lass die Pausen und die Versprecher ruhig drin.</li>
-          <li><strong>Zeig etwas, das zu dir gehört.</strong>Stell die Kamera auf, wenn du nach dem alten Familienrezept kochst. Was genau ist bei dir „ein bisschen“? Im Video sieht man deine Handbewegung und den Blick, mit dem du entscheidest, dass es jetzt reicht.</li>
-          <li><strong>Mach die Aufnahme wieder auffindbar.</strong>Bewahre die Originaldatei unabhängig von der Aufnahme-App auf. Nenne im Dateinamen das Datum, den Menschen, für den die Aufnahme gedacht ist, und das Thema. Speichere eine zweite Kopie an einem anderen geschützten Ort. Prüfe ab und zu, ob du sie noch öffnen kannst.</li>
-          <li><strong>Schreib auf, was damit geschehen darf.</strong>Wer soll die Datei finden können? Für wen ist sie bestimmt und ab wann? Darf jemand deine Stimme für KI verwenden? Halte deine Wünsche bei den Aufnahmen fest und besprich sie mit einem Menschen deines Vertrauens. Frag andere, bevor du sie mit aufnimmst oder die Aufnahme weitergibst.</li>
-        </ol>
-        <div class="prompts">
-          <h3>Falls dir der erste Satz fehlt</h3>
-          <ul>
-            <li>„Weißt du noch, als wir beide so lachen mussten, dass …“</li>
-            <li>„Als ich so alt war wie du, war ich fest davon überzeugt, dass …“</li>
-            <li>„Was ich dir damals gar nicht erzählt habe …“</li>
-          </ul>
+      <section class="prompt" id="tagebuch">
+        <p class="eyebrow">Dein CONTINUUM-Tagebuch</p>
+        <h2>Eine Frage für dich</h2>
+        <p>Was fällt dir spontan ein? Lass dir Zeit. Wenn dir ein Wort in den Sinn kommt, erzähl von einer Situation, in der du es an dir selbst erlebt hast.</p>
+        <div class="journal">
+          <div class="qnav" id="qnav" hidden>
+            <button type="button" id="prev" aria-label="Vorherige Frage">←</button>
+            <label for="which">Frage <select id="which" aria-label="Frage auswählen"><option value="0">01</option><option value="1">02</option><option value="2">03</option><option value="3">04</option><option value="4">05</option><option value="5">06</option><option value="6">07</option><option value="7">08</option><option value="8">09</option><option value="9">10</option><option value="10">11</option><option value="11">12</option><option value="12">13</option><option value="13">14</option><option value="14">15</option><option value="15">16</option><option value="16">17</option><option value="17">18</option><option value="18">19</option><option value="19">20</option><option value="20">21</option><option value="21">22</option><option value="22">23</option><option value="23">24</option><option value="24">25</option><option value="25">26</option><option value="26">27</option><option value="27">28</option><option value="28">29</option><option value="29">30</option><option value="30">31</option><option value="31">32</option></select> von 32</label>
+            <button type="button" id="next" aria-label="Nächste Frage">→</button>
+          </div>
+          <h3 id="question" aria-live="polite" aria-atomic="true">Was macht dich im Moment aus?</h3>
+          <noscript>Du kannst die Frage mit der Aufnahme-App deines Handys beantworten. Für weitere Fragen und die Aufnahme hier auf der Seite brauchst du JavaScript.</noscript>
+          <p class="fine" id="privacy">Deine Antwort bleibt bei dir. Die Aufnahme läuft im Browser, ohne KI und ohne Upload. Speichere sie vor dem Verlassen als Datei auf deinem Gerät. Prüfe bei privaten Aufnahmen, ob dein Zielordner mit einer Cloud synchronisiert wird.</p>
+          <div id="recorder" hidden>
+            <div class="actions" id="start">
+              <button type="button" id="audio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg>Ton aufnehmen</button>
+              <button type="button" id="video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4"/></svg>Video mit Ton</button>
+            </div>
+            <p class="fine" id="guide">Die Aufnahme startet beim Tippen, sobald der Zugriff erlaubt ist. Wenn du die Seite ausblendest oder etwa 160 MB erreicht sind, endet sie. Nutze für längere Gespräche die Aufnahme-App deines Geräts.</p>
+            <p role="status" id="status"></p>
+            <video id="monitor" muted playsinline autoplay hidden aria-label="Livebild der Kamera"></video>
+            <div id="recording" hidden>
+              <div class="actions">
+                <span class="time" aria-label="Aufnahmedauer">● <span id="clock">00:00</span></span>
+                <button type="button" id="stop">Aufnahme beenden</button>
+              </div>
+            </div>
+            <button type="button" id="cancel" hidden>Anfrage abbrechen</button>
+            <div id="review" hidden>
+              <audio id="sound" controls hidden aria-label="Deine Tonaufnahme"></audio>
+              <video id="film" controls playsinline hidden aria-label="Deine Videoaufnahme"></video>
+              <div class="actions">
+                <a id="save" download>Aufnahme speichern</a>
+                <button type="button" id="discard">Vorschau schließen</button>
+              </div>
+              <p class="fine">Der Dateiname enthält Datum, Uhrzeit und Fragenummer. Prüfe, ob die Datei auf deinem Gerät gespeichert ist, bevor du die Vorschau schließt.</p>
+            </div>
+          </div>
+          <div id="note" hidden>
+            <label for="thought">Eigene Notiz zur Frage <span>(freiwillig)</span></label>
+            <textarea id="thought" rows="3" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Was möchtest du für dich festhalten?"></textarea>
+            <div class="actions">
+              <button type="button" id="saveNote">Frage und Notiz speichern (.txt)</button>
+              <button type="button" id="clear" hidden>Notiz löschen</button>
+            </div>
+            <p class="fine">Auch den Text speicherst du selbst. Beim Wechsel der Frage oder beim Schließen der Seite wird das Eingabefeld geleert.</p>
+          </div>
+          <p id="fallback" class="fine" hidden>In diesem Browser steht die Aufnahme nicht zur Verfügung. Nutze die Kamera oder die Aufnahme-App deines Geräts und sprich die Frage zu Beginn mit ein.</p>
         </div>
+        <p>Stell dir dieselbe Frage in einem Jahr noch einmal. Antworte zuerst, bevor du dir die alte Aufnahme anhörst. Was ist gleich geblieben? Was würdest du heute ganz anders sagen? Heb beide Antworten auf.</p>
       </section>
     </div>
 
     <section class="essay">
-      <p class="eyebrow">Eine offene Frage</p>
-      <h2>Ist digitales Bewusstsein irgendwann möglich?</h2>
-      <p>Ich weiß es nicht. Ich weiß auch nicht, welche Möglichkeiten wir in zehn oder zwanzig Jahren haben werden. Aber wie ich heute spreche, was mich bewegt und warum ich mich so oder so entscheide, kann ich heute festhalten.</p>
-      <p>Vielleicht lässt du später aus deinen Aufnahmen einen KI-Avatar gestalten, der so klingt wie du und deine Mimik nachahmt. Vielleicht möchtest du selbst noch mit ihm sprechen, seine Antworten prüfen und entscheiden, ob du dich darin überhaupt wiedererkennst.</p>
-      <p>Nehmen wir noch einmal den Vater. Sein Kind könnte den Avatar eines Tages fragen, was er vor seiner eigenen Hochzeit gefühlt hat. Hat der Vater davon erzählt, könnte der Avatar die passende Stelle im Originalvideo finden und abspielen.</p>
-      <p>Hat der Vater diese Frage nie beantwortet, könnte eine KI eine Antwort in seiner Stimme erfinden. Für mich macht das einen entscheidenden Unterschied. Es muss erkennbar bleiben, was der Vater selbst gesagt hat und was die KI hinzufügt. Auch ein täuschend ähnlicher Avatar wäre kein Beleg dafür, dass sein Bewusstsein weiterlebt.</p>
-      <p>Du entscheidest, ob du eine solche Nutzung ausdrücklich erlaubst und wer sie veranlassen darf. Und der Mensch, für den du etwas hinterlässt, entscheidet selbst, ob und wann er es hören oder sehen möchte.</p>
+      <p class="eyebrow">Dein persönliches Lebensarchiv</p>
+      <h2>Wie möchtest du später zu hören und zu sehen sein?</h2>
+      <p>Auf manchen Aufnahmen erkenne ich mich sofort wieder. Bei anderen denke ich beim Anhören, so rede ich doch gar nicht. Genau deshalb möchte ich selbst auswählen, welche Aufnahmen mich einmal vertreten dürfen. Vielleicht gefällt dir deine Stimme mit 45 und die Art, wie du heute mit 65 erzählst. Heb beides auf.</p>
+      <ol class="steps">
+        <li><strong>Deine Stimme</strong>Such dir einen ruhigen Ort. Erzähl frei, wie du mit einem vertrauten Menschen sprichst. Nimm dich auch mal auf, wenn du dich über etwas aufregst, dich freust oder lange nach Worten suchst. Hör dir die Aufnahme an. Wenn du denkst „Ja, so klinge ich“, markiere sie für später.</li>
+        <li><strong>Dein Gesicht, deine Hände, dein Gang</strong>Stell das Handy bei gutem Licht so hin, dass man auch deine Hände sieht. Erklär, wie du etwas machst. Film dich gelegentlich aus größerer Entfernung, wenn du einen Raum betrittst, dich umdrehst oder hinsetzt. Welche Bewegung würden Menschen, die dich gut kennen, schon von Weitem erkennen?</li>
+        <li><strong>Deine Gedanken</strong>Du kannst eine Aufnahme später in Text umwandeln lassen. Ein Transkript hilft dir, eine bestimmte Geschichte wiederzufinden. Bewahre das Original daneben auf. Wie lange du vor dem Wort „Ja“ gezögert hast, hörst du dort. Entscheide bewusst, wem du intime Aufnahmen zum Transkribieren anvertraust.</li>
+        <li><strong>Deine Auswahl</strong>Leg für jedes Jahr einen Ordner an. Ergänze zu Datum und Frage ein paar eigene Stichworte. Vermerke, welche Aufnahmen privat bleiben, welche für einen bestimmten Menschen gedacht sind und welche du ausdrücklich für ein digitales Abbild freigibst. Du kannst diese Auswahl später ändern.</li>
+      </ol>
+      <p>Speichere eine zweite, geschützte Kopie an einem anderen Ort. Prüfe zwischendurch, ob du die Dateien noch öffnen kannst. Besprich mit einem vertrauten Menschen, wo er später das finden darf, was du weitergeben möchtest. Frag andere, bevor du sie aufnimmst oder Aufnahmen von ihnen teilst.</p>
     </section>
 
     <section class="essay">
-      <h2>Vielleicht bleibt es bei diesem einen Video.</h2>
-      <p>Wenn ich an den Vater am Küchentisch denke, frage ich mich, ob sein Kind später überhaupt eine weitere Antwort braucht. Vielleicht spult es einfach noch einmal an die Stelle zurück, an der die beiden lachen.</p>
+      <p class="eyebrow">Dezember 2026</p>
+      <h2>Was wird 2036, 2046 oder 2056 möglich sein?</h2>
+      <p>Jede Aufnahme kannst du so weitergeben, wie du sie gemacht hast. Wenn du es möchtest, könnten unterschiedliche Aufnahmen eines Tages auch einer KI helfen, deine Sprechweise, deine Betonung, deine Mimik und deine Bewegungen nachzuahmen.</p>
+      <p>Vielleicht sprichst du irgendwann mit deinem eigenen Video-Avatar. Vielleicht wird sich sogar ein humanoider Roboter ähnlich bewegen wie du. Ob jemand, der dich vermisst, das als Nähe empfinden würde oder als befremdlich, entscheidet dieser Mensch selbst.</p>
+      <p>Mich interessiert, was passiert, wenn ich mein digitales Gegenüber nach der Entscheidung von damals frage. Kann es mir zeigen, was ich zu der Zeit gedacht und gefühlt habe? Wo greift es auf meine eigenen Worte zurück? Wo fängt es an, sich eine Erklärung zusammenzureimen?</p>
+      <p>Ich möchte das noch selbst prüfen können. Wenn mein digitales Gegenüber mit der Zeit dazulernt, möchte ich wissen, ab wann wir beide anfangen, uns auseinanderzuentwickeln. Und ich möchte festlegen, ob überhaupt jemand dieses Abbild nutzen darf. Was ich selbst gesagt habe und was eine KI ergänzt, muss unterscheidbar bleiben.</p>
+      <h3>Und digitales Bewusstsein?</h3>
+      <p>Selbst wenn ich mich in jeder Geste wiedererkennen würde, wüsste ich immer noch nicht, ob mein Gegenüber etwas erlebt. Und wenn es etwas erlebt, wäre das dann mein Bewusstsein?</p>
+      <p>Ich stelle mir CONTINUUM als ein Gefäß vor, das ich zu Lebzeiten selbst töpfere und nach und nach fülle. Manchmal frage ich mich, ob darin einmal etwas von dem anklingen könnte, was manche Menschen Seele nennen. Ich lasse die Frage offen.</p>
+    </section>
+
+    <section class="essay">
+      <h2>Was ich dem Vater am Küchentisch wünschen würde</h2>
+      <p>Dass er noch viele Gelegenheiten bekommt, mit seinem Kind zu lachen. Und dass er ihm eines Tages selbst erzählen kann, wie das damals beim Ultraschall war.</p>
+      <p>Wenn ich an <a href="elli.html">Elli</a> denke, frage ich mich, warum ich auf eine Diagnose warten sollte. Wem möchte ich heute etwas erzählen? Und was davon könnte ich diesem Menschen gleich persönlich sagen?</p>
       <p class="byline">Mike Trepte</p>
-      <p class="aside">Wir überlegen, ob wir die Begleitung beim Aufbau eines persönlichen Lebensarchivs einmal als Dienstleistung anbieten. Im Moment haben andere Projekte Vorrang. Die Idee teilen wir schon heute, damit du anfangen kannst, wann du möchtest. Hier kannst du nichts buchen oder hochladen. Deine Aufnahmen bleiben bei dir.</p>
-      <a class="jump" href="elli.html">← Zurück zu Elli und der Frage nach unserer Endlichkeit</a>
+      <p class="aside">Wir überlegen, ob wir Menschen beim Aufbau ihres persönlichen Lebensarchivs einmal als Dienstleistung begleiten. Im Moment haben andere Projekte Vorrang. Die Fragen kannst du schon heute für dich nutzen. Ohne Anmeldung, ohne KI und ohne etwas zu buchen.</p>
+      <a class="jump" href="#tagebuch">Zurück zu den Fragen ↑</a>
     </section>
   </article>
 </main>
@@ -250,6 +352,261 @@
     }
   });
   matchMedia('(max-width: 850px)').addEventListener('change', () => setMenu(false));
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const questions = [
+    "Was macht dich im Moment aus?",
+    "Wann warst du in den letzten Tagen ganz du selbst?",
+    "Woran hätte jemand, der dabei war, das erkennen können?",
+    "Was hat in diesem Moment niemand außer dir mitbekommen?",
+    "Was ist dir heute so wichtig, dass du dafür etwas anderes aufgibst?",
+    "Bei welcher Entscheidung hast du das zuletzt getan?",
+    "Was hat dich diese Entscheidung gekostet?",
+    "Welche deiner heutigen Überzeugungen hast du dir selbst erarbeitet?",
+    "Was nennst du, in deinen eigenen Worten, deine Werte?",
+    "Wann hast du zuletzt anders gehandelt, als es dir eigentlich wichtig war?",
+    "Was hat in diesem Augenblick den Ausschlag gegeben?",
+    "Welches „Ich muss“ hörst du besonders oft in dir?",
+    "An wen erinnert dich dieser Satz?",
+    "Was davon möchtest du heute aus eigener Überzeugung behalten?",
+    "Wer wärst du vielleicht geworden, wenn niemand eine Vorstellung davon gehabt hätte, wie du sein solltest?",
+    "Wann hast du zum ersten Mal gemerkt, dass du etwas anderes willst, als man von dir erwartet?",
+    "Wie möchtest du auf Menschen wirken, die dir zum ersten Mal begegnen?",
+    "Was erfahren andere erst über dich, wenn sie dich lange kennen?",
+    "Wobei merkst du im Körper zuerst, dass etwas für dich nicht stimmt?",
+    "Was hast du heute gespürt, bevor du Worte dafür hattest?",
+    "Wann hast du zuletzt mitten in einem Gespräch deine Meinung geändert?",
+    "Was würdest du heute anders entscheiden als vor zehn Jahren?",
+    "Worin würdest du deinem jüngeren Ich heute widersprechen?",
+    "Was konnte dein jüngeres Ich, das du heute gern wieder könntest?",
+    "Worüber lachst du noch, wenn du längst wieder allein bist?",
+    "Welche Geschichte erzählst du immer wieder, und was bedeutet sie dir?",
+    "Was macht einen ganz gewöhnlichen Tag mit einem Menschen, den du liebst, für dich wertvoll?",
+    "Was hast du jemandem noch nie erzählt, weil du dachtest, er wüsste es längst?",
+    "Welche deiner Eigenheiten sollte ein digitales Abbild von dir unbedingt behalten?",
+    "Was dürfte ein digitales Abbild von dir niemals in deinem Namen sagen oder tun?",
+    "Welche Frage würdest du einem früheren Ich stellen, wenn du ihm heute begegnen könntest?",
+    "Welche Frage fehlt hier, wenn es darum geht, dich zu verstehen?"
+];
+  const pad = n => String(n).padStart(2, '0');
+  const note = byId('thought');
+  const select = byId('which');
+  const camera = byId('monitor');
+  const status = text => { byId('status').textContent = text; };
+  const supported = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+  let index = 0, state = 'idle', active = null, player = null, fileURL = null;
+  let entry = '', attempt = 0;
+  function filename() {
+    const d = new Date();
+    const day = [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+    const time = [d.getHours(),d.getMinutes(),d.getSeconds()].map(pad).join('-');
+    return 'Continuum_' + day + '_' + time + '_Frage-' + pad(index+1);
+  }
+  function warning(event) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+  function guard() {
+    window.removeEventListener('beforeunload', warning);
+    if (note.value || ['recording','finishing','review'].includes(state)) {
+      window.addEventListener('beforeunload', warning);
+    }
+    byId('clear').hidden = !note.value;
+  }
+  function render(next) {
+    state = next;
+    select.disabled = state !== 'idle';
+    byId('prev').disabled = select.disabled || index === 0;
+    byId('next').disabled = select.disabled || index === questions.length - 1;
+    byId('start').hidden = byId('guide').hidden = state !== 'idle';
+    byId('review').hidden = state !== 'review';
+    byId('recording').hidden = state !== 'recording';
+    byId('cancel').hidden = state !== 'asking';
+    guard();
+  }
+  function showQuestion(n) {
+    select.value = String(index);
+    if (state !== 'idle' || n === index || n < 0 || n >= questions.length) return;
+    if (note.value && !window.confirm('Frage wechseln und die Notiz hier löschen? Speichere sie vorher, wenn du sie behalten möchtest.')) return;
+    note.value = '';
+    entry = '';
+    index = n;
+    select.value = String(n);
+    byId('question').textContent = questions[n];
+    status('');
+    render('idle');
+  }
+  byId('prev').onclick = () => showQuestion(index-1);
+  byId('next').onclick = () => showQuestion(index+1);
+  select.onchange = () => showQuestion(Number(select.value));
+  note.oninput = guard;
+  byId('clear').onclick = () => {
+    if (window.confirm('Notiz aus diesem Feld löschen?')) {
+      note.value = '';
+      guard();
+      note.focus();
+    }
+  };
+  byId('saveNote').onclick = () => {
+    if (!entry) entry = filename();
+    const text = ['CONTINUUM · Frage ' + pad(index+1), new Date().toLocaleString('de-DE'), '', questions[index], '', note.value].join('\n');
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
+    link.href = url;
+    link.download = entry + '.txt';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
+  function release(session) {
+    clearInterval(session.timer);
+    session.stream.getTracks().forEach(track => track.stop());
+    camera.srcObject = null;
+    camera.hidden = true;
+  }
+  function discard() {
+    if (player) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      player.hidden = true;
+      player = null;
+    }
+    if (fileURL) URL.revokeObjectURL(fileURL);
+    fileURL = null;
+    byId('save').removeAttribute('href');
+    entry = '';
+  }
+  function finish(session, reason = '') {
+    if (session !== active || state !== 'recording') return;
+    if (reason) session.reason = reason;
+    render('finishing');
+    status('Aufnahme wird vorbereitet …');
+    try {
+      if (session.recorder.state !== 'inactive') session.recorder.stop();
+    } finally {
+      release(session);
+    }
+  }
+  function review(session) {
+    if (active !== session) return;
+    active = null;
+    release(session);
+    if (!session.chunks.length) {
+      render('idle');
+      status('Die Aufnahme ist leer. Bitte versuche es erneut oder nutze die Aufnahme-App deines Geräts.');
+      return;
+    }
+    const mime = session.chunks[0].type || session.recorder.mimeType;
+    const blob = new Blob(session.chunks, {type:mime});
+    session.chunks = [];
+    const ext = /mp4/i.test(mime) ? (session.video ? 'mp4' : 'm4a') : /ogg/i.test(mime) ? 'ogg' : /wav/i.test(mime) ? 'wav' : 'webm';
+    fileURL = URL.createObjectURL(blob);
+    player = byId(session.video ? 'film' : 'sound');
+    player.src = fileURL;
+    player.hidden = false;
+    byId('save').href = fileURL;
+    byId('save').download = entry + '.' + ext;
+    render('review');
+    status((session.reason || 'Aufnahme beendet.') + ' Prüfe die Vorschau und speichere deine Aufnahme als Datei.');
+    byId('save').focus({preventScroll:true});
+  }
+  async function record(video) {
+    if (state !== 'idle') return;
+    const id = ++attempt;
+    render('asking');
+    status(video ? 'Bitte gib Kamera und Mikrofon für diese Aufnahme frei.' : 'Bitte gib dein Mikrofon für diese Aufnahme frei.');
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: video ? {facingMode:'user',width:{ideal:1280},height:{ideal:720}} : false
+      });
+      if (id !== attempt || document.hidden) {
+        stream.getTracks().forEach(track => track.stop());
+        if (id === attempt) { render('idle'); status('Keine Aufnahme gestartet.'); }
+        return;
+      }
+      const recorder = new MediaRecorder(stream);
+      const session = {recorder,stream,video,chunks:[],bytes:0,reason:''};
+      active = session;
+      recorder.ondataavailable = event => {
+        if (active !== session || !event.data.size) return;
+        session.chunks.push(event.data);
+        session.bytes += event.data.size;
+        if (session.bytes >= 160000000) finish(session,'Die Aufnahme hat etwa 160 MB erreicht und wurde beendet.');
+      };
+      recorder.onstop = () => review(session);
+      recorder.onerror = () => finish(session,'Aufnahme unterbrochen. Die Datei ist möglicherweise unvollständig.');
+      for (const track of stream.getTracks()) {
+        track.onended = () => finish(session,'Kamera oder Mikrofon wurde getrennt.');
+      }
+      if (video) {
+        camera.muted = true;
+        camera.srcObject = stream;
+        camera.hidden = false;
+      }
+      entry = filename();
+      recorder.start(1000);
+      const started = Date.now();
+      byId('clock').textContent = '00:00';
+      session.timer = setInterval(() => {
+        const sec = Math.floor((Date.now()-started)/1000);
+        byId('clock').textContent = pad(Math.floor(sec/60)) + ':' + pad(sec%60);
+      }, 500);
+      render('recording');
+      status(video ? 'Videoaufnahme mit Ton läuft.' : 'Tonaufnahme läuft.');
+      byId('stop').focus({preventScroll:true});
+    } catch (error) {
+      if (id !== attempt) return;
+      if (active) release(active);
+      else if (stream) stream.getTracks().forEach(track => track.stop());
+      active = null;
+      render('idle');
+      const reason = error.name === 'NotAllowedError' ? 'Zugriff nicht freigegeben.' : 'Aufnahme konnte nicht starten.';
+      status(reason + ' Prüfe die Geräteeinstellungen oder nutze die Aufnahme-App deines Geräts. Du kannst auch einfach schreiben.');
+    }
+  }
+  byId('audio').onclick = () => record(false);
+  byId('video').onclick = () => record(true);
+  byId('cancel').onclick = () => {
+    ++attempt;
+    render('idle');
+    status('Keine Aufnahme gestartet. Eine noch offene Anfrage kannst du ablehnen.');
+  };
+  byId('stop').onclick = () => { if (active) finish(active); };
+  byId('discard').onclick = () => {
+    if (!window.confirm('Vorschau schließen? Ohne gespeicherte Datei geht die Aufnahme verloren. Bereits heruntergeladene Dateien bleiben erhalten.')) return;
+    discard();
+    status('');
+    render('idle');
+    byId('audio').focus();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && active) finish(active,'Die Seite wurde ausgeblendet. Die Aufnahme wurde beendet.');
+  });
+  window.addEventListener('pagehide', () => {
+    ++attempt;
+    if (active) {
+      const session = active;
+      active = null;
+      if (session.recorder.state !== 'inactive') session.recorder.stop();
+      release(session);
+    }
+    discard();
+    note.value = '';
+    render('idle');
+    status('');
+  });
+  note.value = '';
+  select.value = '0';
+  byId('qnav').hidden = byId('note').hidden = false;
+  byId('recorder').hidden = !supported;
+  byId('fallback').hidden = supported;
+  render('idle');
+})();
 </script>
 </body>
 </html>
