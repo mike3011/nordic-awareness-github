@@ -136,6 +136,12 @@
     #note textarea { background: #112633; color: #e8f0f8; resize: vertical; width: 100%; font: inherit; font-size: 1rem; margin: .5rem 0 .7rem; border: 1px solid #527482; border-radius: 10px; padding: .75rem; }
     #note textarea::placeholder { color: #a4bbca; }
     .meta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid #2c4652; }
+    .share-panel { margin-top: .9rem; padding: 1rem 1.1rem; border: 1px solid #2c4652; border-radius: 10px; background: rgba(145,227,206,.05); }
+    .share-panel p { margin: 0 0 .8rem; font-size: .95rem; color: #c9d7df; }
+    .share-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .share-links .btn { text-transform: none; letter-spacing: 0; font: 600 .94rem/1.3 var(--font-body); }
+    .share-panel .share-done { margin: .75rem 0 0; color: var(--sea); }
+    .share-panel .share-done:empty { display: none; }
     .card .meta button { font-size: .88rem; min-height: 40px; padding: .45rem .85rem; }
     .card #markDone[aria-pressed="true"] { border-color: var(--sand); color: var(--sand); }
     .all { margin-top: 1.4rem; }
@@ -369,7 +375,16 @@
 
           <div class="meta" id="meta" hidden>
             <button type="button" id="markDone" aria-pressed="false">Hab ich beantwortet</button>
-            <button type="button" id="share">Frage teilen</button>
+            <button type="button" id="share" aria-expanded="false" aria-controls="sharePanel">Frage teilen</button>
+          </div>
+          <div class="share-panel" id="sharePanel" hidden>
+            <p>Schick die Frage jemandem, dessen Antwort dich interessiert. Mitgeschickt wird nur die Frage, nie deine Antwort.</p>
+            <div class="share-links">
+              <a class="btn" id="shareWa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn" id="shareMail" href="mailto:">E-Mail</a>
+              <button type="button" id="shareCopy">Link kopieren</button>
+            </div>
+            <p class="share-done" id="shareDone" role="status"></p>
           </div>
 
           <details class="all" id="all" hidden>
@@ -687,6 +702,7 @@
     status('');
     render('idle');
     if (!quiet) { try { history.replaceState(null, '', '#frage-' + cur().nr); } catch (e) {} }
+    if (!sharePanel.hidden) fillShare();
   }
   function nextOpen(from) {
     for (let k = 1; k <= Q.length; k++) { const i = (from + k) % Q.length; if (!done.has(Q[i].nr)) return i; }
@@ -704,13 +720,41 @@
     if (done.has(cur().nr)) done.delete(cur().nr); else done.add(cur().nr);
     keep(); setDoneUI();
   };
+  const sharePanel = byId('sharePanel');
+  const shareData = () => ({ url: location.origin + location.pathname + '#frage-' + cur().nr, text: 'Eine Frage aus CONTINUUM: \u201E' + cur().q + '\u201C' });
+  function fillShare() {
+    const s = shareData();
+    byId('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(s.text + '\n' + s.url);
+    byId('shareMail').href = 'mailto:?subject=' + encodeURIComponent('Eine Frage f\u00FCr dich') + '&body=' + encodeURIComponent(s.text + '\n\n' + s.url);
+    byId('shareDone').textContent = '';
+  }
+  function toggleShare(open) {
+    sharePanel.hidden = !open;
+    byId('share').setAttribute('aria-expanded', String(open));
+    if (open) fillShare();
+  }
   byId('share').onclick = async () => {
-    const url = location.origin + location.pathname + '#frage-' + cur().nr;
-    try {
-      if (navigator.share) { await navigator.share({ title: 'CONTINUUM', text: cur().q, url }); return; }
-      await navigator.clipboard.writeText(cur().q + '\n' + url);
-      status('Frage und Link sind kopiert.');
-    } catch (e) { if (e && e.name !== 'AbortError') status('Teilen hat nicht geklappt. Du kannst den Link aus der Adresszeile kopieren.'); }
+    const touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    if (navigator.share && touch) {
+      const s = shareData();
+      try { await navigator.share({ title: 'CONTINUUM', text: s.text, url: s.url }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    toggleShare(sharePanel.hidden);
+  };
+  byId('shareCopy').onclick = async () => {
+    const s = shareData();
+    const t = s.text + '\n' + s.url;
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+    }
+    byId('shareDone').textContent = ok ? 'Kopiert. Du kannst Frage und Link jetzt einfügen, wo du magst.' : 'Kopieren hat nicht geklappt. Das ist der Link: ' + s.url;
   };
   byId('write').onclick = () => {
     const open = byId('note').hidden;
