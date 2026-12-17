@@ -127,6 +127,8 @@
     .card details li { margin: .3rem 0; }
     .card video, .card audio { display: block; width: 100%; max-height: 38vh; margin: .9rem 0; background: #071119; border-radius: .5rem; }
     .time { font-variant-numeric: tabular-nums; color: #ffbaa4; }
+    .meter { display: inline-block; width: 96px; height: 8px; border-radius: 4px; background: #22404b; overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 0; background: var(--sea); transition: width .1s linear; }
     #status { color: var(--sand); font-size: 1rem; margin: .8rem 0 0; }
     #status:empty { margin: 0; }
     #note { margin-top: 1.2rem; }
@@ -329,6 +331,7 @@
             <div id="recording" hidden>
               <div class="actions">
                 <span class="time" aria-label="Aufnahmedauer">● <span id="clock">00:00</span></span>
+                <span class="meter" title="Pegel deines Mikrofons" aria-hidden="true"><i id="meterBar"></i></span>
                 <button type="button" id="stop">Aufnahme beenden</button>
               </div>
             </div>
@@ -735,6 +738,10 @@
 
   function release(session) {
     clearInterval(session.timer);
+    clearInterval(session.meter);
+    clearTimeout(session.quietCheck);
+    if (session.ctx) { try { session.ctx.close(); } catch (e) {} session.ctx = null; }
+    byId('meterBar').style.width = '0';
     session.stream.getTracks().forEach(track => track.stop());
     camera.srcObject = null;
     camera.hidden = true;
@@ -773,7 +780,8 @@
     byId('save').href = fileURL;
     byId('save').download = entry + '.' + ext;
     render('review');
-    status((session.reason || 'Aufnahme beendet.') + ' Hör kurz rein und speichere sie als Datei.');
+    const quiet = session.analysed && session.peak < 0.012;
+    status((session.reason || 'Aufnahme beendet.') + (quiet ? ' Achtung: In dieser Aufnahme war kaum Ton zu hören. Prüfe dein Mikrofon und hör unbedingt kurz rein.' : ' Hör kurz rein und speichere sie als Datei.'));
     byId('save').focus({ preventScroll: true });
   }
   byId('save').addEventListener('click', () => {
@@ -783,6 +791,8 @@
   async function record(video) {
     if (state !== 'idle') return;
     const id = ++attempt;
+    let ctx = null;
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); } catch (e) { ctx = null; }
     render('asking');
     status(video ? 'Bitte gib Kamera und Mikrofon für diese Aufnahme frei.' : 'Bitte gib dein Mikrofon für diese Aufnahme frei.');
     let stream;
@@ -797,7 +807,7 @@
         return;
       }
       const recorder = new MediaRecorder(stream);
-      const session = { recorder, stream, video, chunks: [], bytes: 0, reason: '' };
+      const session = { recorder, stream, video, chunks: [], bytes: 0, reason: '', ctx, peak: 0, analysed: false };
       active = session;
       recorder.ondataavailable = event => {
         if (active !== session || !event.data.size) return;
@@ -818,11 +828,36 @@
         byId('clock').textContent = pad(Math.floor(sec / 60)) + ':' + pad(sec % 60);
       }, 500);
       render('recording');
+      if (ctx) {
+        try {
+          const source = ctx.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 1024;
+          source.connect(analyser);
+          if (ctx.state === 'suspended') ctx.resume();
+          const buf = new Uint8Array(analyser.fftSize);
+          let warned = false;
+          session.analysed = true;
+          session.meter = setInterval(() => {
+            analyser.getByteTimeDomainData(buf);
+            let sum = 0, top = 0;
+            for (const v of buf) { const d = (v - 128) / 128; sum += d * d; top = Math.max(top, Math.abs(d)); }
+            const rms = Math.sqrt(sum / buf.length);
+            session.peak = Math.max(session.peak, rms);
+            byId('meterBar').style.width = Math.min(100, top * 140).toFixed(0) + '%';
+            if (warned && rms > 0.02) { warned = false; status('Jetzt kommt Ton an. Die Aufnahme läuft.'); }
+          }, 100);
+          session.quietCheck = setTimeout(() => {
+            if (active === session && session.peak < 0.012) { warned = true; status('Ich höre gerade nichts vom Mikrofon. Prüfe, ob es stummgeschaltet ist oder ob im Browser das richtige Mikrofon ausgewählt ist.'); }
+          }, 5000);
+        } catch (e) { session.analysed = false; }
+      }
       status(video ? 'Videoaufnahme mit Ton läuft. Sprich die Frage am Anfang ruhig mit ein.' : 'Aufnahme läuft. Sprich die Frage am Anfang ruhig mit ein.');
       byId('stop').focus({ preventScroll: true });
     } catch (error) {
       if (id !== attempt) return;
       if (active) release(active);
+      else if (ctx) { try { ctx.close(); } catch (e) {} }
       else if (stream) stream.getTracks().forEach(track => track.stop());
       active = null;
       render('idle');
