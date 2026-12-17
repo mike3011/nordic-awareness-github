@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CONTINUUM – Digitales Bewusstsein und was von dir bleibt | Nordic Awareness</title>
-  <meta name="description" content="Was macht dich aus? 32 offene Fragen für dein Tagebuch. Stimme, Mimik und Gedanken privat festhalten und der Frage nach digitalem Bewusstsein nachgehen.">
+  <title>CONTINUUM – Was soll von dir bleiben? | Nordic Awareness</title>
+  <meta name="description" content="32 Fragen für dein persönliches Lebensarchiv. Zu jeder Frage erfährst du, warum ich sie stelle, und eine nordische Figur hilft, wenn sie dir zu viel ist. Antworte mit Ton, Video oder Text. Alles bleibt auf deinem Gerät.">
   <meta name="author" content="Mike Trepte">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0d1520">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Nordic Awareness">
   <meta property="og:url" content="https://nordic-awareness.com/continuum.html">
   <meta property="og:title" content="CONTINUUM – Was soll von dir bleiben?">
-  <meta property="og:description" content="32 Fragen für ein persönliches Lebensarchiv in deiner eigenen Stimme. Was macht dich aus, und was soll von dir bleiben?">
+  <meta property="og:description" content="Eine Frage am Abend. Deine Antwort, gesprochen, gefilmt oder geschrieben. 32 Fragen für ein persönliches Lebensarchiv.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="nordic-shell.css">
   <script type="application/ld+json">
@@ -24,7 +24,7 @@
     "@type": "Article",
     "mainEntityOfPage": "https://nordic-awareness.com/continuum.html",
     "headline": "CONTINUUM – Was soll von dir bleiben?",
-    "description": "Ein persönliches Lebensarchiv mit 32 Fragen zur Selbstreflexion, Audio- und Videoaufnahmen sowie Gedanken zu KI-Avataren und digitalem Bewusstsein.",
+    "description": "Ein persönliches Lebensarchiv mit 32 Fragen, Erläuterungen und nordischen Figuren als Hilfe, mit Audio- und Videoaufnahmen im Browser sowie Gedanken zu KI-Avataren und digitalem Bewusstsein.",
     "inLanguage": "de",
     "author": {"@type": "Person", "name": "Mike Trepte", "url": "https://nordic-awareness.com/ueber-uns.html"},
     "isPartOf": {"@type": "WebSite", "name": "Nordic Awareness", "url": "https://nordic-awareness.com/"},
@@ -32,7 +32,7 @@
   }
   </script>
   <style>
-    :root { --sand: #edce98; --sea: #91e3ce; --rule: #2b4250; }
+    :root { --sand: #edce98; --sea: #91e3ce; --rule: #2b4250; --ink: #09171f; }
     html { scroll-padding-top: 5rem; }
     :focus-visible { outline: 2px solid var(--sea); outline-offset: 5px; }
     .skip { position: fixed; top: -6rem; left: 1rem; z-index: 600; background: var(--bg); padding: .8rem; }
@@ -43,77 +43,189 @@
     main h1, main h2 { text-wrap: balance; }
     main h2 { margin: 0 0 1.3rem; font-size: clamp(2rem, 4vw, 2.85rem); }
     main p { text-wrap: pretty; }
+    [hidden] { display: none !important; }
+    .eyebrow { font: 600 .77rem/1.6 var(--font-body); text-transform: uppercase; letter-spacing: .21em; color: var(--sea); margin-bottom: 1.1rem; }
+    .eyebrow span { color: var(--sand); margin-inline: .5em; }
+    .wrap { width: min(100% - 3rem, 43rem); margin: auto; padding: clamp(3rem,6vw,5rem) 0; }
+    .wide { width: min(100% - 3rem, 64rem); margin: auto; padding: clamp(3rem,6vw,5rem) 0; }
+    .band { background: #11232e; border-block: 1px solid var(--rule); }
+    .letter { margin: 1.8rem 0; padding-left: 1.45rem; border-left: 2px solid var(--sand); color: #f5dfb9; font: italic clamp(1.45rem,2.4vw,1.9rem)/1.38 var(--font-display); }
+    main strong { color: var(--heading); }
+    .jump { font-size: .89em; }
+
+    /* Eröffnung */
     .opening { background: radial-gradient(ellipse at 74% 52%, #18323d, transparent 53%), #0d1520; border-bottom: 1px solid var(--rule); }
     .spread { display: grid; grid-template-columns: 1.06fr 1fr; gap: 1rem; align-items: center; max-width: 1180px; margin: auto; padding: clamp(2.5rem,5vw,5rem) 2rem; }
     .spread svg { width: 100%; display: block; }
-    .eyebrow { font: 600 .77rem/1.6 var(--font-body); text-transform: uppercase; letter-spacing: .21em; color: var(--sea); margin-bottom: 1.1rem; }
-    .eyebrow span { color: var(--sand); margin-inline: .5em; }
     h1 { font-size: clamp(3.35rem,6.9vw,5.9rem); line-height: 1; letter-spacing: -.035em; margin-bottom: 1.5rem; }
     h1 em { color: var(--sand); }
-    .lead { max-width: 28em; font-size: 1.09em; margin-bottom: 1.6rem; }
-    .jump { font-size: .89em; }
-    .jump span { display: inline-block; margin-left: .4rem; }
-    .essay, .prompt { width: min(100% - 3rem, 43rem); margin: auto; padding: clamp(3rem,6vw,5rem) 0; }
-    .essay + .essay { border-color: var(--rule); }
-    .letter { margin: 1.8rem 0; padding-left: 1.45rem; border-left: 2px solid var(--sand); color: #f5dfb9; font: italic clamp(1.45rem,2.4vw,1.9rem)/1.38 var(--font-display); }
-    .band { background: #11232e; border-block: 1px solid var(--rule); }
+    .lead { max-width: 28em; font-size: 1.09em; margin-bottom: 1.1rem; }
+    .promise { color: var(--sand); font: italic clamp(1.3rem,2vw,1.55rem)/1.35 var(--font-display); margin-bottom: 1.8rem; }
+    .cta { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+    .btn-main { display: inline-flex; align-items: center; gap: .55rem; min-height: 50px; padding: .75rem 1.3rem; border-radius: 999px; background: var(--sea); color: var(--ink) !important; font: 700 1rem/1.2 var(--font-body); text-decoration: none !important; box-shadow: 0 0 0 0 rgba(145,227,206,.5); transition: box-shadow .3s, transform .2s; }
+    .btn-main:hover { box-shadow: 0 0 0 6px rgba(145,227,206,.14); transform: translateY(-1px); }
+    .vessel-wrap { text-align: center; }
+    .vessel { display: block; width: min(100%, 300px); margin: auto; }
+    .st { opacity: 0; transform: translateY(-70px); transition: opacity .5s ease, transform .9s cubic-bezier(.3,1.35,.5,1); }
+    .st.on { opacity: 1; transform: none; }
+    .vessel-more { max-width: 25rem; margin: .7rem auto 0; text-align: left; font-size: .97rem; }
+    .vessel-more summary { cursor: pointer; width: fit-content; margin: auto; color: var(--sea); font-weight: 600; font-size: .95rem; }
+    .vessel-more div { margin-top: .9rem; padding: 1rem 1.1rem; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid #2f4a55; }
+    .vessel-more p + p { margin-top: .7rem; }
+    .vessel-note { margin: 1rem auto 0; max-width: 24rem; font-size: .92rem; color: #a9c2cf; }
+    .vessel-note b { color: var(--sand); font-weight: 600; }
+
+    /* Fragenkarte */
+    .intro-q { max-width: 36rem; }
+    .card { position: relative; margin: 2rem 0 1.5rem; padding: clamp(1.2rem, 3.4vw, 2.3rem); border-radius: 18px; background: linear-gradient(160deg, #0f2230 0%, #0b1823 70%); border: 1px solid #3c5d66; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; font-size: .88rem; color: var(--sea); }
+    .card-top .where { letter-spacing: .08em; text-transform: uppercase; font-weight: 600; font-size: .76rem; }
+    .card-top .where span { color: #8fb0bd; margin-left: .5em; letter-spacing: .04em; }
+    .nav { display: flex; gap: .45rem; }
+    .card button, .card .btn { display: inline-flex; gap: .5rem; justify-content: center; align-items: center; min-height: 44px; padding: .6rem .95rem; border: 1px solid #4b7d74; background: transparent; color: #a7efdb; border-radius: 999px; cursor: pointer; font: 600 .94rem/1.3 var(--font-body); text-decoration: none; }
+    .card button:enabled:hover, .card .btn:hover { border-color: #fff; color: #fff; }
+    .card button:disabled { opacity: .4; cursor: default; }
+    .nav button { width: 44px; padding: 0; font-size: 1.15rem; }
+    .card svg.i { width: 1.15rem; height: 1.15rem; stroke: currentColor; fill: none; stroke-width: 1.8; flex: none; }
+    .qlead { margin: 1.7rem 0 .5rem; font: italic clamp(1.1rem,1.8vw,1.3rem)/1.45 var(--font-display); color: #c9dbe4; }
+    .qlead:empty { display: none; }
+    .card h3 { margin: 1.4rem 0 1.4rem; font-size: clamp(1.8rem, 3.6vw, 2.55rem); color: var(--sand); line-height: 1.2; text-wrap: pretty; }
+    .qlead:not(:empty) + h3 { margin-top: .2rem; }
+    .done-mark { display: inline-block; margin-left: .3em; font-size: .55em; vertical-align: middle; color: var(--sea); font-family: var(--font-body); font-weight: 600; letter-spacing: .04em; }
+    .unfold { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .4rem; }
+    .card .ghost { border-color: transparent; background: rgba(145,227,206,.07); color: #cfeee4; }
+    .card .ghost[aria-expanded="true"] { background: rgba(237,206,152,.12); color: var(--sand); }
+    .panel { margin: .9rem 0 .4rem; padding: 1.1rem 1.2rem; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid #2f4a55; font-size: 1rem; animation: rise .35s ease; }
+    .panel p + p { margin-top: .7rem; }
+    .panel .label { display: block; font: 600 .74rem/1.5 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--sea); margin-bottom: .2rem; }
+    .figure { display: grid; grid-template-columns: 72px 1fr; gap: 1rem; align-items: start; }
+    .figure img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(237,206,152,.55); box-shadow: 0 0 0 5px rgba(237,206,152,.08); }
+    .figure .who { color: var(--sand); font: italic 1.25rem/1.2 var(--font-display); }
+    .figure .who span { font: 600 .74rem/1.4 var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: #8fb0bd; margin-left: .45rem; font-style: normal; }
+    .figure q { display: block; margin: .35rem 0 .5rem; color: #e6eff5; font-size: 1.06rem; quotes: "„" "“"; }
+    .nott { margin-top: 1rem; padding-top: .9rem; border-top: 1px dashed #355260; display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+    .nott img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; opacity: .9; }
+    .nott p { flex: 1 1 14rem; margin: 0; font-size: .97rem; }
+    .crisis { margin-top: .9rem; font-size: .9rem; color: #a9c2cf; }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1.4rem; }
+    .choose-label { margin: 1.6rem 0 .6rem; font-size: .95rem; color: #cfe1e9; }
+    .choose { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+    .card .choose button { flex-direction: column; gap: .3rem; min-height: 92px; padding: .85rem .5rem; border-radius: 14px; border-color: #4b7d74; background: rgba(145,227,206,.07); color: #e4f6f0; font-size: 1rem; }
+    .card .choose button:enabled:hover { background: rgba(145,227,206,.14); border-color: var(--sea); color: #fff; }
+    .card .choose button[aria-expanded="true"] { border-color: var(--sand); color: var(--sand); }
+    .choose svg.i { width: 1.6rem; height: 1.6rem; color: var(--sea); }
+    .choose small { font: 400 .8rem/1.2 var(--font-body); color: #9fc3c9; }
+    .vow { display: flex; gap: .8rem; align-items: flex-start; margin: 1.2rem 0 0; padding: .95rem 1.05rem; border-radius: 12px; background: rgba(237,206,152,.08); border: 1px solid rgba(237,206,152,.28); font-size: .97rem; line-height: 1.5; color: #dfe9ee; }
+    .vow svg { flex: none; width: 1.4rem; height: 1.4rem; margin-top: .1rem; stroke: var(--sand); fill: none; stroke-width: 1.7; }
+    .vow strong { color: var(--sand); }
+    .card #save { background: var(--sea); color: var(--ink); border-color: var(--sea); }
+    .card #stop { color: #ffcebd; border-color: #db9383; }
+    .privacy { margin: 1.1rem 0 0; font-size: .92rem; line-height: 1.55; color: #a9c2cf; }
+    .card details { margin-top: .5rem; font-size: .92rem; color: #a9c2cf; }
+    .card summary { cursor: pointer; color: var(--sea); width: fit-content; }
+    .card details ul { margin: .6rem 0 0 1.1rem; }
+    .card details li { margin: .3rem 0; }
+    .card video, .card audio { display: block; width: 100%; max-height: 38vh; margin: .9rem 0; background: #071119; border-radius: .5rem; }
+    .time { font-variant-numeric: tabular-nums; color: #ffbaa4; }
+    #status { color: var(--sand); font-size: 1rem; margin: .8rem 0 0; }
+    #status:empty { margin: 0; }
+    #note { margin-top: 1.2rem; }
+    #note label { font-size: .95rem; }
+    #note textarea { background: #112633; color: #e8f0f8; resize: vertical; width: 100%; font: inherit; font-size: 1rem; margin: .5rem 0 .7rem; border: 1px solid #527482; border-radius: 10px; padding: .75rem; }
+    #note textarea::placeholder { color: #a4bbca; }
+    .meta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.3rem; padding-top: 1.1rem; border-top: 1px solid #2c4652; }
+    .card .meta button { font-size: .88rem; min-height: 40px; padding: .45rem .85rem; }
+    .card #markDone[aria-pressed="true"] { border-color: var(--sand); color: var(--sand); }
+    .all { margin-top: 1.4rem; }
+    .all summary { font-weight: 600; }
+    .all h4 { margin: 1.1rem 0 .35rem; font: 600 .74rem/1.5 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: #8fb0bd; }
+    .all ol { list-style: none; margin: 0 !important; }
+    .all li { margin: 0 !important; }
+    .card .all li button { display: flex; width: 100%; justify-content: flex-start; text-align: left; border: 0; border-radius: 8px; padding: .5rem .6rem; min-height: 0; color: #cfe1e9; font-weight: 400; font-size: .97rem; }
+    .card .all li button:hover { background: rgba(145,227,206,.07); color: #fff; }
+    .all li button .n { color: #6f93a1; font-variant-numeric: tabular-nums; margin-right: .7rem; min-width: 1.7rem; }
+    .all li button.cur { background: rgba(237,206,152,.1); color: var(--sand); }
+    .all li button.ok::after { content: "✓"; margin-left: auto; padding-left: .8rem; color: var(--sea); }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* Zettel */
+    .stage { position: relative; max-width: 34rem; margin: 2.2rem auto 1rem; aspect-ratio: 5 / 4; container-type: inline-size; }
+    .stage svg { position: absolute; left: 30%; top: 2%; width: 40%; height: 96%; }
+    .note { position: absolute; z-index: 2; max-width: 40%; padding: .45em .7em; border: 0; border-radius: 2px; cursor: pointer; background: #f1deb3; color: #3b2f1c; text-align: left; font: italic 600 clamp(.78rem, 3.5cqi, 1.12rem)/1.22 var(--font-display); box-shadow: 0 10px 18px -8px rgba(0,0,0,.6); transform: rotate(var(--r)); transition: transform .7s cubic-bezier(.5,-.2,.7,.4), opacity .7s; }
+    .note:nth-of-type(even) { background: #e9d3a4; }
+    .note:hover { transform: rotate(var(--r)) translateY(-3px); }
+    .note.off { transform: translateY(150%) rotate(calc(var(--r) * 4)); opacity: 0; pointer-events: none; }
+    .stage-hint { text-align: center; font-size: .92rem; color: #a9c2cf; }
+    .under { text-align: center; margin: .4rem auto 0; max-width: 30rem; }
+    .under p { color: var(--sand); font: italic clamp(1.35rem,2.3vw,1.7rem)/1.35 var(--font-display); }
+    .under button { margin-top: .8rem; min-height: 42px; padding: .5rem 1rem; border-radius: 999px; border: 1px solid #4b7d74; background: transparent; color: #a7efdb; font: 600 .92rem var(--font-body); cursor: pointer; }
+    .worlds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.4rem 0 1rem; }
+    .world { padding: 1.3rem 1.2rem; border-radius: 14px; border: 1px solid #2f4a55; background: rgba(255,255,255,.025); font-size: .98rem; }
+    .world b { display: block; margin-bottom: .35rem; color: var(--sand); font: italic 400 1.6rem/1.1 var(--font-display); }
+
+    /* Gefäß füllen */
+    .fill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 1rem; align-items: start; }
+    .fill-col { padding: 1.2rem 1.3rem .6rem; border: 1px solid #2f4a55; border-radius: 14px; background: rgba(255,255,255,.025); }
+    .fill-col .side { margin: 0; font: 600 .74rem/1.5 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--sea); }
+    main .fill-col h3 { margin: .2rem 0 .5rem; font-size: 1.55rem; color: var(--sand); }
+    .stone { border-top: 1px solid #2c4652; }
+    .stone summary { list-style: none; cursor: pointer; display: flex; gap: .75rem; align-items: center; padding: .8rem 0; color: #e4eef2; font-weight: 600; font-size: 1rem; }
+    .stone summary::-webkit-details-marker { display: none; }
+    .stone summary::before { content: ""; flex: none; width: 15px; height: 10px; border-radius: 50%; background: var(--c, #cdb58a); transform: rotate(-14deg); box-shadow: inset -2px -2px 0 rgba(0,0,0,.18); }
+    .stone summary::after { content: "+"; margin-left: auto; color: var(--sea); font-weight: 400; font-size: 1.25rem; line-height: 1; }
+    .stone[open] summary::after { content: "–"; }
+    .stone .body { padding: 0 0 1rem 1.7rem; font-size: .98rem; }
+    .stone .body p + p { margin-top: .7rem; }
+    .safe { margin-top: 1rem; }
+    /* KI-Spiegel */
+    .prompt-box { position: relative; margin: 1.6rem 0; padding: 1.3rem 1.3rem 1.1rem; border-radius: 14px; background: #0b1823; border: 1px solid #3c5d66; }
+    .prompt-box p { margin: 0 0 1rem; color: #e1ecf2; font-size: 1.02rem; }
+    .prompt-box button { min-height: 44px; padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid var(--sea); background: var(--sea); color: var(--ink); font: 700 .95rem var(--font-body); cursor: pointer; }
+
+    /* Archiv */
     .steps { margin: 2rem 0 0; list-style: none; counter-reset: step; }
     .steps li { position: relative; border-top: 1px solid #33505b; padding: 1.4rem 0 1.4rem 3.4rem; counter-increment: step; }
     .steps li::before { content: counter(step,decimal-leading-zero); font: italic 1.7rem var(--font-display); color: var(--sand); position:absolute; left:0; top:1.55rem; }
-    .steps strong { display: block; font-size: 1.02em; color: var(--heading); margin-bottom: .3rem; }
-    .opening .jump + .jump { margin-left: 1.4em; }
-    .essay strong { color: var(--heading); }
-    .essay h3 { margin: 2rem 0 1rem; font-size: 1.8rem; }
-    .journal { background: #0c1924; border: 1px solid #41616a; padding: clamp(1rem, 3vw, 2rem); margin: 2rem 0; border-radius: 12px; }
-    .journal [hidden] { display: none; }
-    .qnav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
-    .qnav { justify-content: space-between; font-size: .9rem; color: var(--sea); gap: .3rem; }
-    .journal h3 { margin: 1.6rem 0; font-size: clamp(1.7rem, 3.2vw, 2.25rem); color: var(--sand); line-height: 1.24; text-wrap: pretty; }
-    .journal .fine { margin: 1rem 0; font-size: .94rem; line-height: 1.55; color: #b6cbd7; }
-    .journal button, .journal select, .journal a { display: inline-flex; gap: .55rem; justify-content: center; align-items: center; min-height: 46px; padding: .65rem .95rem; border: 1px solid #518679; background: transparent; color: #a7efdb; border-radius: 6px; cursor: pointer; font: 600 .95rem/1.35 var(--font-body); text-decoration: none; }
-    .journal select { color-scheme: dark; background: #102634; padding: .3rem; }
-    .qnav button { width: 46px; padding: 0; font-size: 1.4rem; }
-    .journal button:disabled, .journal select:disabled { opacity: .43; cursor: default; }
-    .journal #audio, .journal #save { color: #09171f; background: var(--sea); }
-    .journal #stop { color: #ffcebd; border-color: #db9383; }
-    .journal button:enabled:hover, .journal a:hover { border-color: var(--white); filter: brightness(1.1); }
-    .journal button svg { width: 1.2rem; height: 1.2rem; stroke: currentColor; fill: none; stroke-width: 1.8; }
-    .journal video, .journal audio { display: block; width: 100%; max-height: 38vh; margin: .9rem 0; background: #071119; border-radius: .4rem; }
-    .journal .time { font-variant-numeric: tabular-nums; color: #ffbaa4; }
-    .journal #status { color: var(--sand); font-size: 1rem; }
-    .journal #status:empty { margin: 0; }
-    .journal #note { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid #33505b; font-size: 1rem; }
-    .journal #note span { color: #b6cbd7; }
-    .journal textarea { background: #112633; color: #e8f0f8; resize: vertical; width: 100%; font: inherit; margin: .6rem 0 .85rem; border: 1px solid #527482; border-radius: 5px; padding: .75rem; }
-    .journal textarea::placeholder { color: #a4bbca; }
-    .journal textarea:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
-    .journal .fine:last-child { margin-bottom: 0; }
-    @media (max-width: 520px) {
-      .journal { margin-inline: -.5rem; }
-      .actions > * { width: 100%; }
-      .actions { text-align: center; }
-      .opening .jump + .jump { display:block; margin: .75rem 0 0; }
-    }
+    .steps strong { display: block; font-size: 1.02em; margin-bottom: .3rem; }
+    .wrap h3 { margin: 2rem 0 1rem; font-size: 1.8rem; }
+
+    /* Schluss */
     .byline { font: italic 1.55rem var(--font-display); color: var(--sand); margin: 1.7rem 0; }
-    .aside { font-size: .89em; padding-top: 1.6rem; margin: 2.2rem 0 1.7rem; border-top: 1px solid var(--rule); }
+    .next { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.2rem 0 1.2rem; }
+    .next a { display: block; padding: 1.3rem 1.3rem 1.2rem; border-radius: 14px; border: 1px solid #2f4a55; background: rgba(255,255,255,.025); color: #bfd0dc; text-decoration: none; transition: border-color .2s, transform .2s; }
+    .next a:hover { border-color: var(--sea); color: #fff; transform: translateY(-2px); }
+    .next b { display: block; color: var(--sand); font: italic 400 1.45rem/1.2 var(--font-display); margin-bottom: .35rem; }
+    .next span { font-size: .97rem; }
+    .fine { font-size: .9rem; color: #a9c2cf; }
+
     @media (min-width: 851px) and (max-width: 960px) {
       .na-shell-nav { gap: 12px; padding-inline: 16px; }
       .na-shell-links { gap: 14px; }
     }
     @media (max-width: 760px) {
       .spread { display: flex; flex-direction: column; padding: 2.7rem 1.5rem 1.3rem; gap: .8rem; }
-      .spread svg { width: min(83%, 20rem); }
+      .spread svg { width: min(70%, 15rem); margin: auto; }
       .opening { background: radial-gradient(ellipse at 50% 77%, #18323d, transparent 57%); }
       h1 { font-size: clamp(2.95rem,12.7vw,4.35rem); }
       .eyebrow { font-size: .7rem; letter-spacing: .16em; }
       .steps li { padding-left: 2.6rem; }
       .steps li::before { font-size: 1.4rem; }
+      .worlds, .next, .fill-grid { grid-template-columns: 1fr; }
+      .stage { aspect-ratio: 1 / 1; }
+      .stage svg { left: 27%; width: 46%; }
+    }
+    @media (max-width: 520px) {
+      .card { margin-inline: -.6rem; border-radius: 14px; }
+      .actions > button, .actions > a { flex: 1 1 100%; }
     }
     @media (max-width: 375px) {
       .na-shell-header .na-shell-brand, .na-shell-footer a.na-shell-brand { font-size: 17px; }
       .na-shell-header .na-shell-nav { padding-inline: 12px; gap: 6px; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .st, .note, .panel, .btn-main, .next a { transition: none; animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -127,145 +239,91 @@
           <p class="eyebrow">Continuum <span aria-hidden="true">·</span> Memento mori</p>
           <h1>Was soll von<br>dir <em>bleiben?</em></h1>
           <p class="lead">Auf einem Video sieht man, wie du lachst. Wie aber erfährt jemand, was dich im Stillen beschäftigt hat, woran du gezweifelt hast und wie du zu dem Menschen geworden bist, der du heute bist?</p>
-          <a class="jump" href="#tagebuch">Zum Fragen-Tagebuch ↓</a>
-          <a class="jump" href="#anfangen">Wie fange ich an?</a>
+          <p class="promise">Eine Frage. Deine Antwort, ob gesprochen, gefilmt oder geschrieben. Alles bleibt bei dir.</p>
+          <div class="cta">
+            <a class="btn-main" href="#frage">Zur Frage für heute <span aria-hidden="true">↓</span></a>
+            <a class="jump" href="#idee">Warum ich das mache</a>
+          </div>
         </div>
-        <svg viewBox="0 0 520 470" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <div class="vessel-wrap">
+<svg class="vessel" viewBox="0 0 320 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ein schlichtes Gefäß. Für jede beantwortete Frage liegt ein kleiner Stein darin.">
   <defs>
-    <linearGradient id="sky" x2="0" y2="1">
-      <stop stop-color="#0d1520" stop-opacity="0"/><stop offset=".46" stop-color="#20424f"/>
-      <stop offset=".81" stop-color="#5a9c98"/><stop offset="1" stop-color="#ffdfae"/>
-    </linearGradient>
-    <linearGradient id="lake" x2="0" y2="1">
-      <stop stop-color="#90c2b5"/><stop offset=".32" stop-color="#285460"/><stop offset="1" stop-color="#0a1828"/>
-    </linearGradient>
-    <linearGradient id="glaze">
-      <stop stop-color="#81cbbb" stop-opacity=".55"/><stop offset=".18" stop-color="#58948f" stop-opacity=".18"/>
-      <stop offset=".54" stop-color="#06172d" stop-opacity="0"/><stop offset=".85" stop-color="#010714" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#819fa2" stop-opacity=".38"/>
-    </linearGradient>
-    <radialGradient id="light">
-      <stop stop-color="#ffe4ae" stop-opacity=".56"/><stop offset="1" stop-color="#e8c99a" stop-opacity="0"/>
-    </radialGradient>
-    <path id="vessel" d="M56 228C66 318 120 373 190 400L197 417Q260 430 323 417L330 400C400 373 454 318 464 228Z"/>
-    <clipPath id="inside"><use href="#vessel"/></clipPath>
-    <clipPath id="horizon"><path d="M56 228Q260 -153 464 228Q260 285 56 228Z"/></clipPath>
-    <path id="pine" d="M0 0l-2-2 1-10-9 2 6-7-5 1 6-9-4 1 5-9-3 1 5-17 4 16-2-1 5 10-4-1 5 9-4-1 6 8-9-3 1 12Z"/>
-    <path id="star" d="M0-9L1.3-1.6 7 0 1.3 1.6 0 9-1.3 1.6-7 0-1.3-1.6Z"/>
+    <path id="body" d="M116 58C116 76 119 84 112 94C72 120 52 152 52 192C52 258 90 314 122 320H198C230 314 268 258 268 192C268 152 248 120 208 94C201 84 204 76 204 58Z"/>
+    <clipPath id="inner"><use href="#body"/></clipPath>
   </defs>
-  <g stroke="#c3a87a" stroke-width=".8">
-    <circle cx="260" cy="225" r="189" opacity=".58"/>
-    <path d="M46 228Q260 171 474 228" opacity=".65"/>
-    <path d="M36 227H9M484 227H511M260 15V4" opacity=".7"/>
-    <path d="M141 78Q260 -30 379 78" stroke-dasharray="1 6"/>
-  </g>
-  <g clip-path="url(#horizon)">
-    <path fill="url(#sky)" d="M55 32H465V259H55Z"/>
-    <circle cx="260" cy="163" r="112" fill="url(#light)"/>
-    <circle cx="260" cy="163" r="39" fill="#ffe5b4"/>
-    <path d="M42 163L142 154 156 162 178 158 187 169 209 174 223 188 249 196 275 183 282 184 310 163 328 167 341 151 367 145 409 162 476 207V232H42Z" fill="#527e80"/>
-    <path d="M310 163L282 184 275 183 249 196 268 191 284 191 291 184 296 185ZM341 151L328 167 352 160 358 154 367 145 351 155Z" fill="#a5beb0"/>
-    <path d="M50 183L115 151 144 168 160 172 174 181 194 188 211 198 263 215 281 226H50Z" fill="#305562"/>
-    <path d="M448 122L398 153 369 167 357 179 330 185 307 199 265 211 230 224H448Z" fill="#264856"/>
-    <path d="M50 174L112 181 130 194 163 200 197 213 242 224H50ZM375 191L405 176 465 161V225H290L322 210 345 206Z" fill="#132f40"/>
-    <g fill="#132f40">
-      <use href="#pine" transform="translate(113 189) scale(.8)"/><use href="#pine" transform="translate(127 194) scale(1.25)"/><use href="#pine" transform="translate(140 199) scale(.94)"/>
-      <use href="#pine" transform="translate(150 204) scale(.6)"/><use href="#pine" transform="translate(160 205) scale(.7)"/><use href="#pine" transform="translate(174 210) scale(.47)"/>
-      <use href="#pine" transform="translate(353 204) scale(.58)"/><use href="#pine" transform="translate(363 201) scale(.84)"/><use href="#pine" transform="translate(374 195) scale(.73)"/>
-      <use href="#pine" transform="translate(385 190) scale(1.44)"/><use href="#pine" transform="translate(400 185) scale(.85)"/>
-    </g>
-    <path d="M40 222H480V265H40Z" fill="url(#lake)"/>
-    <path d="M46 222L155 225 122 227 212 232 147 232 170 236 48 239ZM482 221L395 226 415 229 302 233 393 236 329 242 480 242Z" fill="#1b3746"/>
-  </g>
-  <g clip-path="url(#inside)">
-    <use href="#vessel" fill="url(#lake)"/>
-    <path d="M55 227H465L404 234 336 241 401 242 268 249 142 246 196 242 104 237Z" fill="#568b8b"/>
-    <path d="M55 227L130 229 187 235 135 235 150 239 69 234M460 227L390 228 358 232 403 233 345 239 451 232" fill="#203849"/>
-    <path d="M40 238Q260 317 480 238V439H40Z" fill="#0c2536" opacity=".54"/>
-    <g stroke="#76ada7" stroke-width="1" opacity=".56">
-      <path d="M52 253Q260 337 468 253M60 272Q260 363 460 272M66 288Q260 391 454 288M69 301Q260 419 451 301M78 320Q260 437 442 320M98 346Q260 450 422 346M115 362Q260 460 405 362"/>
-    </g>
-    <use href="#vessel" fill="url(#glaze)"/>
-  </g>
-  <path d="M227 223h66m-78 3h47m7 0h38m-74 4h51m-69 4h42m7 0h26m-68 5h72m-43 5h30m-45 5h28m-15 5h18m-23 6h13" stroke="#ffe0a6" stroke-width="1.7" stroke-linecap="round"/>
-  <g stroke="#e9c995" stroke-width="1.35">
-    <path d="M56 228C66 318 120 373 190 400L197 417Q260 430 323 417L330 400C400 373 454 318 464 228Q260 285 56 228Z"/>
-    <path d="M190 400Q260 415 330 400M58 239Q260 300 462 239" opacity=".72"/>
-  </g>
-  <g fill="#ffdda5">
-    <use href="#star" transform="translate(260 36) scale(1.65)"/><use href="#star" transform="translate(158 99) scale(.74)"/>
-    <use href="#star" transform="translate(320 115) scale(.68)"/><use href="#star" transform="translate(102 115) scale(.46)"/>
-    <circle cx="186" cy="136" r="1.6"/><circle cx="219" cy="88" r="1"/><circle cx="179" cy="77" r="1.3"/>
-    <circle cx="240" cy="108" r="1.6"/><circle cx="273" cy="75" r="1"/><circle cx="305" cy="65" r="1.6"/>
-    <circle cx="349" cy="93" r="1.2"/><circle cx="379" cy="123" r="1.4"/><circle cx="201" cy="112" r="1"/>
-    <circle cx="320" cy="84" r="1.2"/><circle cx="137" cy="115" r="1.2"/><circle cx="289" cy="106" r="1"/>
-  </g>
+  <ellipse cx="160" cy="328" rx="104" ry="8" fill="#000" opacity=".28"/>
+  <use href="#body" fill="#12242f"/>
+  <g clip-path="url(#inner)" id="stones"><g transform="translate(149.6 307.1) rotate(-1)"><g class="st"><ellipse rx="12.8" ry="8.0" fill="#c2a77c"/><ellipse cx="-3.6" cy="-3.0" rx="5.8" ry="2.2" fill="#fff" opacity=".2"/><ellipse cy="2.8" rx="10.2" ry="3.2" fill="#000" opacity=".12"/></g></g><g transform="translate(171.3 307.4) rotate(-13)"><g class="st"><ellipse rx="11.4" ry="9.1" fill="#cdb58a"/><ellipse cx="-3.2" cy="-3.5" rx="5.1" ry="2.5" fill="#fff" opacity=".2"/><ellipse cy="3.2" rx="9.1" ry="3.6" fill="#000" opacity=".12"/></g></g><g transform="translate(125.5 309.8) rotate(-21)"><g class="st"><ellipse rx="14.8" ry="7.3" fill="#d9c7a1"/><ellipse cx="-4.1" cy="-2.8" rx="6.7" ry="2.0" fill="#fff" opacity=".2"/><ellipse cy="2.6" rx="11.8" ry="2.9" fill="#000" opacity=".12"/></g></g><g transform="translate(192.4 310.6) rotate(11)"><g class="st"><ellipse rx="12.8" ry="8.2" fill="#b39873"/><ellipse cx="-3.6" cy="-3.1" rx="5.8" ry="2.3" fill="#fff" opacity=".2"/><ellipse cy="2.9" rx="10.2" ry="3.3" fill="#000" opacity=".12"/></g></g><g transform="translate(159.0 294.4) rotate(19)"><g class="st"><ellipse rx="14.5" ry="7.7" fill="#8fa7a3"/><ellipse cx="-4.1" cy="-2.9" rx="6.5" ry="2.2" fill="#fff" opacity=".2"/><ellipse cy="2.7" rx="11.6" ry="3.1" fill="#000" opacity=".12"/></g></g><g transform="translate(111.1 295.6) rotate(20)"><g class="st"><ellipse rx="13.6" ry="8.2" fill="#8fa7a3"/><ellipse cx="-3.8" cy="-3.1" rx="6.1" ry="2.3" fill="#fff" opacity=".2"/><ellipse cy="2.9" rx="10.9" ry="3.3" fill="#000" opacity=".12"/></g></g><g transform="translate(185.2 294.3) rotate(-7)"><g class="st"><ellipse rx="13.2" ry="8.3" fill="#7f9692"/><ellipse cx="-3.7" cy="-3.2" rx="5.9" ry="2.3" fill="#fff" opacity=".2"/><ellipse cy="2.9" rx="10.6" ry="3.3" fill="#000" opacity=".12"/></g></g><g transform="translate(134.8 295.8) rotate(-18)"><g class="st"><ellipse rx="12.9" ry="7.1" fill="#7f9692"/><ellipse cx="-3.6" cy="-2.7" rx="5.8" ry="2.0" fill="#fff" opacity=".2"/><ellipse cy="2.5" rx="10.3" ry="2.8" fill="#000" opacity=".12"/></g></g><g transform="translate(207.3 295.1) rotate(0)"><g class="st"><ellipse rx="11.4" ry="7.4" fill="#a89b85"/><ellipse cx="-3.2" cy="-2.8" rx="5.1" ry="2.1" fill="#fff" opacity=".2"/><ellipse cy="2.6" rx="9.1" ry="3.0" fill="#000" opacity=".12"/></g></g><g transform="translate(152.4 279.1) rotate(13)"><g class="st"><ellipse rx="13.9" ry="7.8" fill="#9db1b5"/><ellipse cx="-3.9" cy="-3.0" rx="6.3" ry="2.2" fill="#fff" opacity=".2"/><ellipse cy="2.7" rx="11.1" ry="3.1" fill="#000" opacity=".12"/></g></g><g transform="translate(199.9 279.4) rotate(-21)"><g class="st"><ellipse rx="13.1" ry="7.7" fill="#a89b85"/><ellipse cx="-3.7" cy="-2.9" rx="5.9" ry="2.2" fill="#fff" opacity=".2"/><ellipse cy="2.7" rx="10.5" ry="3.1" fill="#000" opacity=".12"/></g></g><g transform="translate(175.9 279.6) rotate(3)"><g class="st"><ellipse rx="13.1" ry="9.3" fill="#c2a77c"/><ellipse cx="-3.7" cy="-3.5" rx="5.9" ry="2.6" fill="#fff" opacity=".2"/><ellipse cy="3.3" rx="10.5" ry="3.7" fill="#000" opacity=".12"/></g></g><g transform="translate(222.6 282.7) rotate(-1)"><g class="st"><ellipse rx="12.9" ry="7.4" fill="#8fa7a3"/><ellipse cx="-3.6" cy="-2.8" rx="5.8" ry="2.1" fill="#fff" opacity=".2"/><ellipse cy="2.6" rx="10.3" ry="3.0" fill="#000" opacity=".12"/></g></g><g transform="translate(125.6 280.6) rotate(-17)"><g class="st"><ellipse rx="14.5" ry="7.4" fill="#cdb58a"/><ellipse cx="-4.1" cy="-2.8" rx="6.5" ry="2.1" fill="#fff" opacity=".2"/><ellipse cy="2.6" rx="11.6" ry="3.0" fill="#000" opacity=".12"/></g></g><g transform="translate(102.8 279.1) rotate(-12)"><g class="st"><ellipse rx="11.8" ry="7.5" fill="#b39873"/><ellipse cx="-3.3" cy="-2.9" rx="5.3" ry="2.1" fill="#fff" opacity=".2"/><ellipse cy="2.6" rx="9.4" ry="3.0" fill="#000" opacity=".12"/></g></g><g transform="translate(116.1 267.5) rotate(19)"><g class="st"><ellipse rx="12.7" ry="7.2" fill="#8fa7a3"/><ellipse cx="-3.6" cy="-2.7" rx="5.7" ry="2.0" fill="#fff" opacity=".2"/><ellipse cy="2.5" rx="10.2" ry="2.9" fill="#000" opacity=".12"/></g></g><g transform="translate(191.4 268.7) rotate(3)"><g class="st"><ellipse rx="12.8" ry="7.2" fill="#9db1b5"/><ellipse cx="-3.6" cy="-2.7" rx="5.8" ry="2.0" fill="#fff" opacity=".2"/><ellipse cy="2.5" rx="10.2" ry="2.9" fill="#000" opacity=".12"/></g></g><g transform="translate(212.6 265.4) rotate(-14)"><g class="st"><ellipse rx="10.7" ry="7.1" fill="#cdb58a"/><ellipse cx="-3.0" cy="-2.7" rx="4.8" ry="2.0" fill="#fff" opacity=".2"/><ellipse cy="2.5" rx="8.6" ry="2.8" fill="#000" opacity=".12"/></g></g><g transform="translate(93.2 266.4) rotate(23)"><g class="st"><ellipse rx="13.1" ry="8.9" fill="#cdb58a"/><ellipse cx="-3.7" cy="-3.4" rx="5.9" ry="2.5" fill="#fff" opacity=".2"/><ellipse cy="3.1" rx="10.5" ry="3.6" fill="#000" opacity=".12"/></g></g><g transform="translate(167.7 265.4) rotate(11)"><g class="st"><ellipse rx="14.1" ry="8.0" fill="#8fa7a3"/><ellipse cx="-3.9" cy="-3.0" rx="6.3" ry="2.2" fill="#fff" opacity=".2"/><ellipse cy="2.8" rx="11.3" ry="3.2" fill="#000" opacity=".12"/></g></g><g transform="translate(142.2 265.3) rotate(5)"><g class="st"><ellipse rx="14.9" ry="8.1" fill="#7f9692"/><ellipse cx="-4.2" cy="-3.1" rx="6.7" ry="2.3" fill="#fff" opacity=".2"/><ellipse cy="2.8" rx="11.9" ry="3.2" fill="#000" opacity=".12"/></g></g><g transform="translate(178.7 254.4) rotate(-9)"><g class="st"><ellipse rx="12.2" ry="9.4" fill="#b39873"/><ellipse cx="-3.4" cy="-3.6" rx="5.5" ry="2.6" fill="#fff" opacity=".2"/><ellipse cy="3.3" rx="9.8" ry="3.8" fill="#000" opacity=".12"/></g></g><g transform="translate(200.9 253.1) rotate(10)"><g class="st"><ellipse rx="12.2" ry="9.3" fill="#9db1b5"/><ellipse cx="-3.4" cy="-3.5" rx="5.5" ry="2.6" fill="#fff" opacity=".2"/><ellipse cy="3.3" rx="9.8" ry="3.7" fill="#000" opacity=".12"/></g></g><g transform="translate(110.6 254.7) rotate(24)"><g class="st"><ellipse rx="14.6" ry="8.9" fill="#d9c7a1"/><ellipse cx="-4.1" cy="-3.4" rx="6.6" ry="2.5" fill="#fff" opacity=".2"/><ellipse cy="3.1" rx="11.7" ry="3.6" fill="#000" opacity=".12"/></g></g><g transform="translate(222.9 252.7) rotate(-1)"><g class="st"><ellipse rx="13.2" ry="7.9" fill="#a89b85"/><ellipse cx="-3.7" cy="-3.0" rx="5.9" ry="2.2" fill="#fff" opacity=".2"/><ellipse cy="2.8" rx="10.6" ry="3.2" fill="#000" opacity=".12"/></g></g><g transform="translate(86.9 253.1) rotate(-15)"><g class="st"><ellipse rx="12.0" ry="8.0" fill="#b39873"/><ellipse cx="-3.4" cy="-3.0" rx="5.4" ry="2.2" fill="#fff" opacity=".2"/><ellipse cy="2.8" rx="9.6" ry="3.2" fill="#000" opacity=".12"/></g></g><g transform="translate(154.8 254.1) rotate(-10)"><g class="st"><ellipse rx="13.3" ry="9.4" fill="#a89b85"/><ellipse cx="-3.7" cy="-3.6" rx="6.0" ry="2.6" fill="#fff" opacity=".2"/><ellipse cy="3.3" rx="10.6" ry="3.8" fill="#000" opacity=".12"/></g></g><g transform="translate(133.2 254.0) rotate(15)"><g class="st"><ellipse rx="10.9" ry="8.0" fill="#9db1b5"/><ellipse cx="-3.1" cy="-3.0" rx="4.9" ry="2.2" fill="#fff" opacity=".2"/><ellipse cy="2.8" rx="8.7" ry="3.2" fill="#000" opacity=".12"/></g></g><g transform="translate(155.5 239.4) rotate(9)"><g class="st"><ellipse rx="14.0" ry="7.3" fill="#a89b85"/><ellipse cx="-3.9" cy="-2.8" rx="6.3" ry="2.0" fill="#fff" opacity=".2"/><ellipse cy="2.6" rx="11.2" ry="2.9" fill="#000" opacity=".12"/></g></g><g transform="translate(107.7 238.8) rotate(-13)"><g class="st"><ellipse rx="11.6" ry="8.3" fill="#d9c7a1"/><ellipse cx="-3.2" cy="-3.2" rx="5.2" ry="2.3" fill="#fff" opacity=".2"/><ellipse cy="2.9" rx="9.3" ry="3.3" fill="#000" opacity=".12"/></g></g><g transform="translate(205.0 238.3) rotate(-23)"><g class="st"><ellipse rx="14.4" ry="8.6" fill="#a89b85"/><ellipse cx="-4.0" cy="-3.3" rx="6.5" ry="2.4" fill="#fff" opacity=".2"/><ellipse cy="3.0" rx="11.5" ry="3.4" fill="#000" opacity=".12"/></g></g><g transform="translate(180.8 238.1) rotate(3)"><g class="st"><ellipse rx="12.6" ry="8.7" fill="#8fa7a3"/><ellipse cx="-3.5" cy="-3.3" rx="5.7" ry="2.4" fill="#fff" opacity=".2"/><ellipse cy="3.0" rx="10.1" ry="3.5" fill="#000" opacity=".12"/></g></g></g>
+  <use href="#body" stroke="#e9c995" stroke-width="2.2"/>
+  <path d="M106 55H214" stroke="#e9c995" stroke-width="2.2" stroke-linecap="round"/>
 </svg>
+          <p class="vessel-note" id="vesselNote">Ich stelle mir CONTINUUM als Gefäß vor, das man zu Lebzeiten selbst töpfert und nach und nach füllt.</p>
+          <details class="vessel-more">
+            <summary>Mehr über das Gefäß</summary>
+            <div>
+              <p>Jede Frage, die du beantwortest, ist ein kleiner Stein. Jede Tonaufnahme und jeder Film, den du für dich in einem Ordner ablegst, ist einer. Auch das, was deine KI über dich weiß. Du legst all diese Steine an einen sicheren Ort, und das ist dein Gefäß.</p>
+              <p>Manche Steine zeigen, wie andere dich von außen sehen: deine Stimme, dein Lachen, deinen Gang. Andere zeigen, wie du von innen aussiehst: was dich beschäftigt, wie du entscheidest, wer du ohne die Zettel wärst.</p>
+              <p>Irgendwann könnte man versuchen, aus all den kleinen Steinen etwas von dir zusammenzupuzzeln, vielleicht sogar so etwas wie dein Bewusstsein. Vielleicht wird das nicht vollständig. Einen Versuch ist es wert, denke ich.</p>
+              <p><a href="#fuellen">Wie du dein Gefäß füllst</a></p>
+            </div>
+          </details>
+        </div>
       </div>
     </header>
 
-    <section class="essay">
-      <h2>Für dich, zum 18. Geburtstag</h2>
-      <p>Stell dir einen Mann vor, der gerade erfahren hat, dass er Vater wird. Er ist schwer krank und weiß nicht, ob er sein Kind aufwachsen sehen wird. Eines Abends stellt er sein Handy auf den Küchentisch und drückt auf Aufnahme.</p>
-      <blockquote class="letter">„Heute haben wir dich zum ersten Mal auf dem Ultraschall gesehen. Deine Mutter hat sofort gewusst, wo dein Kopf ist. Ich hab dreimal gefragt.“</blockquote>
-      <p>Vielleicht erzählt er noch, wie die beiden auf den Namen gekommen sind. Vielleicht hört man aus dem Hintergrund, wie seine Frau ihn korrigiert. Und dann lachen beide.</p>
-      <p>Was für ein Geschenk könnte es sein, mit 18 zu erfahren, wie sehr sich die eigenen Eltern auf einen gefreut haben. Und die beiden zusammen lachen zu hören.</p>
-      <p>Für dieses Video braucht es keine künstliche Intelligenz. Aber was wäre, wenn das Kind mit 25 eine Frage an seinen Vater hat, an die der damals am Küchentisch gar nicht gedacht hat?</p>
-    </section>
-
-    <section class="essay">
-      <p class="eyebrow">Die Idee hinter CONTINUUM</p>
-      <h2>Woran würdest du mich erkennen?</h2>
-      <p>Ich erzähle gelegentlich Witze, über die ich als Einziger lache. Mir reicht das völlig.</p>
-      <p>Auf einem Video könntest du sehen, wer am Tisch lacht. Was du dem Video vielleicht nicht entnehmen kannst, ist, wie viel Spaß ich an der ganzen Sache habe, auch wenn sonst keiner lacht.</p>
-      <p>Und bei einer Entscheidung, die mein Leben verändert hat? Da siehst du irgendwann, was ich gemacht habe. Was ich mir in den Nächten davor für Gedanken gemacht habe, weißt du nur, wenn ich es dir erzähle.</p>
-      <blockquote class="letter">Wenn ich mir vorstelle, ich könnte mich eines Tages mit einem digitalen Abbild von mir unterhalten, würde ich es vermutlich als Erstes fragen, warum ich mich damals so entschieden habe.</blockquote>
-      <p>Ob es irgendwann ein digitales Bewusstsein geben kann, das mich überlebt, weiß ich nicht. Ich möchte mir die Möglichkeit offenhalten. Was ich heute dafür tun kann, ist erstaunlich einfach.</p>
-      <p><strong>Ich würde ein Tagebuch führen. Und ich würde es so oft wie möglich einsprechen.</strong></p>
-      <a class="jump" href="#tagebuch">Eine Frage für mein Tagebuch auswählen ↓</a>
-    </section>
-
-    <section class="essay" id="anfangen">
-      <p class="eyebrow">Heute Abend</p>
-      <h2>Was war heute in dir los?</h2>
-      <p>Nimm einen Augenblick, der dich heute noch beschäftigt. Vielleicht hast du jemandem zugesagt, ihm am Samstag zu helfen. Ein Satz würde reichen, um das im Kalender festzuhalten.</p>
-      <p>Für dein Tagebuch interessiert mich die Sekunde, bevor du zugesagt hast. Was hast du da in deinem Körper gespürt? Welcher Gedanke war als Erstes da? Was hättest du am liebsten geantwortet? Und wie kam es zu der Antwort, die du gegeben hast?</p>
-      <p>Sprich das Datum und die Frage am Anfang mit ein. Erzähl so lange, wie du etwas zu erzählen hast. Wenn du dich mitten im Satz korrigierst, lass das ruhig drin. Vielleicht hörst du dir gerade selbst beim Denken zu.</p>
-      <p>Schreib auch die Gedanken auf, die dir erst am nächsten Morgen kommen. Wenn du lieber mit der Hand schreibst, fotografiere die Seite und lege sie zur Aufnahme.</p>
-    </section>
-
-    <section class="essay">
-      <p class="eyebrow">Midgard · Bifröst · Asgard</p>
-      <h2>Von wem stammt dieses „Ich muss“?</h2>
-      <p>Bleiben wir bei dem Samstag. Du hast zugesagt. Was der andere von dir gesehen und gehört hat, gehört in der Bildwelt von Nordic Awareness zu <strong>Midgard</strong>. Wie wolltest du in diesem Moment auf ihn wirken?</p>
-      <p>Jetzt hörst du dich sagen „Ich muss doch …“ und hältst kurz inne. Genau da steht für mich <a href="heimdall.html">Heimdall</a>. Er gibt die Brücke frei, die <strong>Bifröst</strong>. Du kannst dich fragen, wessen Stimme du da gerade hörst.</p>
-      <p>Vielleicht haben deine Eltern oder ein Lehrer dir diesen Satz mit auf den Weg gegeben und es gut mit dir gemeint. Vielleicht würdest du ihn heute aus eigener Überzeugung genauso sagen. Wie findest du das heraus?</p>
-      <blockquote class="letter">Wenn du für einen Moment all das beiseitelegen könntest, was du sein solltest, wer wärst du dann?</blockquote>
-      <p>Wenn ich in Gedanken über diese Brücke nach <strong>Asgard</strong> gehe, frage ich mich, was meinen inneren Kern ausmacht. Was war schon da, bevor mir jemand gesagt hat, wie ich zu sein habe? Um dem auf die Spur zu kommen, brauche ich manchmal länger als einen Abend.</p>
-      <p>Vielleicht sagst du nach wie vor zu. Von außen wäre überhaupt kein Unterschied zu sehen. Für dich könnte es einen großen machen.</p>
-      <a class="jump" href="das-system.html">Mehr über die drei Bilder bei Nordic Awareness</a>
-    </section>
-
     <div class="band">
-      <section class="prompt" id="tagebuch">
-        <p class="eyebrow">Dein CONTINUUM-Tagebuch</p>
-        <h2>Eine Frage für dich</h2>
-        <p>Was fällt dir spontan ein? Lass dir Zeit. Wenn dir ein Wort in den Sinn kommt, erzähl von einer Situation, in der du es an dir selbst erlebt hast.</p>
-        <div class="journal">
-          <div class="qnav" id="qnav" hidden>
-            <button type="button" id="prev" aria-label="Vorherige Frage">←</button>
-            <label for="which">Frage <select id="which" aria-label="Frage auswählen"><option value="0">01</option><option value="1">02</option><option value="2">03</option><option value="3">04</option><option value="4">05</option><option value="5">06</option><option value="6">07</option><option value="7">08</option><option value="8">09</option><option value="9">10</option><option value="10">11</option><option value="11">12</option><option value="12">13</option><option value="13">14</option><option value="14">15</option><option value="15">16</option><option value="16">17</option><option value="17">18</option><option value="18">19</option><option value="19">20</option><option value="20">21</option><option value="21">22</option><option value="22">23</option><option value="23">24</option><option value="24">25</option><option value="25">26</option><option value="26">27</option><option value="27">28</option><option value="28">29</option><option value="29">30</option><option value="30">31</option><option value="31">32</option></select> von 32</label>
-            <button type="button" id="next" aria-label="Nächste Frage">→</button>
-          </div>
-          <h3 id="question" aria-live="polite" aria-atomic="true">Was macht dich im Moment aus?</h3>
-          <noscript>Du kannst die Frage mit der Aufnahme-App deines Handys beantworten. Für weitere Fragen und die Aufnahme hier auf der Seite brauchst du JavaScript.</noscript>
-          <p class="fine" id="privacy">Deine Antwort bleibt bei dir. Die Aufnahme läuft im Browser, ohne KI und ohne Upload. Speichere sie vor dem Verlassen als Datei auf deinem Gerät. Prüfe bei privaten Aufnahmen, ob dein Zielordner mit einer Cloud synchronisiert wird.</p>
-          <div id="recorder" hidden>
-            <div class="actions" id="start">
-              <button type="button" id="audio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg>Ton aufnehmen</button>
-              <button type="button" id="video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4"/></svg>Video mit Ton</button>
+      <section class="wrap" id="frage" aria-labelledby="frage-titel">
+        <p class="eyebrow">Heute Abend</p>
+        <h2 id="frage-titel">Eine Frage für dich</h2>
+        <p class="intro-q">Ich bin ein Erklärbär. Deshalb bekommst du zuerst die Frage. Wenn du magst, antworte, bevor du nachliest, was ich mir dabei gedacht habe. Vielleicht fällt dir etwas ein, auf das ich nie gekommen wäre.</p>
+
+        <div class="card" id="card">
+          <div class="card-top">
+            <p class="where" id="qwhere">So kennt man dich<span>Frage 1 von 32</span></p>
+            <div class="nav" id="qnav" hidden>
+              <button type="button" id="prev" aria-label="Vorherige Frage">←</button>
+              <button type="button" id="shuffle" aria-label="Eine Frage, die du noch nicht beantwortet hast" title="Überrasch mich"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c4 0 6 10 10 10h5M3 17h3c1.6 0 2.8-1.5 3.9-3.4M14.1 9.4C15.2 8.2 16.4 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+              <button type="button" id="next" aria-label="Nächste Frage">→</button>
             </div>
-            <p class="fine" id="guide">Die Aufnahme startet beim Tippen, sobald der Zugriff erlaubt ist. Wenn du die Seite ausblendest oder etwa 160 MB erreicht sind, endet sie. Nutze für längere Gespräche die Aufnahme-App deines Geräts.</p>
+          </div>
+
+          <p class="qlead" id="qlead"></p>
+          <h3 id="question" aria-live="polite" aria-atomic="true">Was ist typisch für dich?</h3>
+
+          <div class="unfold" id="unfold" hidden>
+            <button type="button" class="ghost" id="tWhy" aria-expanded="false" aria-controls="pWhy">Warum ich frage</button>
+            <button type="button" class="ghost" id="tHelp" aria-expanded="false" aria-controls="pHelp">Wenn dir die Frage zu viel ist</button>
+          </div>
+          <div class="panel" id="pWhy" hidden>
+            <p id="why"></p>
+            <p><span class="label">Was du entdecken könntest</span><span id="discover"></span></p>
+          </div>
+          <div class="panel" id="pHelp" hidden>
+            <div class="figure">
+              <img id="figImg" src="continuum-heimdall.webp" alt="" width="72" height="72">
+              <div>
+                <div class="who" id="figWho">Heimdall<span>Wahrnehmen</span></div>
+                <q id="figQ"></q>
+                <a id="figLink" href="heimdall.html">Mehr über diese Figur</a>
+              </div>
+            </div>
+            <div class="nott">
+              <img src="continuum-nott.webp" alt="" width="40" height="40">
+              <p>Oder du hörst auf <strong>Nótt</strong>: Die Frage darf über Nacht liegen bleiben.</p>
+              <button type="button" id="skip">Andere Frage</button>
+            </div>
+            <p class="crisis" id="crisis" hidden>Wenn dich das gerade mehr aufwühlt, als dir guttut: Die TelefonSeelsorge ist kostenlos und rund um die Uhr erreichbar, 0800 111 0 111.</p>
+          </div>
+
+          <noscript><p class="privacy">Du kannst die Frage mit der Aufnahme-App deines Handys beantworten. Für weitere Fragen und die Aufnahme hier auf der Seite brauchst du JavaScript.</p></noscript>
+
+          <div id="recorder" hidden>
+            <p class="choose-label" id="chooseLabel">Wie möchtest du antworten?</p>
+            <div class="choose" id="start">
+              <button type="button" id="audio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg>Sprechen<small>nur Ton</small></button>
+              <button type="button" id="video"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4"/></svg>Filmen<small>Video mit Ton</small></button>
+              <button type="button" id="write" aria-expanded="false" aria-controls="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>Schreiben<small>als Text</small></button>
+            </div>
             <p role="status" id="status"></p>
             <video id="monitor" muted playsinline autoplay hidden aria-label="Livebild der Kamera"></video>
             <div id="recording" hidden>
@@ -279,60 +337,187 @@
               <audio id="sound" controls hidden aria-label="Deine Tonaufnahme"></audio>
               <video id="film" controls playsinline hidden aria-label="Deine Videoaufnahme"></video>
               <div class="actions">
-                <a id="save" download>Aufnahme speichern</a>
+                <a class="btn" id="save" download>Aufnahme speichern</a>
                 <button type="button" id="discard">Vorschau schließen</button>
               </div>
-              <p class="fine">Der Dateiname enthält Datum, Uhrzeit und Fragenummer. Prüfe, ob die Datei auf deinem Gerät gespeichert ist, bevor du die Vorschau schließt.</p>
             </div>
           </div>
+          <p id="fallback" class="privacy" hidden>In diesem Browser stehen Ton und Video nicht zur Verfügung. Nutze die Kamera oder die Aufnahme-App deines Geräts und sprich die Frage zu Beginn mit ein. Schreiben geht hier trotzdem.</p>
+
           <div id="note" hidden>
-            <label for="thought">Eigene Notiz zur Frage <span>(freiwillig)</span></label>
-            <textarea id="thought" rows="3" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Was möchtest du für dich festhalten?"></textarea>
+            <label for="thought">Deine Notiz zur Frage</label>
+            <textarea id="thought" rows="4" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="Was möchtest du festhalten?"></textarea>
             <div class="actions">
               <button type="button" id="saveNote">Frage und Notiz speichern (.txt)</button>
               <button type="button" id="clear" hidden>Notiz löschen</button>
             </div>
-            <p class="fine">Auch den Text speicherst du selbst. Beim Wechsel der Frage oder beim Schließen der Seite wird das Eingabefeld geleert.</p>
           </div>
-          <p id="fallback" class="fine" hidden>In diesem Browser steht die Aufnahme nicht zur Verfügung. Nutze die Kamera oder die Aufnahme-App deines Geräts und sprich die Frage zu Beginn mit ein.</p>
+
+          <div class="vow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><strong>Versprochen: Alles bleibt bei dir.</strong> Deine Antworten verlassen weder deinen Rechner noch dein Handy. Die Seite ist so gebaut, dass sie nichts verschicken kann. Ohne Anmeldung, ohne KI, ohne Upload. Jede Antwort speicherst du selbst als Datei.</p></div>
+          <details>
+            <summary>Gut zu wissen</summary>
+            <ul>
+              <li>Die Aufnahme startet, sobald du den Zugriff erlaubst. Sie endet, wenn du die Seite ausblendest oder etwa 160 MB erreicht sind. Für lange Gespräche nimmst du besser die Aufnahme-App deines Handys.</li>
+              <li>Der Dateiname enthält Datum, Uhrzeit und die Nummer der Frage. So findest du später jede Antwort wieder.</li>
+              <li>Wenn du eine Datei in einen Ordner speicherst, der mit einer Cloud abgeglichen wird, liegt sie danach auch dort. Das entscheidest du beim Speichern.</li>
+              <li>Welche Fragen du beantwortet hast, merkt sich nur dieser Browser auf deinem Gerät. Die Antworten selbst sieht niemand außer dir.</li>
+            </ul>
+          </details>
+
+          <div class="meta" id="meta" hidden>
+            <button type="button" id="markDone" aria-pressed="false">Hab ich beantwortet</button>
+            <button type="button" id="share">Frage teilen</button>
+          </div>
+
+          <details class="all" id="all" hidden>
+            <summary>Alle 32 Fragen</summary>
+            <div id="qlist"></div>
+          </details>
         </div>
+
         <p>Stell dir dieselbe Frage in einem Jahr noch einmal. Antworte zuerst, bevor du dir die alte Aufnahme anhörst. Was ist gleich geblieben? Was würdest du heute ganz anders sagen? Heb beide Antworten auf.</p>
       </section>
     </div>
 
-    <section class="essay">
-      <p class="eyebrow">Dein persönliches Lebensarchiv</p>
-      <h2>Wie möchtest du später zu hören und zu sehen sein?</h2>
-      <p>Auf manchen Aufnahmen erkenne ich mich sofort wieder. Bei anderen denke ich beim Anhören, so rede ich doch gar nicht. Genau deshalb möchte ich selbst auswählen, welche Aufnahmen mich einmal vertreten dürfen. Vielleicht gefällt dir deine Stimme mit 45 und die Art, wie du heute mit 65 erzählst. Heb beides auf.</p>
-      <ol class="steps">
-        <li><strong>Deine Stimme</strong>Such dir einen ruhigen Ort. Erzähl frei, wie du mit einem vertrauten Menschen sprichst. Nimm dich auch mal auf, wenn du dich über etwas aufregst, dich freust oder lange nach Worten suchst. Hör dir die Aufnahme an. Wenn du denkst „Ja, so klinge ich“, markiere sie für später.</li>
-        <li><strong>Dein Gesicht, deine Hände, dein Gang</strong>Stell das Handy bei gutem Licht so hin, dass man auch deine Hände sieht. Erklär, wie du etwas machst. Film dich gelegentlich aus größerer Entfernung, wenn du einen Raum betrittst, dich umdrehst oder hinsetzt. Welche Bewegung würden Menschen, die dich gut kennen, schon von Weitem erkennen?</li>
-        <li><strong>Deine Gedanken</strong>Du kannst eine Aufnahme später in Text umwandeln lassen. Ein Transkript hilft dir, eine bestimmte Geschichte wiederzufinden. Bewahre das Original daneben auf. Wie lange du vor dem Wort „Ja“ gezögert hast, hörst du dort. Entscheide bewusst, wem du intime Aufnahmen zum Transkribieren anvertraust.</li>
-        <li><strong>Deine Auswahl</strong>Leg für jedes Jahr einen Ordner an. Ergänze zu Datum und Frage ein paar eigene Stichworte. Vermerke, welche Aufnahmen privat bleiben, welche für einen bestimmten Menschen gedacht sind und welche du ausdrücklich für ein digitales Abbild freigibst. Du kannst diese Auswahl später ändern.</li>
-      </ol>
-      <p>Speichere eine zweite, geschützte Kopie an einem anderen Ort. Prüfe zwischendurch, ob du die Dateien noch öffnen kannst. Besprich mit einem vertrauten Menschen, wo er später das finden darf, was du weitergeben möchtest. Frag andere, bevor du sie aufnimmst oder Aufnahmen von ihnen teilst.</p>
+    <section class="wrap" id="idee">
+      <p class="eyebrow">Wie alles angefangen hat</p>
+      <h2>Für dich, zum 18. Geburtstag</h2>
+      <p>Stell dir einen Mann vor, der gerade erfahren hat, dass er Vater wird. Er ist schwer krank und weiß nicht, ob er sein Kind aufwachsen sehen wird. Eines Abends stellt er sein Handy auf den Küchentisch und drückt auf Aufnahme.</p>
+      <blockquote class="letter">„Heute haben wir dich zum ersten Mal auf dem Ultraschall gesehen. Deine Mutter hat sofort gewusst, wo dein Kopf ist. Ich hab dreimal gefragt.“</blockquote>
+      <p>Vielleicht erzählt er noch, wie die beiden auf den Namen gekommen sind. Vielleicht hört man aus dem Hintergrund, wie seine Frau ihn korrigiert. Und dann lachen beide.</p>
+      <p>Was für ein Geschenk könnte es sein, mit 18 zu erfahren, wie sehr sich die eigenen Eltern auf einen gefreut haben. Und die beiden zusammen lachen zu hören.</p>
+      <p>Für dieses Video braucht es keine künstliche Intelligenz. Aber was wäre, wenn das Kind mit 25 eine Frage an seinen Vater hat, an die der damals am Küchentisch gar nicht gedacht hat?</p>
+
+      <h3>Woran würdest du mich erkennen?</h3>
+      <p>Ich erzähle gelegentlich Witze, über die ich als Einziger lache. Mir reicht das völlig. Auf einem Video könntest du sehen, wer am Tisch lacht. Wie viel Spaß ich an der ganzen Sache habe, auch wenn sonst keiner lacht, siehst du dort nicht.</p>
+      <p>Und bei einer Entscheidung, die mein Leben verändert hat? Da siehst du irgendwann, was ich gemacht habe. Was ich mir in den Nächten davor für Gedanken gemacht habe, weißt du nur, wenn ich es dir erzähle.</p>
+      <blockquote class="letter">Wenn ich mir vorstelle, ich könnte mich eines Tages mit einem digitalen Abbild von mir unterhalten, würde ich es vermutlich als Erstes fragen, warum ich mich damals so entschieden habe.</blockquote>
+      <p>Ob es irgendwann ein digitales Bewusstsein geben kann, das mich überlebt, weiß ich nicht. Ich möchte mir die Möglichkeit offenhalten. Was ich heute dafür tun kann, ist erstaunlich einfach.</p>
+      <p><strong>Ich würde ein Tagebuch führen. Und ich würde es so oft wie möglich einsprechen.</strong></p>
+      <a class="jump" href="#frage">Zur Frage für heute ↑</a>
     </section>
 
-    <section class="essay">
+    <div class="band">
+      <section class="wide" id="zettel" aria-labelledby="zettel-titel">
+        <div class="wrap" style="padding:0">
+          <p class="eyebrow">Midgard <span aria-hidden="true">·</span> Bifröst <span aria-hidden="true">·</span> Asgard</p>
+          <h2 id="zettel-titel">Wer wärst du ohne die Zettel?</h2>
+          <p>Jemand fragt dich am Freitag, ob du am Samstag mit anpackst. Noch bevor du weißt, was du willst, hörst du dich schon „Klar“ sagen. Später ertappst du dich bei dem Satz: „Ich muss doch …“</p>
+          <p>Von wem stammt dieses „Ich muss“? Im Lauf des Lebens kleben uns andere Zettel auf. Manche meinen es gut. Manche hättest du dir selbst geschrieben.</p>
+        </div>
+
+        <div class="stage" id="stage">
+          <svg viewBox="0 0 200 320" fill="none" stroke="#e9c995" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <ellipse cx="100" cy="44" rx="22" ry="27"/>
+            <path d="M100 71v12"/>
+            <path d="M70 92c12-8 48-8 60 0l-3 48c-2 18-9 32-27 36-18-4-25-18-27-36z"/>
+            <path d="M70 96c-10 24-16 44-18 70-2 20 0 34 4 48M130 96c10 24 16 44 18 70 2 20 0 34-4 48"/>
+            <path d="M90 176c-2 34-4 64-6 86-1 18-2 34-4 46M110 176c2 34 4 64 6 86 1 18 2 34 4 46"/>
+            <g fill="#e9c995" stroke="none" opacity=".8"><circle cx="70" cy="96" r="3.2"/><circle cx="130" cy="96" r="3.2"/><circle cx="52" cy="166" r="3.2"/><circle cx="148" cy="166" r="3.2"/><circle cx="84" cy="262" r="3.2"/><circle cx="116" cy="262" r="3.2"/><circle cx="100" cy="83" r="2.6"/></g>
+          </svg>
+          <button type="button" class="note" style="--r:-5deg; left:39%; top:8%">Sei stark.</button>
+          <button type="button" class="note" style="--r:4deg; left:53%; top:19%">Zeig keine Schwäche.</button>
+          <button type="button" class="note" style="--r:3deg; left:12%; top:27%">Erfüll die Erwartungen.</button>
+          <button type="button" class="note" style="--r:-3deg; left:34%; top:41%">Du musst funktionieren.</button>
+          <button type="button" class="note" style="--r:5deg; left:58%; top:55%">Ich muss doch …</button>
+          <button type="button" class="note" style="--r:-4deg; left:17%; top:63%">Sei pünktlich.</button>
+          <button type="button" class="note" style="--r:3deg; left:41%; top:76%">Das kann man doch nicht sagen.</button>
+        </div>
+        <p class="stage-hint" id="stageHint">Tipp einen Zettel an, um ihn abzunehmen.</p>
+        <div class="under" id="under" hidden>
+          <p>Darunter bist du noch. Welchen Zettel würdest du wieder aufkleben, weil er deiner ist?</p>
+          <button type="button" id="restick">Zettel wieder aufkleben</button>
+        </div>
+
+        <div class="worlds">
+          <div class="world"><b>Midgard</b>Die Welt, in der wir einander begegnen. Was der andere von dir sieht und hört, als du „Klar“ gesagt hast.</div>
+          <div class="world"><b>Bifröst</b>Der Moment, in dem du den Zettel bemerkst. Bei Nordic Awareness steht <a href="heimdall.html">Heimdall</a> an dieser Brücke und gibt sie frei.</div>
+          <div class="world"><b>Asgard</b>Was schon da war, bevor dir jemand gesagt hat, wie du zu sein hast. Dem auf die Spur zu kommen, dauert manchmal länger als einen Abend.</div>
+        </div>
+        <div class="wrap" style="padding:0">
+          <blockquote class="letter">Wenn du für einen Moment all das beiseitelegen könntest, was du sein solltest, wer wärst du dann?</blockquote>
+          <p>Vielleicht sagst du nach wie vor zu. Von außen wäre kein Unterschied zu sehen. Für dich könnte es einen großen machen.</p>
+          <a class="jump" href="das-system.html">Mehr über die drei Bilder bei Nordic Awareness</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="wide" id="fuellen" aria-labelledby="fuellen-titel">
+      <div class="wrap" style="padding:0">
+        <p class="eyebrow">Eine Anleitung</p>
+        <h2 id="fuellen-titel">Wie du dein Gefäß füllst</h2>
+        <p>Darum geht es bei CONTINUUM: dass du zu Lebzeiten selbst dafür sorgst, was einmal von dir bleibt. Stein für Stein. Öffne einen Punkt, wenn du mehr wissen möchtest.</p>
+      </div>
+      <div class="fill-grid">
+        <div class="fill-col">
+          <p class="side">Von außen</p>
+          <h3>Wie andere dich sehen</h3>
+          <details class="stone" style="--c:#cdb58a"><summary>Deine Stimme</summary><div class="body">
+            <p>Such dir einen ruhigen Ort und erzähl, wie du mit einem vertrauten Menschen sprichst. Nimm dich auch mal auf, wenn du dich aufregst, dich freust oder lange nach Worten suchst.</p>
+            <p>Auf manchen Aufnahmen erkenne ich mich sofort wieder. Bei anderen denke ich beim Anhören, so rede ich doch gar nicht. Wenn du beim Anhören denkst „Ja, so klinge ich“, markiere die Aufnahme für später.</p>
+          </div></details>
+          <details class="stone" style="--c:#a89b85"><summary>Dein Gesicht, deine Hände, dein Gang</summary><div class="body">
+            <p>Stell das Handy bei gutem Licht so hin, dass man auch deine Hände sieht, und erklär, wie du etwas machst. Film dich ab und zu aus größerer Entfernung, wenn du einen Raum betrittst oder dich hinsetzt.</p>
+          </div></details>
+          <details class="stone" style="--c:#8fa7a3"><summary>Dein ganz gewöhnlicher Alltag</summary><div class="body">
+            <p>Film dich ab und zu bei etwas ganz Gewöhnlichem: beim Kochen, beim Erklären, beim Lachen am Tisch. Ein ganz normaler Dienstag erzählt oft mehr über dich als jede Feier.</p>
+          </div></details>
+        </div>
+        <div class="fill-col">
+          <p class="side">Von innen</p>
+          <h3>Wie du dich selbst siehst</h3>
+          <details class="stone" style="--c:#d9c7a1"><summary>Die Fragen</summary><div class="body">
+            <p>Jede beantwortete Frage ist ein Stein. Oben findest du 32 davon, jeweils mit meiner Erklärung und einer nordischen Figur, die hilft, wenn eine Frage zu viel ist.</p>
+            <p><a href="#frage">Zur Frage für heute</a></p>
+          </div></details>
+          <details class="stone" style="--c:#b39873"><summary>Was deine KI über dich weiß</summary><div class="body">
+            <p>Wer seit einer Weile mit einer KI arbeitet, hat ihr eine Menge über sich erzählt. Manche merken sich davon etwas. Dieses Bild kannst du abholen.</p>
+            <div class="prompt-box">
+              <p id="promptText">Ich baue mir ein persönliches Lebensarchiv. Fasse bitte zusammen, was du aus unseren bisherigen Gesprächen über mich weißt: Themen, die mich beschäftigen, Werte, Eigenheiten, wie ich entscheide, wie ich formuliere. Trenne dabei klar, was ich dir selbst gesagt habe und was du daraus geschlossen hast. Erfinde nichts.</p>
+              <button type="button" id="copyPrompt">Text kopieren</button>
+            </div>
+            <p>Lies die Antwort wie einen Spiegel. <a href="odin.html">Odin</a> würde fragen: Was weiß sie, und was reimt sie sich zusammen? Sprich dann ein, wo du dich wiedererkennst und wo du widersprichst. Dein Widerspruch ist oft das wertvollere Material.</p>
+            <p>Eine KI kennt dich nur aus dem, was du mit ihr besprochen hast. Heb ihre Antwort getrennt von deinen eigenen Aufnahmen auf. Was du selbst gesagt hast und was eine KI ergänzt, soll unterscheidbar bleiben.</p>
+          </div></details>
+          <details class="stone" style="--c:#9db1b5"><summary>Deine Gedanken als Text</summary><div class="body">
+            <p>Eine Aufnahme kannst du später in Text umwandeln lassen. Das hilft, eine Geschichte wiederzufinden. Bewahre das Original daneben auf: Wie lange du vor dem Wort „Ja“ gezögert hast, hörst du nur dort.</p>
+          </div></details>
+        </div>
+      </div>
+      <div class="fill-col safe">
+        <p class="side">Das Gefäß selbst</p>
+        <h3>Ein sicherer Ort</h3>
+        <details class="stone" style="--c:#c2a77c"><summary>Ordner, Auswahl, zweite Kopie</summary><div class="body">
+          <p>Leg für jedes Jahr einen Ordner an. Vermerke, welche Aufnahmen privat bleiben, welche für einen bestimmten Menschen gedacht sind und welche du ausdrücklich für ein digitales Abbild freigibst. Diese Auswahl kannst du später ändern.</p>
+          <p>Speichere eine zweite, geschützte Kopie an einem anderen Ort. Besprich mit einem vertrauten Menschen, wo er später das finden darf, was du weitergeben möchtest. Und frag andere, bevor du sie aufnimmst oder Aufnahmen von ihnen teilst.</p>
+        </div></details>
+      </div>
+    </section>
+
+    <div class="band">
+    <section class="wrap" id="zukunft">
       <p class="eyebrow">Dezember 2026</p>
       <h2>Was wird 2036, 2046 oder 2056 möglich sein?</h2>
-      <p>Jede Aufnahme kannst du so weitergeben, wie du sie gemacht hast. Wenn du es möchtest, könnten unterschiedliche Aufnahmen eines Tages auch einer KI helfen, deine Sprechweise, deine Betonung, deine Mimik und deine Bewegungen nachzuahmen.</p>
-      <p>Vielleicht sprichst du irgendwann mit deinem eigenen Video-Avatar. Vielleicht wird sich sogar ein humanoider Roboter ähnlich bewegen wie du. Ob jemand, der dich vermisst, das als Nähe empfinden würde oder als befremdlich, entscheidet dieser Mensch selbst.</p>
-      <p>Mich interessiert, was passiert, wenn ich mein digitales Gegenüber nach der Entscheidung von damals frage. Kann es mir zeigen, was ich zu der Zeit gedacht und gefühlt habe? Wo greift es auf meine eigenen Worte zurück? Wo fängt es an, sich eine Erklärung zusammenzureimen?</p>
-      <p>Ich möchte das noch selbst prüfen können. Wenn mein digitales Gegenüber mit der Zeit dazulernt, möchte ich wissen, ab wann wir beide anfangen, uns auseinanderzuentwickeln. Und ich möchte festlegen, ob überhaupt jemand dieses Abbild nutzen darf. Was ich selbst gesagt habe und was eine KI ergänzt, muss unterscheidbar bleiben.</p>
+      <p>Jede Aufnahme kannst du so weitergeben, wie du sie gemacht hast. Wenn du es möchtest, könnten unterschiedliche Aufnahmen eines Tages auch einer KI helfen, deine Sprechweise, deine Betonung, deine Mimik und deine Bewegungen nachzuahmen. Vielleicht sprichst du irgendwann mit deinem eigenen Video-Avatar. Ob jemand, der dich vermisst, das als Nähe empfinden würde oder als befremdlich, entscheidet dieser Mensch selbst.</p>
+      <p>Mich interessiert, was passiert, wenn ich mein digitales Gegenüber nach der Entscheidung von damals frage. Wo greift es auf meine eigenen Worte zurück? Wo fängt es an, sich eine Erklärung zusammenzureimen? Das möchte ich noch selbst prüfen können. Und ich möchte festlegen, ob überhaupt jemand dieses Abbild nutzen darf.</p>
       <h3>Und digitales Bewusstsein?</h3>
       <p>Selbst wenn ich mich in jeder Geste wiedererkennen würde, wüsste ich immer noch nicht, ob mein Gegenüber etwas erlebt. Und wenn es etwas erlebt, wäre das dann mein Bewusstsein?</p>
       <p>Ich stelle mir CONTINUUM als ein Gefäß vor, das ich zu Lebzeiten selbst töpfere und nach und nach fülle. Manchmal frage ich mich, ob darin einmal etwas von dem anklingen könnte, was manche Menschen Seele nennen. Ich lasse die Frage offen.</p>
     </section>
+    </div>
 
-    <section class="essay">
-      <h2>Was ich dem Vater am Küchentisch wünschen würde</h2>
-      <p>Dass er noch viele Gelegenheiten bekommt, mit seinem Kind zu lachen. Und dass er ihm eines Tages selbst erzählen kann, wie das damals beim Ultraschall war.</p>
-      <p>Wenn ich an <a href="elli.html">Elli</a> denke, frage ich mich, warum ich auf eine Diagnose warten sollte. Wem möchte ich heute etwas erzählen? Und was davon könnte ich diesem Menschen gleich persönlich sagen?</p>
-      <p class="byline">Mike Trepte</p>
-      <p class="aside">Wir überlegen, ob wir Menschen beim Aufbau ihres persönlichen Lebensarchivs einmal als Dienstleistung begleiten. Im Moment haben andere Projekte Vorrang. Die Fragen kannst du schon heute für dich nutzen. Ohne Anmeldung, ohne KI und ohne etwas zu buchen.</p>
-      <a class="jump" href="#tagebuch">Zurück zu den Fragen ↑</a>
-    </section>
+      <section class="wrap" id="schluss">
+        <h2>Was ich dem Vater am Küchentisch wünschen würde</h2>
+        <p>Dass er noch viele Gelegenheiten bekommt, mit seinem Kind zu lachen. Und dass er ihm eines Tages selbst erzählen kann, wie das damals beim Ultraschall war.</p>
+        <p>Wenn ich an <a href="elli.html">Elli</a> denke, frage ich mich, warum ich auf eine Diagnose warten sollte. Wem möchte ich heute etwas erzählen? Und was davon könnte ich diesem Menschen gleich persönlich sagen?</p>
+        <p class="byline">Mike Trepte</p>
+        <div class="next">
+          <a href="https://glückblick.com"><b>Heute nur ein Glückblick</b><span>Wenn dir das alles heute zu schwer ist: Ein Satz über das, was heute gut war, reicht auch.</span></a>
+          <a href="https://biete-orientierung.de"><b>Mit mir darüber sprechen</b><span>Manche Fragen lassen einen nicht los. In der Standortbestimmung schauen wir gemeinsam, was du mit 80 noch machen, erleben und fühlen möchtest.</span></a>
+        </div>
+        <p class="fine">Die Fragen kannst du ohne Anmeldung, ohne KI und ohne etwas zu buchen für dich nutzen. Wenn dich eine davon gerade mehr aufwühlt, als dir guttut: Die TelefonSeelsorge ist kostenlos und rund um die Uhr erreichbar, 0800 111 0 111.</p>
+        <a class="jump" href="#frage">Zurück zu den Fragen ↑</a>
+      </section>
   </article>
 </main>
 <footer class="na-shell-footer"><div class="na-shell-footer-inner"><div><a class="na-shell-brand" href="index.html">NORDIC <span>AWARENESS</span><sup class="na-shell-reg" aria-label="eingetragene Marke">®</sup></a><p>Ein Ort zum Verstehen. Gedanken, Geschichten und kleine Übungen für deinen Alltag.</p></div><div class="na-shell-footer-links"><div><a href="das-system.html">Das System</a><a href="der-spiegel.html">Der Spiegel</a><a href="index.html#achtsamkeitskurs">Kostenloser Kurs</a></div><div><a href="ueber-uns.html">Über mich</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div></div><div class="na-shell-footer-copy">© 2026 Nordic Awareness · Nadine Rau und Mike Trepte GbR. Ein frei zugängliches persönliches Projekt.</div></footer>
@@ -355,111 +540,199 @@
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
-  const questions = [
-    "Was macht dich im Moment aus?",
-    "Wann warst du in den letzten Tagen ganz du selbst?",
-    "Woran hätte jemand, der dabei war, das erkennen können?",
-    "Was hat in diesem Moment niemand außer dir mitbekommen?",
-    "Was ist dir heute so wichtig, dass du dafür etwas anderes aufgibst?",
-    "Bei welcher Entscheidung hast du das zuletzt getan?",
-    "Was hat dich diese Entscheidung gekostet?",
-    "Welche deiner heutigen Überzeugungen hast du dir selbst erarbeitet?",
-    "Was nennst du, in deinen eigenen Worten, deine Werte?",
-    "Wann hast du zuletzt anders gehandelt, als es dir eigentlich wichtig war?",
-    "Was hat in diesem Augenblick den Ausschlag gegeben?",
-    "Welches „Ich muss“ hörst du besonders oft in dir?",
-    "An wen erinnert dich dieser Satz?",
-    "Was davon möchtest du heute aus eigener Überzeugung behalten?",
-    "Wer wärst du vielleicht geworden, wenn niemand eine Vorstellung davon gehabt hätte, wie du sein solltest?",
-    "Wann hast du zum ersten Mal gemerkt, dass du etwas anderes willst, als man von dir erwartet?",
-    "Wie möchtest du auf Menschen wirken, die dir zum ersten Mal begegnen?",
-    "Was erfahren andere erst über dich, wenn sie dich lange kennen?",
-    "Wobei merkst du im Körper zuerst, dass etwas für dich nicht stimmt?",
-    "Was hast du heute gespürt, bevor du Worte dafür hattest?",
-    "Wann hast du zuletzt mitten in einem Gespräch deine Meinung geändert?",
-    "Was würdest du heute anders entscheiden als vor zehn Jahren?",
-    "Worin würdest du deinem jüngeren Ich heute widersprechen?",
-    "Was konnte dein jüngeres Ich, das du heute gern wieder könntest?",
-    "Worüber lachst du noch, wenn du längst wieder allein bist?",
-    "Welche Geschichte erzählst du immer wieder, und was bedeutet sie dir?",
-    "Was macht einen ganz gewöhnlichen Tag mit einem Menschen, den du liebst, für dich wertvoll?",
-    "Was hast du jemandem noch nie erzählt, weil du dachtest, er wüsste es längst?",
-    "Welche deiner Eigenheiten sollte ein digitales Abbild von dir unbedingt behalten?",
-    "Was dürfte ein digitales Abbild von dir niemals in deinem Namen sagen oder tun?",
-    "Welche Frage würdest du einem früheren Ich stellen, wenn du ihm heute begegnen könntest?",
-    "Welche Frage fehlt hier, wenn es darum geht, dich zu verstehen?"
-];
+  /* Die 32 Kernfragen. Nummern (nr) entsprechen dem Fragenset CONTINUUM_108 und bleiben stabil. */
+  const Q = [{"nr":"004","g":"So kennt man dich","h":"Wer dich gut kennt, könnte jetzt vermutlich eine Geschichte erzählen.","q":"Was ist typisch für dich?","w":"„Typisch ich“ kann man mit sehr unterschiedlichem Gesichtsausdruck sagen. Darauf bin ich neugierig.","e":"Wie du selbst zu einer Eigenheit von dir stehst.","f":"loki","fq":"Welche Szene würde ich aus deinem Archiv holen, wenn du „typisch ich“ sagst?"},{"nr":"007","g":"So kennt man dich","h":"","q":"Woran könnte man dich schon von Weitem erkennen?","w":"Bevor ich dein Gesicht erkennen kann, sehe ich schon, wie du dich bewegst.","e":"Welche Bewegungen du selbst mit dir verbindest.","f":"thor","fq":"Wie würdest du deinen Gang vormachen, wenn du dich selbst spielen solltest?"},{"nr":"008","g":"So kennt man dich","h":"","q":"Über welchen deiner eigenen Witze kannst du immer wieder lachen?","w":"Über denselben Witz kann sich der eine ausschütten und der andere nur den Kopf schütteln. Mich interessiert, was dich zum Lachen bringt.","e":"Was deinen Humor ausmacht, wenn du ihn niemandem erklären musst. Auch ein fremder Witz zählt.","f":"freyja","fq":"Was macht dir beim Erzählen selbst Vergnügen?"},{"nr":"012","g":"So kennt man dich","h":"Vielleicht wissen die anderen schon beim ersten Satz, wie die Geschichte ausgeht.","q":"Welche Geschichte aus deinem Leben erzählst du besonders gern?","w":"Mich interessiert, warum du ausgerechnet diese Geschichte noch einmal erzählen möchtest.","e":"Was für dich beim Erzählen jedes Mal aufs Neue lebendig wird.","f":"loki","fq":"Welche Stelle lässt du bei keiner Fassung aus?"},{"nr":"025","g":"Was dich mit Menschen verbindet","h":"","q":"Was macht für dich einen ganz gewöhnlichen Tag mit einem Menschen, den du liebst, wertvoll?","w":"Ein gemeinsamer Dienstag kommt in einer Lebensgeschichte selten vor. Ich hätte ihn gern dabei.","e":"Was für dich Verbundenheit im Alltag ausmacht.","f":"freyja","fq":"An welcher kleinen Szene könnte ich erkennen, was euch verbindet?"},{"nr":"027","g":"Was dich mit Menschen verbindet","h":"Manches, was wir füreinander tun, sieht von außen ganz unscheinbar aus.","q":"Wie zeigst du einem Menschen, was er dir bedeutet?","w":"„Du bist mir wichtig“ lässt sich auf viele Arten sagen, auch ohne Worte.","e":"Auf welche Weise du Zuneigung ausdrückst.","f":"thor","fq":"Was könnte ich dich in so einem Moment tun sehen?"},{"nr":"060","g":"Was dich mit Menschen verbindet","h":"Stell dir vor, du solltest einem Kind erklären, was dir im Leben wichtig ist.","q":"Welche Geschichte aus deinem eigenen Leben würdest du ihm erzählen?","w":"Ein Kind könnte mich bei einem großen Wort unterbrechen und sagen „Erzähl mal, wie war das bei dir?“","e":"Welches Erlebnis für dich greifbar macht, was du weitergeben möchtest.","f":"loki","fq":"Welche Szene würdest du dem Kind so erzählen, wie du sie erlebt hast?"},{"nr":"034","g":"Wie du entscheidest","h":"Denk an eine Entscheidung, für die du dir Zeit gelassen hast.","q":"Welche Gedanken gingen dir durch den Kopf, als noch alles offen war?","w":"Im Rückblick steht das Ergebnis fest. Ich möchte gedanklich an den Punkt zurück, an dem du es noch nicht kanntest.","e":"Welche Möglichkeiten damals für dich wirklich offen waren.","f":"odin","fq":"Was wusstest du zu diesem Zeitpunkt und was hast du angenommen?"},{"nr":"057","g":"Wie du entscheidest","h":"","q":"Wie entscheidest du, wenn dir zwei Dinge gleich wichtig sind und du nur eines davon tun kannst?","w":"Im Leben stehen manchmal zwei gute Gründe nebeneinander. Ich möchte verstehen, wie du zwischen ihnen abwägst.","e":"Was den Ausschlag gibt, wenn dir keine der Möglichkeiten gleichgültig ist.","f":"tyr","fq":"Was wärst du bei jeder der beiden Möglichkeiten bereit mitzutragen?"},{"nr":"061","g":"Was du mitbekommen hast","h":"","q":"Welchen Satz aus deiner Kindheit kannst du heute noch im damaligen Tonfall wiedergeben?","w":"Bei manchen Sätzen höre ich eine ganz bestimmte Stimme. Ich bin neugierig, ob du das auch kennst.","e":"Was der Tonfall an einer Erinnerung ausmacht, wenn die Wörter dieselben bleiben.","f":"loki","fq":"Wie klingt der Satz, wenn du ihn heute in deiner eigenen Stimme sagst?"},{"nr":"064","g":"Was du mitbekommen hast","h":"Vervollständige für dich einmal den Satz „Ich muss doch …“.","q":"Was geht in dir vor, wenn du den Satz laut aussprichst?","w":"Ich finde es interessant, einen vertrauten Satz einmal mit der eigenen Stimme zu hören.","e":"Wie du dein „Ich muss“ heute erlebst. Es kann sich für dich auch vollkommen richtig anhören.","f":"heimdall","fq":"Was bemerkst du zwischen dem Wort „muss“ und dem Rest des Satzes?"},{"nr":"065","g":"Was du mitbekommen hast","h":"Im Lauf unseres Lebens begegnen wir vielen Vorstellungen davon, wie wir sein sollten.","q":"Welche Erwartungen an dich selbst entsprechen heute deiner eigenen Überzeugung?","w":"Eine Erwartung kann von außen gekommen sein und heute genau zu dir passen.","e":"Welche Ansprüche du inzwischen selbst vertrittst und woran du das erkennst.","f":"odin","fq":"Welche Gründe würdest du heute selbst dafür anführen?"},{"nr":"066","g":"Was du mitbekommen hast","h":"","q":"Was aus deiner eigenen Erziehung würdest du heute gern weitergeben?","w":"Wenn du etwas weitergibst, entscheidest du auch, in welcher Form du das tust.","e":"Was du bewahren, abwandeln oder für dich behalten möchtest.","f":"freyja","fq":"Wie möchtest du, dass sich der andere im Umgang mit dir fühlt?"},{"nr":"076","g":"Über die Brücke","h":"","q":"Wer wärst du vielleicht geworden, wenn niemand eine Vorstellung davon gehabt hätte, wie du sein solltest?","w":"Bei diesem Gedankenspiel kann niemand nachprüfen, wie dein Leben anders verlaufen wäre. Gerade das lässt dir Spielraum.","e":"Welche Möglichkeiten dir heute einfallen, wenn Erwartungen für einen Moment wegfallen.","f":"loki","fq":"Welchen vertrauten Satz aus deinem Lebensfilm würdest du für diesen Versuch stumm schalten?"},{"nr":"078","g":"Über die Brücke","h":"Heimdall gibt den Weg nach Asgard frei. Du nimmst die Zettel ab, die man dir aufgeklebt hat, und gehst über die Brücke.","q":"Wer bist du auf der anderen Seite der Brücke in Asgard?","w":"Ich lasse die Zettel vor der Brücke liegen, damit du dir für einen Augenblick vorstellen kannst, wie du dich ohne all das Sollen erlebst.","e":"Vielleicht findest du Worte für etwas, das zu dir gehört. Vielleicht bleibst du einfach einen Moment dort. Beides darf sein.","f":"heimdall","fq":"Ich gebe dir den Weg frei. Was Asgard für dich bedeutet, lasse ich offen."},{"nr":"084","g":"Über die Brücke","h":"Für die Antwort darfst du dir Zeit lassen.","q":"Was macht dich in deinem Innersten aus?","w":"Ich kenne deinen inneren Kern nicht. Ich weiß auch nicht, ob das Bild von einem Kern überhaupt zu dir passt.","e":"Welche Beschreibung sich für dich heute stimmig anfühlt. Sie darf vorläufig bleiben.","f":"heimdall","fq":"Was bemerkst du, wenn du deine eigenen Worte noch einmal hörst?"},{"nr":"037","g":"Ein Blick nach vorn","h":"Stell dir einen ganz gewöhnlichen Tag in deinem Leben mit 80 vor.","q":"Was möchtest du mit 80 Jahren geistig noch können?","w":"„Geistig fit“ klingt einleuchtend. Ich könnte dir trotzdem nicht sagen, was das an einem Dienstag mit 80 für dich bedeutet.","e":"Wofür du deine geistigen Fähigkeiten im Alltag einsetzen möchtest.","f":"odin","fq":"Bei welcher Gelegenheit möchtest du dir mit 80 noch selbst ein Urteil bilden?"},{"nr":"048","g":"Ein Blick nach vorn","h":"Stell dir vor, du bist 80 und hast den ganzen Tag für dich.","q":"Was möchtest du mit 80 Jahren körperlich noch tun können?","w":"Wenn du mir sagst, was du mit 80 gern tun würdest, kann ich mir eher etwas darunter vorstellen als unter einem Fitnesswert.","e":"Welche körperliche Fähigkeit dir für dein eigenes Leben etwas bedeutet.","f":"thor","fq":"Welche Bewegung gehört zu dem Tag, den du dir gerade ausmalst?"},{"nr":"049","g":"Ein Blick nach vorn","h":"Du bist 80 und siehst dir eine Aufnahme von heute an.","q":"Worüber würdest du dich beim Zuschauen vermutlich freuen?","w":"Ich frage mich, welche Kleinigkeit von heute dir erst mit dem Abstand vieler Jahre auffallen würde.","e":"Was an deinem heutigen Leben du aus der Ferne vielleicht anders siehst.","f":"elli","fq":"An welcher Stelle würdest du die Aufnahme noch einmal zurückspulen?"},{"nr":"053","g":"Ein Blick nach vorn","h":"Du kannst nach neun Tagen neu entscheiden.","q":"Was würdest du gern für neun Tage ausprobieren?","w":"Neun Tage sind mein Vorschlag für einen überschaubaren Versuch. Odin hing in der nordischen Erzählung neun Nächte am Weltenbaum, um die Runen zu finden. Dir reichen neun ganz normale Tage.","e":"Was dich reizt, wenn du es nach kurzer Zeit wieder lassen darfst.","f":"thor","fq":"Wie sähe der Versuch am ersten Tag ganz konkret aus?"},{"nr":"054","g":"Ein Blick nach vorn","h":"","q":"Was könnte dir dein 80-jähriges Ich heute in einem Brief schreiben?","w":"Der Brief darf auch eine Überraschung enthalten. Dein älteres Ich muss dir keinen klugen Rat geben.","e":"In welchem Ton du dir aus der Zukunft begegnen möchtest.","f":"elli","fq":"Welche Zeile aus dem Brief hättest du gern schon heute in der Tasche?"},{"nr":"089","g":"Memento mori","h":"","q":"Was über deine eigene Zukunft möchtest du lieber nicht wissen?","w":"Auch die Entscheidung, etwas offen zu lassen, interessiert mich.","e":"Wo für dich die Grenze zwischen hilfreichem Wissen und erwünschter Offenheit liegt.","f":"tyr","fq":"Bei welcher Auskunft über deine Zukunft würdest du selbst entscheiden wollen, ob du sie hörst?"},{"nr":"091","g":"Memento mori","h":"Memento mori erinnert uns daran, dass unsere Lebenszeit begrenzt ist. Lass die Frage liegen, wenn sie heute für dich nicht passt.","q":"Welche Bedeutung hat deine eigene Endlichkeit für die Art und Weise, wie du heute lebst?","w":"Ich beschäftige mich mit meiner Endlichkeit, weil ich neugierig bin, was das mit meinem Leben heute macht. Wie es dir damit geht, weiß ich nicht.","e":"Ob der Gedanke an deine begrenzte Zeit in deinen Entscheidungen eine Rolle spielt.","f":"elli","fq":"Wo in deinem heutigen Tag hätte dieser Gedanke überhaupt Platz?"},{"nr":"093","g":"Memento mori","h":"Stell dir dein Leben für einen Augenblick als einen Auftritt auf einer Bühne vor.","q":"Welche Szene würdest du gern noch spielen?","w":"Auf einer Bühne muss ich nicht schon das Ende des Stücks kennen, um mir eine Szene vorzustellen.","e":"Welche Erfahrung du gern noch machen würdest, unabhängig davon, ob sie sich planen lässt.","f":"thor","fq":"Was würdest du in dieser Szene selbst tun?"},{"nr":"094","g":"Memento mori","h":"","q":"Was glaubst du, geschieht mit dir, wenn dein Körper dich einmal nicht mehr trägt?","w":"Ich weiß nicht, was nach meinem Tod geschieht. Die Frage lässt Raum für deinen Glauben ebenso wie für dein Nichtwissen.","e":"Welche Worte oder Bilder deiner eigenen Vorstellung nahekommen, falls du eine hast.","f":"odin","fq":"Wo endet für dich das, was du weißt, und wo beginnt eine Vermutung?"},{"nr":"099","g":"Memento mori","h":"","q":"Was möchtest du einem Menschen sagen, solange du es ihm noch selbst sagen kannst?","w":"Manche Worte, die wir für später aufheben, könnten auch heute schon einen Menschen erreichen.","e":"Ob du etwas sagen möchtest und welcher Zeitpunkt sich für dich richtig anfühlt.","f":"thor","fq":"Wann sagst du es?"},{"nr":"097","g":"Was bleiben soll","h":"","q":"Welche Geschichte möchtest du einem Menschen erzählen, den du vielleicht nie persönlich kennenlernen wirst?","w":"Ich denke an jemanden, der dich vielleicht nur aus Erzählungen kennen wird. Hier könntest du selbst das Wort ergreifen.","e":"Welche Facette deines Lebens du aus erster Hand weitergeben möchtest.","f":"loki","fq":"Mit welchem Bild aus deinem Archiv würdest du die Geschichte beginnen?"},{"nr":"101","g":"Was bleiben soll","h":"Eine Nachricht kann lange warten, bis jemand sie öffnet.","q":"Für welchen Augenblick im Leben eines anderen Menschen möchtest du etwas aufnehmen?","w":"Eine Aufnahme lässt sich heute machen und erst viel später anbieten. Wer sie bekommt, darf selbst entscheiden, ob er sie öffnet.","e":"Für welchen Anlass du gern Worte hinterlassen würdest und wem du die Wahl über den Zeitpunkt lassen möchtest.","f":"freyja","fq":"Wie möchtest du dem anderen in deiner Botschaft begegnen?"},{"nr":"104","g":"Was bleiben soll","h":"","q":"Was möchtest du über dich erzählen, wonach dich bisher noch niemand gefragt hat?","w":"Mit jeder Frage wähle ich ein Thema aus. Was ich dabei übersehe, kannst nur du ergänzen.","e":"Was dir in deiner eigenen Erzählung fehlt, wenn du dich an den Fragen anderer orientierst.","f":"heimdall","fq":"Welchen Gedanken möchtest du hier von dir aus ins Gespräch bringen?"},{"nr":"106","g":"Was bleiben soll","h":"Jemand stellt deinem digitalen Abbild eine Frage, zu der du dich nie geäußert hast.","q":"Wie sollte dein digitales Abbild damit umgehen?","w":"Jemand könnte irgendwann eine Antwort in deiner Stimme hören, die du selbst nie gegeben hast. Ich möchte deine Haltung dazu kennen.","e":"Welche Grenzen du zwischen deinen Originalaussagen und späteren Ergänzungen ziehen möchtest.","f":"tyr","fq":"Was dürfte dein digitales Abbild in deinem Namen sagen, wenn überhaupt etwas?"},{"nr":"107","g":"Was bleiben soll","h":"","q":"Was soll nach deinem Tod mit deinen persönlichen Aufnahmen geschehen?","w":"Ein Archiv, das du anlegst, kann länger bestehen als du. Mich interessiert, wer dann was damit tun darf.","e":"Ob deine Wünsche je nach Aufnahme und Person unterschiedlich ausfallen. Auch das Löschen ist eine Möglichkeit.","f":"elli","fq":"Was möchtest du selbst festlegen und was dürfen andere später entscheiden?"},{"nr":"108","g":"Was bleiben soll","h":"Stell dir vor, die Aufnahme ist beendet. Du legst das Handy weg und der Tag gehört wieder dir.","q":"Was möchtest du mit der Zeit anfangen, die du jetzt hast?","w":"Ich möchte, dass die letzte Frage aus dem Tagebuch wieder in dein Leben führt.","e":"Was dir gerade wichtig ist, wenn niemand die nächste Frage stellt.","f":"thor","fq":"Wie sieht der nächste Augenblick aus, wenn du ihn selbst gestaltest?"}];
+  const FIG = {
+    heimdall: ['Heimdall', 'Wahrnehmen'], loki: ['Loki', 'Das Archiv der Geschichten'], odin: ['Odin', 'Einordnen und Deuten'],
+    freyja: ['Freyja', 'Gefühl und Verbundenheit'], thor: ['Thor', 'Körper und Handeln'], tyr: ['Týr', 'Grenzen'],
+    elli: ['Elli', 'Lebenszeit'], idunn: ['Iðunn', 'Nahrung und Fürsorge'], nott: ['Nótt', 'Ruhe und Erholung']
+  };
+  const KEY = 'continuum.beantwortet.v1';
+  const load = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); } };
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {} };
+  let done = load();
+
   const pad = n => String(n).padStart(2, '0');
   const note = byId('thought');
-  const select = byId('which');
   const camera = byId('monitor');
   const status = text => { byId('status').textContent = text; };
   const supported = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   let index = 0, state = 'idle', active = null, player = null, fileURL = null;
   let entry = '', attempt = 0;
+  const cur = () => Q[index];
+
+  /* Gefäß mit Steinen */
+  const stones = [...document.querySelectorAll('#stones .st')];
+  let firstFill = true;
+  function fillVessel() {
+    const n = Math.min(done.size, stones.length);
+    stones.forEach((s, i) => {
+      s.style.transitionDelay = firstFill ? (i * 0.06).toFixed(2) + 's' : '0s';
+      s.classList.toggle('on', i < n);
+    });
+    firstFill = false;
+    byId('vesselNote').innerHTML = n === 0
+      ? 'Ich stelle mir CONTINUUM als Gefäß vor, das man zu Lebzeiten selbst töpfert und nach und nach füllt.'
+      : 'In deinem Gefäß ' + (n === 1 ? 'liegt <b>ein Stein</b>' : 'liegen <b>' + n + ' Steine</b>') + '. Jede beantwortete Frage ist einer. Das weiß nur dein Browser.';
+  }
+
+  /* Liste aller Fragen */
+  const list = byId('qlist');
+  let lastGroup = '', ol = null;
+  Q.forEach((q, i) => {
+    if (q.g !== lastGroup) {
+      const h = document.createElement('h4'); h.textContent = q.g; list.append(h);
+      ol = document.createElement('ol'); list.append(ol); lastGroup = q.g;
+    }
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.i = i;
+    b.innerHTML = '<span class="n">' + pad(i + 1) + '</span>';
+    b.append(document.createTextNode(q.q));
+    b.onclick = () => { showQuestion(i); byId('all').open = false; byId('card').scrollIntoView({ block: 'start' }); };
+    li.append(b); ol.append(li);
+  });
+  function markList() {
+    list.querySelectorAll('button').forEach(b => {
+      const q = Q[+b.dataset.i];
+      b.classList.toggle('ok', done.has(q.nr));
+      b.classList.toggle('cur', +b.dataset.i === index);
+    });
+  }
+
+  function setDoneUI() {
+    const has = done.has(cur().nr);
+    byId('markDone').setAttribute('aria-pressed', String(has));
+    byId('markDone').textContent = has ? '✓ Beantwortet' : 'Hab ich beantwortet';
+    const h3 = byId('question');
+    h3.querySelector('.done-mark')?.remove();
+    if (has) { const s = document.createElement('span'); s.className = 'done-mark'; s.textContent = '✓ beantwortet'; h3.append(s); }
+    markList();
+    fillVessel();
+  }
+  function markAnswered() {
+    if (done.has(cur().nr)) return;
+    done.add(cur().nr); keep(); setDoneUI();
+  }
+
+  function collapse() {
+    for (const [t, p] of [['tWhy', 'pWhy'], ['tHelp', 'pHelp']]) { byId(t).setAttribute('aria-expanded', 'false'); byId(p).hidden = true; }
+  }
+  function unfold(t, p) {
+    const open = byId(t).getAttribute('aria-expanded') !== 'true';
+    collapse();
+    byId(t).setAttribute('aria-expanded', String(open));
+    byId(p).hidden = !open;
+  }
+  byId('tWhy').onclick = () => unfold('tWhy', 'pWhy');
+  byId('tHelp').onclick = () => unfold('tHelp', 'pHelp');
+
+  function fill() {
+    const q = cur();
+    byId('qwhere').innerHTML = '';
+    byId('qwhere').append(document.createTextNode(q.g));
+    const s = document.createElement('span'); s.textContent = 'Frage ' + (index + 1) + ' von ' + Q.length; byId('qwhere').append(s);
+    byId('qlead').textContent = q.h;
+    byId('question').textContent = q.q;
+    byId('why').textContent = q.w;
+    byId('discover').textContent = q.e;
+    const [name, role] = FIG[q.f];
+    byId('figImg').src = 'continuum-' + q.f + '.webp';
+    byId('figWho').innerHTML = '';
+    byId('figWho').append(document.createTextNode(name));
+    const r = document.createElement('span'); r.textContent = role; byId('figWho').append(r);
+    byId('figQ').textContent = q.fq;
+    byId('figLink').href = q.f + '.html';
+    byId('figLink').textContent = 'Mehr über ' + name;
+    byId('crisis').hidden = q.g !== 'Memento mori';
+    collapse();
+    setDoneUI();
+  }
+
   function filename() {
     const d = new Date();
-    const day = [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
-    const time = [d.getHours(),d.getMinutes(),d.getSeconds()].map(pad).join('-');
-    return 'Continuum_' + day + '_' + time + '_Frage-' + pad(index+1);
+    const day = [d.getFullYear(), pad(d.getMonth() + 1), pad(d.getDate())].join('-');
+    const time = [d.getHours(), d.getMinutes(), d.getSeconds()].map(pad).join('-');
+    return 'Continuum_' + day + '_' + time + '_Frage-' + cur().nr;
   }
-  function warning(event) {
-    event.preventDefault();
-    event.returnValue = '';
-  }
+  function warning(event) { event.preventDefault(); event.returnValue = ''; }
   function guard() {
     window.removeEventListener('beforeunload', warning);
-    if (note.value || ['recording','finishing','review'].includes(state)) {
-      window.addEventListener('beforeunload', warning);
-    }
+    if (note.value || ['recording', 'finishing', 'review'].includes(state)) window.addEventListener('beforeunload', warning);
     byId('clear').hidden = !note.value;
   }
   function render(next) {
     state = next;
-    select.disabled = state !== 'idle';
-    byId('prev').disabled = select.disabled || index === 0;
-    byId('next').disabled = select.disabled || index === questions.length - 1;
-    byId('start').hidden = byId('guide').hidden = state !== 'idle';
+    const busy = state !== 'idle';
+    byId('prev').disabled = busy || index === 0;
+    byId('next').disabled = busy || index === Q.length - 1;
+    byId('shuffle').disabled = busy;
+    byId('start').hidden = busy;
+    byId('chooseLabel').hidden = busy;
     byId('review').hidden = state !== 'review';
     byId('recording').hidden = state !== 'recording';
     byId('cancel').hidden = state !== 'asking';
     guard();
   }
-  function showQuestion(n) {
-    select.value = String(index);
-    if (state !== 'idle' || n === index || n < 0 || n >= questions.length) return;
-    if (note.value && !window.confirm('Frage wechseln und die Notiz hier löschen? Speichere sie vorher, wenn du sie behalten möchtest.')) return;
-    note.value = '';
-    entry = '';
+  function showQuestion(n, quiet) {
+    if (state !== 'idle' || n < 0 || n >= Q.length) return;
+    if (n !== index && note.value && !window.confirm('Frage wechseln und die Notiz hier löschen? Speichere sie vorher, wenn du sie behalten möchtest.')) return;
+    if (n !== index) { note.value = ''; entry = ''; }
     index = n;
-    select.value = String(n);
-    byId('question').textContent = questions[n];
+    fill();
     status('');
     render('idle');
+    if (!quiet) { try { history.replaceState(null, '', '#frage-' + cur().nr); } catch (e) {} }
   }
-  byId('prev').onclick = () => showQuestion(index-1);
-  byId('next').onclick = () => showQuestion(index+1);
-  select.onchange = () => showQuestion(Number(select.value));
+  function nextOpen(from) {
+    for (let k = 1; k <= Q.length; k++) { const i = (from + k) % Q.length; if (!done.has(Q[i].nr)) return i; }
+    return (from + 1) % Q.length;
+  }
+  byId('prev').onclick = () => showQuestion(index - 1);
+  byId('next').onclick = () => showQuestion(index + 1);
+  byId('skip').onclick = () => showQuestion(nextOpen(index));
+  byId('shuffle').onclick = () => {
+    const open = Q.map((q, i) => i).filter(i => i !== index && !done.has(Q[i].nr));
+    const pool = open.length ? open : Q.map((q, i) => i).filter(i => i !== index);
+    showQuestion(pool[Math.floor(Math.random() * pool.length)]);
+  };
+  byId('markDone').onclick = () => {
+    if (done.has(cur().nr)) done.delete(cur().nr); else done.add(cur().nr);
+    keep(); setDoneUI();
+  };
+  byId('share').onclick = async () => {
+    const url = location.origin + location.pathname + '#frage-' + cur().nr;
+    try {
+      if (navigator.share) { await navigator.share({ title: 'CONTINUUM', text: cur().q, url }); return; }
+      await navigator.clipboard.writeText(cur().q + '\n' + url);
+      status('Frage und Link sind kopiert.');
+    } catch (e) { if (e && e.name !== 'AbortError') status('Teilen hat nicht geklappt. Du kannst den Link aus der Adresszeile kopieren.'); }
+  };
+  byId('write').onclick = () => {
+    const open = byId('note').hidden;
+    byId('note').hidden = !open;
+    byId('write').setAttribute('aria-expanded', String(open));
+    if (open) note.focus();
+  };
   note.oninput = guard;
   byId('clear').onclick = () => {
-    if (window.confirm('Notiz aus diesem Feld löschen?')) {
-      note.value = '';
-      guard();
-      note.focus();
-    }
+    if (window.confirm('Notiz aus diesem Feld löschen?')) { note.value = ''; guard(); note.focus(); }
   };
   byId('saveNote').onclick = () => {
+    if (!note.value.trim()) { status('Schreib erst etwas auf, dann kannst du es speichern.'); return; }
     if (!entry) entry = filename();
-    const text = ['CONTINUUM · Frage ' + pad(index+1), new Date().toLocaleString('de-DE'), '', questions[index], '', note.value].join('\n');
+    const q = cur();
+    const text = ['CONTINUUM · Frage ' + q.nr, new Date().toLocaleString('de-DE'), '', q.h, q.q, '', note.value].filter((l, i) => !(i === 3 && !l)).join('\n');
     const link = document.createElement('a');
-    const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
-    link.href = url;
-    link.download = entry + '.txt';
-    document.body.append(link);
-    link.click();
-    link.remove();
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    link.href = url; link.download = entry + '.txt';
+    document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
+    markAnswered();
+    status('Gespeichert. In deinem Gefäß liegt jetzt ein Stein mehr.');
   };
+
   function release(session) {
     clearInterval(session.timer);
     session.stream.getTracks().forEach(track => track.stop());
@@ -467,13 +740,7 @@
     camera.hidden = true;
   }
   function discard() {
-    if (player) {
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-      player.hidden = true;
-      player = null;
-    }
+    if (player) { player.pause(); player.removeAttribute('src'); player.load(); player.hidden = true; player = null; }
     if (fileURL) URL.revokeObjectURL(fileURL);
     fileURL = null;
     byId('save').removeAttribute('href');
@@ -484,11 +751,7 @@
     if (reason) session.reason = reason;
     render('finishing');
     status('Aufnahme wird vorbereitet …');
-    try {
-      if (session.recorder.state !== 'inactive') session.recorder.stop();
-    } finally {
-      release(session);
-    }
+    try { if (session.recorder.state !== 'inactive') session.recorder.stop(); } finally { release(session); }
   }
   function review(session) {
     if (active !== session) return;
@@ -500,7 +763,7 @@
       return;
     }
     const mime = session.chunks[0].type || session.recorder.mimeType;
-    const blob = new Blob(session.chunks, {type:mime});
+    const blob = new Blob(session.chunks, { type: mime });
     session.chunks = [];
     const ext = /mp4/i.test(mime) ? (session.video ? 'mp4' : 'm4a') : /ogg/i.test(mime) ? 'ogg' : /wav/i.test(mime) ? 'wav' : 'webm';
     fileURL = URL.createObjectURL(blob);
@@ -510,9 +773,13 @@
     byId('save').href = fileURL;
     byId('save').download = entry + '.' + ext;
     render('review');
-    status((session.reason || 'Aufnahme beendet.') + ' Prüfe die Vorschau und speichere deine Aufnahme als Datei.');
-    byId('save').focus({preventScroll:true});
+    status((session.reason || 'Aufnahme beendet.') + ' Hör kurz rein und speichere sie als Datei.');
+    byId('save').focus({ preventScroll: true });
   }
+  byId('save').addEventListener('click', () => {
+    markAnswered();
+    setTimeout(() => status('Gespeichert. In deinem Gefäß liegt jetzt ein Stein mehr.'), 300);
+  });
   async function record(video) {
     if (state !== 'idle') return;
     const id = ++attempt;
@@ -522,7 +789,7 @@
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: true,
-        video: video ? {facingMode:'user',width:{ideal:1280},height:{ideal:720}} : false
+        video: video ? { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } } : false
       });
       if (id !== attempt || document.hidden) {
         stream.getTracks().forEach(track => track.stop());
@@ -530,35 +797,29 @@
         return;
       }
       const recorder = new MediaRecorder(stream);
-      const session = {recorder,stream,video,chunks:[],bytes:0,reason:''};
+      const session = { recorder, stream, video, chunks: [], bytes: 0, reason: '' };
       active = session;
       recorder.ondataavailable = event => {
         if (active !== session || !event.data.size) return;
         session.chunks.push(event.data);
         session.bytes += event.data.size;
-        if (session.bytes >= 160000000) finish(session,'Die Aufnahme hat etwa 160 MB erreicht und wurde beendet.');
+        if (session.bytes >= 160000000) finish(session, 'Die Aufnahme hat etwa 160 MB erreicht und wurde beendet.');
       };
       recorder.onstop = () => review(session);
-      recorder.onerror = () => finish(session,'Aufnahme unterbrochen. Die Datei ist möglicherweise unvollständig.');
-      for (const track of stream.getTracks()) {
-        track.onended = () => finish(session,'Kamera oder Mikrofon wurde getrennt.');
-      }
-      if (video) {
-        camera.muted = true;
-        camera.srcObject = stream;
-        camera.hidden = false;
-      }
+      recorder.onerror = () => finish(session, 'Aufnahme unterbrochen. Die Datei ist möglicherweise unvollständig.');
+      for (const track of stream.getTracks()) track.onended = () => finish(session, 'Kamera oder Mikrofon wurde getrennt.');
+      if (video) { camera.muted = true; camera.srcObject = stream; camera.hidden = false; }
       entry = filename();
       recorder.start(1000);
       const started = Date.now();
       byId('clock').textContent = '00:00';
       session.timer = setInterval(() => {
-        const sec = Math.floor((Date.now()-started)/1000);
-        byId('clock').textContent = pad(Math.floor(sec/60)) + ':' + pad(sec%60);
+        const sec = Math.floor((Date.now() - started) / 1000);
+        byId('clock').textContent = pad(Math.floor(sec / 60)) + ':' + pad(sec % 60);
       }, 500);
       render('recording');
-      status(video ? 'Videoaufnahme mit Ton läuft.' : 'Tonaufnahme läuft.');
-      byId('stop').focus({preventScroll:true});
+      status(video ? 'Videoaufnahme mit Ton läuft. Sprich die Frage am Anfang ruhig mit ein.' : 'Aufnahme läuft. Sprich die Frage am Anfang ruhig mit ein.');
+      byId('stop').focus({ preventScroll: true });
     } catch (error) {
       if (id !== attempt) return;
       if (active) release(active);
@@ -566,46 +827,63 @@
       active = null;
       render('idle');
       const reason = error.name === 'NotAllowedError' ? 'Zugriff nicht freigegeben.' : 'Aufnahme konnte nicht starten.';
-      status(reason + ' Prüfe die Geräteeinstellungen oder nutze die Aufnahme-App deines Geräts. Du kannst auch einfach schreiben.');
+      status(reason + ' Prüfe die Geräteeinstellungen oder nutze die Aufnahme-App deines Geräts. Du kannst auch einfach aufschreiben.');
     }
   }
   byId('audio').onclick = () => record(false);
   byId('video').onclick = () => record(true);
-  byId('cancel').onclick = () => {
-    ++attempt;
-    render('idle');
-    status('Keine Aufnahme gestartet. Eine noch offene Anfrage kannst du ablehnen.');
-  };
+  byId('cancel').onclick = () => { ++attempt; render('idle'); status('Keine Aufnahme gestartet. Eine noch offene Anfrage kannst du ablehnen.'); };
   byId('stop').onclick = () => { if (active) finish(active); };
   byId('discard').onclick = () => {
     if (!window.confirm('Vorschau schließen? Ohne gespeicherte Datei geht die Aufnahme verloren. Bereits heruntergeladene Dateien bleiben erhalten.')) return;
-    discard();
-    status('');
-    render('idle');
-    byId('audio').focus();
+    discard(); status(''); render('idle'); byId('audio').focus();
   };
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && active) finish(active,'Die Seite wurde ausgeblendet. Die Aufnahme wurde beendet.');
-  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && active) finish(active, 'Die Seite wurde ausgeblendet. Die Aufnahme wurde beendet.'); });
   window.addEventListener('pagehide', () => {
     ++attempt;
-    if (active) {
-      const session = active;
-      active = null;
-      if (session.recorder.state !== 'inactive') session.recorder.stop();
-      release(session);
-    }
-    discard();
-    note.value = '';
-    render('idle');
-    status('');
+    if (active) { const session = active; active = null; if (session.recorder.state !== 'inactive') session.recorder.stop(); release(session); }
+    discard(); note.value = ''; render('idle'); status('');
   });
+
+  /* Zettel */
+  const notes = [...document.querySelectorAll('#stage .note')];
+  const checkNotes = () => {
+    const left = notes.filter(n => !n.classList.contains('off')).length;
+    byId('under').hidden = left > 0;
+    byId('stageHint').hidden = left === 0;
+  };
+  notes.forEach(n => n.addEventListener('click', () => { n.classList.add('off'); n.setAttribute('aria-hidden', 'true'); checkNotes(); }));
+  byId('restick').onclick = () => { notes.forEach(n => { n.classList.remove('off'); n.removeAttribute('aria-hidden'); }); checkNotes(); notes[0].focus(); };
+
+  /* Text für die KI kopieren */
+  byId('copyPrompt').onclick = async () => {
+    const b = byId('copyPrompt');
+    try { await navigator.clipboard.writeText(byId('promptText').textContent); b.textContent = 'Kopiert ✓'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(byId('promptText'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent = 'Markiert, jetzt kopieren';
+    }
+    setTimeout(() => { b.textContent = 'Text kopieren'; }, 2500);
+  };
+
+  /* Start */
+  const m = /^#frage-(\d{3})$/.exec(location.hash);
+  const fromHash = m ? Q.findIndex(q => q.nr === m[1]) : -1;
+  index = fromHash >= 0 ? fromHash : (done.has(Q[0].nr) ? nextOpen(0) : 0);
   note.value = '';
-  select.value = '0';
-  byId('qnav').hidden = byId('note').hidden = false;
-  byId('recorder').hidden = !supported;
+  ['qnav', 'unfold', 'meta', 'all'].forEach(id => { byId(id).hidden = false; });
+  byId('recorder').hidden = false;
   byId('fallback').hidden = supported;
+  if (!supported) { byId('audio').disabled = true; byId('video').disabled = true; }
+  fill();
   render('idle');
+  if (fromHash >= 0) byId('card').scrollIntoView({ block: 'start' });
+  window.addEventListener('hashchange', () => {
+    const h = /^#frage-(\d{3})$/.exec(location.hash);
+    const i = h ? Q.findIndex(q => q.nr === h[1]) : -1;
+    if (i >= 0 && i !== index) { showQuestion(i, true); byId('card').scrollIntoView({ block: 'start' }); }
+  });
 })();
 </script>
 </body>
