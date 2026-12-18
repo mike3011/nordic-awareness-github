@@ -22,7 +22,13 @@
   </script>
 <link rel="stylesheet" href="nordic-shell.css">
 
-</head>
+<style>
+#interests[hidden] {display:none!important}
+#kontaktForm { min-width:0; overflow-wrap:anywhere }
+#kontaktForm label {color:#b6cbd6!important}
+#kontaktForm input:not([type=checkbox]), #kontaktForm textarea {font-size:1rem!important; min-width:0;}
+@media(max-width:540px){#kontaktForm>div[style*="grid"]{grid-template-columns:1fr!important}#kontaktForm{overflow-wrap:anywhere}}
+</style></head>
 <body>
 
 <header class="na-shell-header"><nav id="nav" class="na-shell-nav" aria-label="Hauptnavigation"><a class="na-shell-brand" href="index.html" aria-label="Nordic Awareness Startseite">NORDIC <span>AWARENESS</span><sup class="na-shell-reg" aria-label="eingetragene Marke">®</sup></a><ul class="na-shell-links"><li><a href="index.html#gedanke">Die Idee</a></li><li><a href="index.html#figuren">Die Figuren</a></li><li><a href="der-spiegel.html">Der Spiegel</a></li><li><a class="na-shell-course" href="index.html#achtsamkeitskurs">Kostenloser Kurs</a></li><li><a href="kontakt.html">Kontakt</a></li></ul><button type="button" class="na-shell-toggle" id="navToggle" aria-controls="navMobile" aria-expanded="false" aria-label="Menü öffnen">Menü</button></nav><div class="na-shell-mobile" id="navMobile"><a href="index.html#gedanke">Die Idee</a><a href="index.html#figuren">Die Figuren</a><a href="der-spiegel.html">Der Spiegel</a><a href="index.html#achtsamkeitskurs">Kostenloser Kurs</a><a href="kontakt.html">Kontakt</a></div></header>
@@ -46,38 +52,48 @@
             data-webhook="https://hook.integrator.boost.space/ew2aru6q9lf97jhzsqfugfbbytlzlts1"
             method="POST">
 
+        <fieldset hidden id="interests" style="border:0;min-width:0;margin:0 0 1.6rem">
+          <legend style="color:#edce98;font:1.5rem Georgia,serif;margin-bottom:1rem">Was interessiert dich?</legend>
+          <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Ich sammle selbst und habe eine Frage." style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Ich sammle selbst und habe eine Frage.</label>
+          <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Ein persönliches Gespräch mit Mike" style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Ein persönliches Gespräch mit Mike</label>
+          <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Gemeinsame Bestandsaufnahme" style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Gemeinsame Bestandsaufnahme</label>
+          <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Ein digitales Abbild selbst gestalten" style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Ein digitales Abbild selbst gestalten</label>
+          <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Ein digitales Abbild entwickeln lassen" style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Ein digitales Abbild entwickeln lassen</label>
+          <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Interesse an einem Pilotprojekt" style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Interesse an einem Pilotprojekt</label>
+          <p style="font-size:.92rem;margin-top:.7rem">Mehrere Antworten sind möglich. Deine Auswahl wird als Teil deiner Nachricht gesendet. Keine Newsletter-Anmeldung.</p>
+        </fieldset>
         <input type="hidden" name="formular" value="Kontaktformular">
         <input type="hidden" name="source" id="sourceField" value="Kontaktanfrage">
         <input type="hidden" name="zeitstempel" id="zeitstempelField" value="">
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
           <div>
-            <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Vorname *</label>
-            <input type="text" name="vorname" required
+            <label for="vorname" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Vorname *</label>
+            <input type="text" name="vorname" id="vorname" required
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
           <div>
-            <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Nachname *</label>
-            <input type="text" name="nachname" required
+            <label for="nachname" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Nachname *</label>
+            <input type="text" name="nachname" id="nachname" required
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
         </div>
 
         <div style="margin-bottom:1rem;">
-          <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">E-Mail-Adresse *</label>
-          <input type="email" name="email" required
+          <label for="email" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">E-Mail-Adresse *</label>
+          <input type="email" name="email" id="email" required
             style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
           <div>
-            <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Firmenname</label>
-            <input type="text" name="firma"
+            <label for="firma" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Firmenname</label>
+            <input type="text" name="firma" id="firma"
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
           <div>
-            <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Telefon <span style="font-size:0.65rem; letter-spacing:0.05em; text-transform:none; opacity:0.6;">(freiwillig)</span></label>
-            <input type="tel" name="telefon"
+            <label for="telefon" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Telefon <span style="font-size:0.65rem; letter-spacing:0.05em; text-transform:none; opacity:0.6;">(freiwillig)</span></label>
+            <input type="tel" name="telefon" id="telefon"
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
         </div>
@@ -91,8 +107,8 @@
         </div>
 
         <div style="margin-bottom:1.5rem;">
-          <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Nachricht *</label>
-          <textarea name="nachricht" rows="6" required
+          <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;" id="messageCaption" for="nachricht">Nachricht *</label>
+          <textarea id="nachricht" name="nachricht" rows="6" required
             style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box; resize:vertical;"></textarea>
         </div>
 
@@ -137,6 +153,7 @@
   (function() {
     const q = new URLSearchParams(window.location.search).get('quelle');
     const labels = {
+      continuum: 'Nordic Awareness – CONTINUUM',
       spiegel: 'Nordic Awareness – Der Spiegel',
       kurs: 'Nordic Awareness – kostenloser Kurs',
       system: 'Nordic Awareness – Das System',
@@ -145,7 +162,34 @@
       hotel: 'Nordic Awareness – Gastgeberanfrage'
     };
     const field = document.getElementById('sourceField');
-    if (field && labels[q]) field.value = labels[q];
+    if (field && Object.prototype.hasOwnProperty.call(labels, q)) field.value = labels[q];
+    if (q === 'continuum') {
+      document.title='CONTINUUM · Mit Mike sprechen | Nordic Awareness';
+      const top=document.querySelector('.page-hero');
+      top.querySelector('.label').textContent='CONTINUUM';
+      top.querySelector('h1').textContent='Wobei kann ich dir helfen?';
+      top.querySelector('p').textContent='Wähle aus, was dich interessiert, oder schreib mir ein paar Worte. Du gehst damit keine Verpflichtung ein. Bitte lass private Aufzeichnungen und Gesundheitsdaten bei dir.';
+      const back=document.createElement('a');
+      back.href='continuum.html#begleitung';
+      back.textContent='← Zurück zu CONTINUUM';
+      top.querySelector('p').after(back);
+      const form=document.getElementById('kontaktForm');
+      const area=form.elements.nachricht;
+      const interests=document.getElementById('interests');
+      interests.hidden=false;
+      const adjust=()=>{
+        const checked=!!interests.querySelector('input:checked');
+        area.required=!checked;
+        document.getElementById('messageCaption').textContent=checked?'Nachricht (optional)':'Nachricht *';
+      };
+      interests.onchange=adjust;
+      window.addEventListener('pageshow',adjust);
+      adjust();
+      form.addEventListener('formdata', e=>{
+        const chosen=Array.from(interests.querySelectorAll('input:checked'), el=>el.value);
+        if (chosen.length) e.formData.set('nachricht','CONTINUUM – '+chosen.join(' / ')+(area.value.trim()?'\n\n'+area.value:''));
+      });
+    }
   })();
 
   // ── Formular per fetch abschicken (kein Seitennavigation zum Webhook) ──
