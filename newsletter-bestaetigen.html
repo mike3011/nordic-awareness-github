@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://kinkerlitzchen.info; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+  <title>Newsletter bestätigen · Nordic Awareness</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nordic-shell.css">
+
+<style>
+#interests[hidden] {display:none!important}
+#kontaktForm { min-width:0; overflow-wrap:anywhere }
+#kontaktForm label {color:#b6cbd6!important}
+#kontaktForm input:not([type=checkbox]), #kontaktForm textarea {font-size:1rem!important; min-width:0;}
+@media(max-width:540px){#kontaktForm>div[style*="grid"]{grid-template-columns:1fr!important}#kontaktForm{overflow-wrap:anywhere}}
+[hidden]{display:none!important}
+#inputs{border:0;min-width:0}
+.na-sign{border:1px solid #335461;border-radius:12px;padding:1.2rem;background:#0e1e2b;margin:1.6rem 0}
+.na-sign h2{color:#edce98;font:normal 1.65rem Georgia,serif;margin:0 0 .85rem}
+.na-sign label{display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;line-height:1.55}
+.na-sign input,#kontaktForm input[type=checkbox]{accent-color:#91e3ce;width:19px;height:19px;flex:none;margin-top:3px}
+.na-sign p,.na-task p{font-size:.92rem;color:#adc3d2;margin:.75rem 0 0}
+.na-honey{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.na-task{margin:1.5rem 0}
+.na-task label{font-size:.95rem;}
+.na-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.55rem}
+#question{font:normal 1.65rem Georgia,serif;color:#edce98}
+#again{border:0;cursor:pointer;color:#91e3ce;text-decoration:underline;text-underline-offset:.2rem;background:transparent;font:inherit;min-height:44px}
+#kontaktForm #sum{color:#fff;background:#0d1924;border:1px solid #547485;border-radius:6px;padding:.65rem;width:7.3rem;min-height:44px}
+#feedback,#result,#math-status{color:#f3d9ac;overflow-wrap:anywhere}
+#feedback:empty,#math-status:empty{display:none}
+button:disabled{opacity:.6;cursor:wait}
+#kontaktForm :focus-visible,#confirm:focus-visible{outline:2px solid #91e3ce;outline-offset:4px}
+#form-success{padding:1.5rem 0;color:#d4e4ec}
+#form-success h2{margin-bottom:1rem}
+#kontaktForm .btn,#confirm{white-space:normal;letter-spacing:.04em}
+@media(max-width:500px){
+ .na-shell-header .na-shell-brand,.na-shell-footer a.na-shell-brand{font-size:17px}
+ .na-shell-header .na-shell-nav{padding-inline:12px;gap:6px}
+ section{padding:2rem .25rem}
+ .container-sm{padding-inline:1rem}
+ .card{padding:1.05rem}
+ .na-sign{padding:1rem}
+}
+#inputs>div[style*="grid"]>*{min-width:0}
+#submitButton,#confirm{background:#91e3ce;color:#0c1a21;border:0;border-radius:26px;font:600 1rem/1.35 system-ui,sans-serif;text-transform:none;padding:.85rem 1.35rem}
+.page-hero{padding-block:3.75rem 2.8rem}
+.page-hero .opacity-60{opacity:1;color:#c4d6e0}
+#kontaktForm .na-sign label{color:#e2eef2!important}
+#kontaktForm #interests input{margin-top:0}
+@media(max-width:540px){#inputs>div[style*="grid"]{grid-template-columns:1fr!important}.page-hero{padding:2.1rem .5rem}}
+</style></head>
+<body>
+
+<header class="na-shell-header"><nav id="nav" class="na-shell-nav" aria-label="Hauptnavigation"><a class="na-shell-brand" href="index.html" aria-label="Nordic Awareness Startseite">NORDIC <span>AWARENESS</span><sup class="na-shell-reg" aria-label="eingetragene Marke">®</sup></a><ul class="na-shell-links"><li><a href="index.html#gedanke">Die Idee</a></li><li><a href="index.html#figuren">Die Figuren</a></li><li><a href="der-spiegel.html">Der Spiegel</a></li><li><a class="na-shell-course" href="index.html#achtsamkeitskurs">Kostenloser Kurs</a></li><li><a href="kontakt.html">Kontakt</a></li></ul><button type="button" class="na-shell-toggle" id="navToggle" aria-controls="navMobile" aria-expanded="false" aria-label="Menü öffnen">Menü</button></nav><div class="na-shell-mobile" id="navMobile"><a href="index.html#gedanke">Die Idee</a><a href="index.html#figuren">Die Figuren</a><a href="der-spiegel.html">Der Spiegel</a><a href="index.html#achtsamkeitskurs">Kostenloser Kurs</a><a href="kontakt.html">Kontakt</a></div></header>
+
+<main class="container-sm" style="padding-block:clamp(2rem,7vw,5rem);color:#ccdae5;overflow-wrap:anywhere">
+    <p class="label" style="color:#91e3ce">NORDIC AWARENESS · Newsletter</p>
+    <h1 class="mb-sm" id="heading" style="font-size:clamp(2rem,6vw,3.8rem)">Möchtest du unseren Newsletter?</h1>
+    <div id="explain">
+      <p>Erst wenn du hier bestätigst, nehmen wir dich in den Verteiler auf. Deine Kontaktanfrage bleibt davon unabhängig.</p>
+      <blockquote style="padding:0 1rem;border-left:3px solid #edce98;margin:1.6rem 0;color:#edce98">Ich möchte per E-Mail Neuigkeiten zu Nordic Awareness und CONTINUUM, Veranstaltungen und Angebote der GbR Nadine Rau & Mike Trepte erhalten. Ich kann meine Einwilligung jederzeit widerrufen.</blockquote>
+      <button id="confirm" class="btn" type="button" hidden>Ja, Newsletter bestätigen</button>
+    </div>
+    <noscript>Bitte aktiviere JavaScript und rufe den Link aus der E-Mail erneut auf.</noscript>
+    <p id="result" style="margin:1.3rem 0" role="status"></p>
+    <p>Bei Fragen oder zur Abmeldung schreib an <a href="mailto:mike@nordic-awareness.com?subject=Newsletter%20Nordic%20Awareness">mike@nordic-awareness.com</a>.</p>
+    <p><a href="kontakt.html#newsletter">Zum Kontaktformular</a> · <a href="datenschutz.html#newsletter">Datenschutz</a></p>
+  </main>
+<footer class="na-shell-footer"><div class="na-shell-footer-inner"><div><a class="na-shell-brand" href="index.html">NORDIC <span>AWARENESS</span><sup class="na-shell-reg" aria-label="eingetragene Marke">®</sup></a><p>Ein Ort zum Verstehen. Gedanken, Geschichten und kleine Übungen für deinen Alltag.</p></div><div class="na-shell-footer-links"><div><a href="das-system.html">Das System</a><a href="der-spiegel.html">Der Spiegel</a><a href="index.html#achtsamkeitskurs">Kostenloser Kurs</a></div><div><a href="ueber-uns.html">Über mich</a><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div></div><div class="na-shell-footer-copy">© 2026 Nordic Awareness · Nadine Rau und Mike Trepte GbR. Ein frei zugängliches persönliches Projekt.</div></footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+  document.getElementById('navToggle').addEventListener('click', () => { const menu=document.getElementById('navMobile'); const open=menu.classList.toggle('open'); document.getElementById('navToggle').setAttribute('aria-expanded', String(open)); });
+
+  const el=id=>document.getElementById(id);
+  const api='https://kinkerlitzchen.info/kontakt/nordic.php';
+  async function request(query,data) {
+    const ctl=new AbortController();
+    const timer=setTimeout(()=>ctl.abort(),18000);
+    try {
+      const res=await fetch(api+query,{
+        method:data?'POST':'GET',credentials:'omit',cache:'no-store',mode:'cors',
+        redirect:'error',referrerPolicy:'no-referrer',signal:ctl.signal,
+        ...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+      });
+      const json=await res.json();
+      if(!res.ok||!json.ok) {
+        const err=new Error('request');
+        if(res.status>=400 && res.status<500)err.hint=json.error;
+        throw err;
+      }
+      return json;
+    }finally{clearTimeout(timer)}
+  }
+  async function receipt(ticket) {
+    for(let i=0;i<15;i++){
+      await new Promise(resolve=>setTimeout(resolve,i<5?1400:2300));
+      const r=await request('?status=1',{ticket});
+      if(r.state!=='waiting')return r.state;
+    }
+    return 'waiting';
+  }
+
+  (()=>{
+    let token=location.hash.slice(1);
+    const status=el('result'),button=el('confirm');
+    try{history.replaceState(null,'',location.pathname)}catch{}
+    if(!/^[a-f0-9]{64}$/.test(token)){
+      status.textContent='Der Bestätigungslink fehlt oder ist unvollständig. Bitte öffne noch einmal den vollständigen Link aus der E-Mail.';
+      return;
+    }
+    button.hidden=false;
+    button.addEventListener('click',async()=>{
+      button.disabled=true;
+      status.textContent='Wir prüfen deine Bestätigung …';
+      try{
+        const {ticket}=await request('?confirm=1',{token});
+        const state=await receipt(ticket);
+        if(state==='confirmed'){
+          el('heading').textContent='Danke für deine Bestätigung.';
+          el('explain').hidden=true;button.hidden=true;token='';
+          status.textContent='Deine Anmeldung zum Newsletter von Nordic Awareness ist bestätigt.';
+        }else if(state==='invalid'){
+          button.hidden=true;
+          status.textContent='Dieser Link ist ungültig oder abgelaufen. Du kannst im Kontaktformular einen neuen Link anfordern.';
+        }else throw new Error();
+      }catch(e){
+        status.textContent=e.hint||'Die Bestätigung konnte noch nicht überprüft werden. Bitte versuche es erneut oder schreib uns direkt.';
+        button.disabled=false;
+      }
+    });
+  })();
+</script>
+</body>
+</html>

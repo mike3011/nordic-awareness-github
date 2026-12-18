@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://kinkerlitzchen.info; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index,follow">
   <title>Kontakt — Fragen und Austausch | Nordic Awareness</title>
@@ -28,6 +30,42 @@
 #kontaktForm label {color:#b6cbd6!important}
 #kontaktForm input:not([type=checkbox]), #kontaktForm textarea {font-size:1rem!important; min-width:0;}
 @media(max-width:540px){#kontaktForm>div[style*="grid"]{grid-template-columns:1fr!important}#kontaktForm{overflow-wrap:anywhere}}
+[hidden]{display:none!important}
+#inputs{border:0;min-width:0}
+.na-sign{border:1px solid #335461;border-radius:12px;padding:1.2rem;background:#0e1e2b;margin:1.6rem 0}
+.na-sign h2{color:#edce98;font:normal 1.65rem Georgia,serif;margin:0 0 .85rem}
+.na-sign label{display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;line-height:1.55}
+.na-sign input,#kontaktForm input[type=checkbox]{accent-color:#91e3ce;width:19px;height:19px;flex:none;margin-top:3px}
+.na-sign p,.na-task p{font-size:.92rem;color:#adc3d2;margin:.75rem 0 0}
+.na-honey{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.na-task{margin:1.5rem 0}
+.na-task label{font-size:.95rem;}
+.na-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.55rem}
+#question{font:normal 1.65rem Georgia,serif;color:#edce98}
+#again{border:0;cursor:pointer;color:#91e3ce;text-decoration:underline;text-underline-offset:.2rem;background:transparent;font:inherit;min-height:44px}
+#kontaktForm #sum{color:#fff;background:#0d1924;border:1px solid #547485;border-radius:6px;padding:.65rem;width:7.3rem;min-height:44px}
+#feedback,#result,#math-status{color:#f3d9ac;overflow-wrap:anywhere}
+#feedback:empty,#math-status:empty{display:none}
+button:disabled{opacity:.6;cursor:wait}
+#kontaktForm :focus-visible,#confirm:focus-visible{outline:2px solid #91e3ce;outline-offset:4px}
+#form-success{padding:1.5rem 0;color:#d4e4ec}
+#form-success h2{margin-bottom:1rem}
+#kontaktForm .btn,#confirm{white-space:normal;letter-spacing:.04em}
+@media(max-width:500px){
+ .na-shell-header .na-shell-brand,.na-shell-footer a.na-shell-brand{font-size:17px}
+ .na-shell-header .na-shell-nav{padding-inline:12px;gap:6px}
+ section{padding:2rem .25rem}
+ .container-sm{padding-inline:1rem}
+ .card{padding:1.05rem}
+ .na-sign{padding:1rem}
+}
+#inputs>div[style*="grid"]>*{min-width:0}
+#submitButton,#confirm{background:#91e3ce;color:#0c1a21;border:0;border-radius:26px;font:600 1rem/1.35 system-ui,sans-serif;text-transform:none;padding:.85rem 1.35rem}
+.page-hero{padding-block:3.75rem 2.8rem}
+.page-hero .opacity-60{opacity:1;color:#c4d6e0}
+#kontaktForm .na-sign label{color:#e2eef2!important}
+#kontaktForm #interests input{margin-top:0}
+@media(max-width:540px){#inputs>div[style*="grid"]{grid-template-columns:1fr!important}.page-hero{padding:2.1rem .5rem}}
 </style></head>
 <body>
 
@@ -38,7 +76,7 @@
   <div class="container-sm">
     <span class="label">Kontakt</span>
     <h1 class="mb-sm">Schreib mir gern.</h1>
-    <p class="opacity-60">Eine Frage zum Modell? Ein Gedanke zum Spiegel oder zum Achtsamkeitskurs? Ich freue mich über deine Nachricht. Du musst dafür nichts buchen.</p>
+    <p class="opacity-60">Eine Frage zum Modell? Ein Gedanke zum Spiegel oder zum Achtsamkeitskurs? Ich freue mich über deine Nachricht. Wenn du nur unseren Newsletter möchtest, genügt das Häkchen weiter unten.</p>
   </div>
 </div>
 
@@ -47,11 +85,8 @@
   <div class="container-sm">
     <div class="card" style="max-width:640px; margin:0 auto;">
 
-      <form id="kontaktForm"
-            action="#"
-            data-webhook="https://hook.integrator.boost.space/ew2aru6q9lf97jhzsqfugfbbytlzlts1"
-            method="POST">
-
+      <form id="kontaktForm" method="post">
+        <fieldset id="inputs">
         <fieldset hidden id="interests" style="border:0;min-width:0;margin:0 0 1.6rem">
           <legend style="color:#edce98;font:1.5rem Georgia,serif;margin-bottom:1rem">Was interessiert dich?</legend>
           <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Ich sammle selbst und habe eine Frage." style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Ich sammle selbst und habe eine Frage.</label>
@@ -60,40 +95,37 @@
           <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Ein digitales Abbild selbst gestalten" style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Ein digitales Abbild selbst gestalten</label>
           <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Ein digitales Abbild entwickeln lassen" style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Ein digitales Abbild entwickeln lassen</label>
           <label style="display:flex;align-items:center;gap:.75rem;min-height:44px;color:#d4e4ec;cursor:pointer"><input type="checkbox" value="Interesse an einem Pilotprojekt" style="width:19px;height:19px;flex-shrink:0;accent-color:#91e3ce">Interesse an einem Pilotprojekt</label>
-          <p style="font-size:.92rem;margin-top:.7rem">Mehrere Antworten sind möglich. Deine Auswahl wird als Teil deiner Nachricht gesendet. Keine Newsletter-Anmeldung.</p>
+          <p style="font-size:.92rem;margin-top:.7rem">Mehrere Antworten sind möglich. Deine Auswahl wird mit deiner Nachricht gesendet. Der Newsletter ist freiwillig.</p>
         </fieldset>
-        <input type="hidden" name="formular" value="Kontaktformular">
-        <input type="hidden" name="source" id="sourceField" value="Kontaktanfrage">
-        <input type="hidden" name="zeitstempel" id="zeitstempelField" value="">
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
           <div>
             <label for="vorname" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Vorname *</label>
-            <input type="text" name="vorname" id="vorname" required
+            <input type="text" name="vorname" maxlength="80" id="vorname" required
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
           <div>
             <label for="nachname" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Nachname *</label>
-            <input type="text" name="nachname" id="nachname" required
+            <input type="text" name="nachname" maxlength="100" id="nachname" required
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
         </div>
 
         <div style="margin-bottom:1rem;">
           <label for="email" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">E-Mail-Adresse *</label>
-          <input type="email" name="email" id="email" required
+          <input type="email" name="email" maxlength="254" id="email" required
             style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
         </div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
           <div>
             <label for="firma" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Firmenname</label>
-            <input type="text" name="firma" id="firma"
+            <input type="text" name="firma" maxlength="150" id="firma"
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
           <div>
             <label for="telefon" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Telefon <span style="font-size:0.65rem; letter-spacing:0.05em; text-transform:none; opacity:0.6;">(freiwillig)</span></label>
-            <input type="tel" name="telefon" id="telefon"
+            <input type="tel" name="telefon" maxlength="40" id="telefon"
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
         </div>
@@ -102,16 +134,31 @@
           <label style="display:flex; align-items:flex-start; gap:0.75rem; cursor:pointer; color:var(--muted); font-size:0.85rem; line-height:1.5;">
             <input type="checkbox" name="rueckruf" value="Ja"
               style="margin-top:3px; flex-shrink:0; accent-color:var(--aurora);">
-            Ich möchte gerne kurz angerufen werden — ein 5-Minuten-Gespräch reicht mir.
+            Bitte ruf mich kurz an. Dafür brauche ich im Feld oben eine Telefonnummer.
           </label>
         </div>
 
         <div style="margin-bottom:1.5rem;">
           <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;" id="messageCaption" for="nachricht">Nachricht *</label>
-          <textarea id="nachricht" name="nachricht" rows="6" required
+          <textarea id="nachricht" name="nachricht" maxlength="3000" rows="6" required
             style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box; resize:vertical;"></textarea>
         </div>
 
+        <div class="na-sign" id="newsletter">
+          <h2>Neuigkeiten von uns</h2>
+          <label><input id="optin" type="checkbox" name="newsletter"><span>Ich möchte per E-Mail Neuigkeiten zu Nordic Awareness und CONTINUUM, Veranstaltungen und Angebote der GbR Nadine Rau & Mike Trepte erhalten. Ich kann meine Einwilligung jederzeit widerrufen.</span></label>
+          <p>Freiwillig. Nur wenn du das Häkchen setzt, schicken wir dir eine E-Mail zur Bestätigung. Sie kommt von Nordic Awareness über unser gemeinsames digitales Büro Kinkerlitzchen. Deine Anfrage erreicht Mike auch ohne Newsletter.</p>
+        </div>
+        <div aria-hidden="true" class="na-honey"><label>Website <input tabindex="-1" type="text" name="website" autocomplete="off"></label></div>
+        <div class="na-task">
+          <label for="sum">Kleine Rechenaufgabe *</label>
+          <div class="na-row"><span id="question" aria-live="polite">Einen Moment …</span>
+            <input id="sum" name="answer" aria-describedby="question" type="text" autocomplete="off" required inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Ergebnis">
+            <button type="button" id="again">Neue Aufgabe</button>
+          </div>
+          <p id="math-status" role="status"></p>
+        </div>
+        <noscript>Das Formular benötigt JavaScript. Du kannst direkt an <a href="mailto:mike@nordic-awareness.com">mike@nordic-awareness.com</a> schreiben.</noscript>
         <div style="margin-bottom:1.5rem;">
           <label style="display:flex; align-items:flex-start; gap:0.75rem; cursor:pointer; color:var(--muted); font-size:0.85rem; line-height:1.5;">
             <input type="checkbox" name="datenschutz" value="Datenschutzhinweise gelesen" required
@@ -120,21 +167,17 @@
           </label>
         </div>
 
-        <button type="submit" class="btn" style="width:100%;">Nachricht senden</button>
+        </fieldset>
+        <p id="feedback" role="status" tabindex="-1"></p>
+        <button id="submitButton" type="submit" class="btn" style="width:100%" disabled>Nachricht senden</button>
       </form>
 
-      <div id="form-success" role="status" aria-live="polite" style="display:none; text-align:center; padding:2.5rem 0;">
-        <p style="color:var(--aurora); font-size:1.4rem; font-family:var(--font-display); font-style:italic; margin-bottom:0.75rem;">Vielen Dank für deine Nachricht.</p>
-        <p style="color:var(--muted); font-size:0.9rem;">Die Übermittlung wurde gestartet. Unser Formular kann den Eingang technisch nicht bestätigen. Falls du keine Antwort erhältst, schreib bitte direkt an <a href="mailto:mike@nordic-awareness.com" style="color:var(--aurora);">mike@nordic-awareness.com</a>.</p>
+      <div id="form-success" role="status" tabindex="-1" hidden>
+        <h2>Danke für deine Nachricht.</h2>
+        <p id="result-text"></p>
+        <a href="continuum.html">Zu CONTINUUM</a>
       </div>
-
-      <div id="form-error" role="alert" style="display:none; text-align:center; padding:2.5rem 0;">
-        <p style="color:#e07070; font-size:1.2rem; font-family:var(--font-display); font-style:italic; margin-bottom:0.75rem;">Da ist leider etwas schiefgelaufen.</p>
-        <p style="color:var(--muted); font-size:0.9rem;">Bitte schreib uns direkt an <a href="mailto:mike@nordic-awareness.com" style="color:var(--aurora);">mike@nordic-awareness.com</a> — wir kümmern uns.</p>
-      </div>
-
     </div>
-
     <p style="text-align:center; color:var(--muted); font-size:0.85rem; margin-top:2rem;">
       Oder direkt per Mail: <a href="mailto:mike@nordic-awareness.com" style="color:var(--aurora);">mike@nordic-awareness.com</a>
     </p>
@@ -149,6 +192,35 @@
   window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
   document.getElementById('navToggle').addEventListener('click', () => { const menu=document.getElementById('navMobile'); const open=menu.classList.toggle('open'); document.getElementById('navToggle').setAttribute('aria-expanded', String(open)); });
 
+  const el=id=>document.getElementById(id);
+  const api='https://kinkerlitzchen.info/kontakt/nordic.php';
+  async function request(query,data) {
+    const ctl=new AbortController();
+    const timer=setTimeout(()=>ctl.abort(),18000);
+    try {
+      const res=await fetch(api+query,{
+        method:data?'POST':'GET',credentials:'omit',cache:'no-store',mode:'cors',
+        redirect:'error',referrerPolicy:'no-referrer',signal:ctl.signal,
+        ...(data?{headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+      });
+      const json=await res.json();
+      if(!res.ok||!json.ok) {
+        const err=new Error('request');
+        if(res.status>=400 && res.status<500)err.hint=json.error;
+        throw err;
+      }
+      return json;
+    }finally{clearTimeout(timer)}
+  }
+  async function receipt(ticket) {
+    for(let i=0;i<15;i++){
+      await new Promise(resolve=>setTimeout(resolve,i<5?1400:2300));
+      const r=await request('?status=1',{ticket});
+      if(r.state!=='waiting')return r.state;
+    }
+    return 'waiting';
+  }
+
   // Nur die aktuell verwendeten, sachlichen Herkunftsangaben.
   (function() {
     const q = new URLSearchParams(window.location.search).get('quelle');
@@ -161,8 +233,8 @@
       erfahrungstag: 'Nordic Awareness – unverbindliches Interesse',
       hotel: 'Nordic Awareness – Gastgeberanfrage'
     };
-    const field = document.getElementById('sourceField');
-    if (field && Object.prototype.hasOwnProperty.call(labels, q)) field.value = labels[q];
+
+
     if (q === 'continuum') {
       document.title='CONTINUUM · Mit Mike sprechen | Nordic Awareness';
       const top=document.querySelector('.page-hero');
@@ -173,56 +245,79 @@
       back.href='continuum.html#begleitung';
       back.textContent='← Zurück zu CONTINUUM';
       top.querySelector('p').after(back);
-      const form=document.getElementById('kontaktForm');
-      const area=form.elements.nachricht;
-      const interests=document.getElementById('interests');
-      interests.hidden=false;
-      const adjust=()=>{
-        const checked=!!interests.querySelector('input:checked');
-        area.required=!checked;
-        document.getElementById('messageCaption').textContent=checked?'Nachricht (optional)':'Nachricht *';
-      };
-      interests.onchange=adjust;
-      window.addEventListener('pageshow',adjust);
-      adjust();
-      form.addEventListener('formdata', e=>{
-        const chosen=Array.from(interests.querySelectorAll('input:checked'), el=>el.value);
-        if (chosen.length) e.formData.set('nachricht','CONTINUUM – '+chosen.join(' / ')+(area.value.trim()?'\n\n'+area.value:''));
-      });
+      document.getElementById('interests').hidden=false;
     }
+    const source=Object.prototype.hasOwnProperty.call(labels,q)?q:'kontakt';
+    const form=el('kontaktForm'), fields=form.elements, interests=el('interests');
+    const send=el('submitButton'), again=el('again'), answer=el('sum'), feedback=el('feedback');
+    const topics=()=>source==='continuum'?Array.from(interests.querySelectorAll('input')).flatMap((t,i)=>t.checked?[i]:[]):[];
+    const adjust=()=>{
+      fields.nachricht.required=!topics().length&&!fields.newsletter.checked;
+      el('messageCaption').textContent=fields.nachricht.required?'Nachricht *':'Nachricht (optional)';
+      fields.telefon.required=fields.rueckruf.checked;
+      fields.telefon.setAttribute('aria-required',String(fields.telefon.required));
+    };
+    form.addEventListener('change',adjust);
+    window.addEventListener('pageshow',adjust);
+    adjust();
+    let task=null, busy=false, loading=false, last='', requestId='';
+    function lock() {
+      send.disabled=busy||loading||!task;
+      again.disabled=answer.disabled=busy||loading;
+    }
+    async function challenge(){
+      if(loading||busy)return;
+      loading=true;task=null;lock();
+      answer.value=''; answer.setCustomValidity('');
+      el('question').textContent='Lädt …';el('math-status').textContent='';
+      try{
+        const data=await request('?challenge=1');
+        if(!Number.isInteger(data.a)||!Number.isInteger(data.b)||!data.challenge)throw new Error();
+        task=data;
+        el('question').textContent=data.a+' + '+data.b+' =';
+      }catch(e){
+        el('question').textContent='Aufgabe fehlt';
+        el('math-status').textContent=e.hint||'Aufgabe konnte nicht geladen werden. Fordere eine neue an oder schreib direkt an mike@nordic-awareness.com.';
+      }finally{loading=false;lock()}
+    }
+    again.onclick=async()=>{await challenge();answer.focus()};
+    answer.oninput=()=>answer.setCustomValidity('');
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();adjust();
+      if(!task||busy||!form.reportValidity())return;
+      if(Number(answer.value)!==task.a+task.b){
+        answer.setCustomValidity('Die Summe stimmt noch nicht. Bitte versuche es noch einmal.');
+        answer.reportValidity();return;
+      }
+      const data={first:fields.vorname.value.trim(),last:fields.nachname.value.trim(),company:fields.firma.value.trim(),
+        email:fields.email.value.trim(),phone:fields.telefon.value.trim(),callback:fields.rueckruf.checked,
+        message:fields.nachricht.value.trim(),topics:topics(),source,privacy:fields.datenschutz.checked,newsletter:fields.newsletter.checked};
+      const current=JSON.stringify(data);
+      if(last!==current){
+        requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');last=current;
+      }
+      const payload={...data,id:requestId,website:fields.website.value,challenge:task.challenge,answer:Number(answer.value)};
+      busy=true;lock();
+      el('inputs').disabled=true;
+      feedback.textContent='Wir übermitteln deine Angaben …';
+      try{
+        const {ticket}=await request('',payload);
+        feedback.textContent='Wir prüfen, ob deine Anfrage angekommen ist …';
+        const state=await receipt(ticket);
+        if(!['stored','sent','pending'].includes(state))throw new Error();
+        const thank=el('form-success');
+        form.hidden=true; thank.hidden=false;
+        el('result-text').textContent=state==='sent'?'Bitte schau in dein E-Mail-Postfach. Öffne den Link von Nordic Awareness und bestätige den Newsletter auf der Seite. Erst dann bist du angemeldet. Der Link gilt 48 Stunden.':state==='pending'?'Deine Nachricht ist gespeichert. Wir konnten keine neue Bestätigungsmail zusichern. Prüfe bitte dein Postfach auf eine bereits gesendete Mail oder schreib Mike direkt.':'Deine Nachricht ist bei uns eingegangen. Für diese Anfrage erhältst du keine automatische Antwort.';
+        form.reset();last='';task=null;
+        thank.focus();thank.scrollIntoView({block:'center'});
+      }catch(err){
+        feedback.textContent=err.hint||'Wir können den Eingang gerade nicht sicher bestätigen. Deine Eingaben sind noch da. Versuche es mit der neuen Aufgabe erneut oder schreib an mike@nordic-awareness.com.';
+        busy=false;el('inputs').disabled=false;
+        await challenge();feedback.focus();
+      }
+    });
+    challenge();
   })();
-
-  // ── Formular per fetch abschicken (kein Seitennavigation zum Webhook) ──
-  document.getElementById('kontaktForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-
-    document.getElementById('form-error').style.display = 'none';
-    const btn = this.querySelector('button[type=submit]');
-    const origText = btn.textContent;
-    btn.textContent = 'Wird gesendet …';
-    btn.disabled = true;
-
-    // Zeitstempel setzen (ISO 8601 für Boost.space Datetime-Feld)
-    document.getElementById('zeitstempelField').value = new Date().toISOString().slice(0, 19);
-
-    try {
-      await fetch(this.dataset.webhook, {
-        method: 'POST',
-        body: new FormData(this),
-        mode: 'no-cors'   // Boost.space gibt kein CORS-Header zurück
-      });
-      // no-cors liefert keine prüfbare HTTP-Antwort. Nur die Übermittlung aus dem Browser ist bekannt.
-      this.style.display = 'none';
-      document.getElementById('form-success').style.display = 'block';
-      document.getElementById('form-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } catch(err) {
-      // Netzwerkfehler → Fallback-Mail anzeigen
-      btn.textContent = origText;
-      btn.disabled = false;
-      document.getElementById('form-error').style.display = 'block';
-      document.getElementById('form-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  });
 </script>
 </body>
 </html>
