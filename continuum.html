@@ -332,7 +332,18 @@
       .survey-grid label span {min-width:6rem}
     }
   </style>
-</head>
+<style>
+#zwei-seiten{scroll-margin-top:74px}
+#zwei-seiten h2{font-size:clamp(2.1rem,4vw,3.7rem);text-wrap:balance}
+#zwei-seiten table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1.6rem 0 2rem;text-align:left;color:#dce8ed;font:inherit}
+#zwei-seiten th,#zwei-seiten td{padding:.9rem 1rem .9rem 0;vertical-align:top;line-height:1.42;hyphens:auto;border-bottom:1px solid #364b58}
+#zwei-seiten th{color:#97e3ce;font:normal clamp(1.2rem,2.4vw,1.7rem)/1.2 Georgia,serif}
+#zwei-seiten th+th{color:#f4cd94}
+#zwei-seiten :is(td,th)+:is(td,th){padding-right:0;padding-left:1rem;border-left:1px solid #364b58}
+#zwei-seiten p{max-width:62ch}
+#zwei-seiten .leitgedanke{font:normal clamp(1.3rem,2.3vw,1.72rem)/1.45 Georgia,serif;color:#f4d5a5;margin:1.6rem 0}
+@media(max-width:540px){#zwei-seiten td{font-size:1rem}#zwei-seiten th,#zwei-seiten td{padding-right:.55rem}#zwei-seiten :is(td,th)+:is(td,th){padding-left:.6rem}}
+</style></head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="na-shell-header"><nav id="nav" class="na-shell-nav" aria-label="Hauptnavigation"><a class="na-shell-brand" href="index.html" aria-label="Nordic Awareness Startseite">NORDIC <span>AWARENESS</span><sup class="na-shell-reg" aria-label="eingetragene Marke">®</sup></a><ul class="na-shell-links"><li><a href="index.html#gedanke">Die Idee</a></li><li><a href="index.html#figuren">Die Figuren</a></li><li><a href="der-spiegel.html">Der Spiegel</a></li><li><a class="na-shell-course" href="index.html#achtsamkeitskurs">Kostenloser Kurs</a></li><li><a href="kontakt.html">Kontakt</a></li></ul><button type="button" class="na-shell-toggle" id="navToggle" aria-controls="navMobile" aria-expanded="false" aria-label="Menü öffnen">Menü</button></nav><div class="na-shell-mobile" id="navMobile"><a href="index.html#gedanke">Die Idee</a><a href="index.html#figuren">Die Figuren</a><a href="der-spiegel.html">Der Spiegel</a><a href="index.html#achtsamkeitskurs">Kostenloser Kurs</a><a href="kontakt.html">Kontakt</a></div></header>
@@ -355,6 +366,7 @@
       </div>
       <div class="shortcuts" role="navigation" aria-label="In CONTINUUM">
         <a href="#zeit">Wenn dir wenig Zeit bleibt</a>
+        <a href="#zwei-seiten">Midgard und Asgard</a>
         <a href="#fuellen">Was du sammeln kannst</a>
         <a href="#bestand">Bestandsaufnahme</a>
         <a href="#idee">Warum ich das mache</a>
@@ -362,7 +374,24 @@
       </div>
     </header>
 
-    <section class="wide beginning" id="anfang">
+    <section class="wide" id="zwei-seiten" aria-labelledby="beide-titel">
+<p class="eyebrow">Nordic Awareness und CONTINUUM</p>
+<h2 id="beide-titel">Zwei Seiten deines Lebens. Ein Gefäß.</h2>
+<p>Deine Biografie erzählt, was du erlebt hast. Aber erzählt sie auch, wer du bist?</p>
+<table aria-labelledby="beide-titel">
+<thead><tr><th scope="col">Dein Leben in Midgard</th><th scope="col">Dein Wesen in Asgard</th></tr></thead>
+<tbody>
+<tr><td>Was hast du erlebt?</td><td>Was hat dich berührt?</td></tr>
+<tr><td>Was hast du erreicht?</td><td>Was bedeutet dir wirklich etwas?</td></tr>
+<tr><td>Welche Entscheidungen hast du getroffen?</td><td>Was hat dich dabei bewegt?</td></tr>
+<tr><td>Welche Rollen hast du übernommen?</td><td>Wer bist du ohne diese Rollen?</td></tr>
+<tr><td>Was wissen andere über dich?</td><td>Was weißt vielleicht nur du über dich?</td></tr>
+</tbody></table>
+<p class="leitgedanke">Nordic Awareness hilft dir, dich selbst zu entdecken.<br>CONTINUUM hilft dir, das Entdeckte zu bewahren.<br>Und während du es bewahrst, entdeckst du dich vielleicht zum ersten Mal.</p>
+<p>Wenn du dieser Frage näherkommen möchtest, lade ich dich zu einer Reise ein.</p>
+<div class="cta"><a class="btn-main" href="reise.html">Die Reise von Midgard nach Asgard</a><a href="#frage-078">Die Asgard-Frage beantworten</a></div>
+</section>
+<section class="wide beginning" id="anfang">
       <div>
         <p class="eyebrow">Dein erster Stein</p>
         <h2>Fang mit etwas an,<br>das schon da ist.</h2>
@@ -684,7 +713,7 @@
         <div class="wrap" style="padding:0">
           <blockquote class="letter">Wenn du für einen Moment all das beiseitelegen könntest, was du sein solltest, wer wärst du dann?</blockquote>
           <p>Vielleicht sagst du nach wie vor zu. Von außen wäre kein Unterschied zu sehen. Für dich könnte es einen großen machen.</p>
-          <a class="jump" href="das-system.html">Mehr über die drei Bilder bei Nordic Awareness</a>
+          <a class="jump" href="reise.html#asgard">Mehr über Asgard und die Reise zurück nach Midgard</a>
         </div>
       </section>
     </div>
