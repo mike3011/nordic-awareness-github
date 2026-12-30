@@ -165,6 +165,7 @@ button:disabled{opacity:.6;cursor:wait}
               style="margin-top:3px; flex-shrink:0; accent-color:var(--aurora);">
             Ich habe die <a href="datenschutz.html" style="color:var(--aurora);">Datenschutzhinweise</a> zur Bearbeitung meiner Nachricht gelesen.
           </label>
+          <p style="color:var(--muted); font-size:0.85rem; line-height:1.5; margin-top:0.75rem;">Du bekommst eine KI-generierte Eingangsbestätigung von unserer Assistentin Emma. Dafür verarbeitet ein KI-Sprachmodell den Text deiner Nachricht, möglicherweise auch in den USA.</p>
         </div>
 
         </fieldset>
@@ -224,15 +225,7 @@ button:disabled{opacity:.6;cursor:wait}
   // Nur die aktuell verwendeten, sachlichen Herkunftsangaben.
   (function() {
     const q = new URLSearchParams(window.location.search).get('quelle');
-    const labels = {
-      continuum: 'Nordic Awareness – CONTINUUM',
-      spiegel: 'Nordic Awareness – Der Spiegel',
-      kurs: 'Nordic Awareness – kostenloser Kurs',
-      system: 'Nordic Awareness – Das System',
-      figuren: 'Nordic Awareness – Figuren',
-      erfahrungstag: 'Nordic Awareness – unverbindliches Interesse',
-      hotel: 'Nordic Awareness – Gastgeberanfrage'
-    };
+    const known = new Set('start continuum bilderbuch spiegel stress-spiegelbild kurs system figuren erfahrungstag hotel heimdall thor odin loki freyja eir stress schlaf ernaehrung myokine sarkopenie phasenwinkel allostase automatismus-zelle affektiver-realismus checkliste tun wissen glossar vision faq'.split(' '));
 
 
     if (q === 'continuum') {
@@ -247,7 +240,18 @@ button:disabled{opacity:.6;cursor:wait}
       top.querySelector('p').after(back);
       document.getElementById('interests').hidden=false;
     }
-    const source=Object.prototype.hasOwnProperty.call(labels,q)?q:'kontakt';
+    if (q === 'bilderbuch') {
+      document.title='Miteinander · Ein Bilderbuch für Erwachsene | Nordic Awareness';
+      const top=document.querySelector('.page-hero');
+      top.querySelector('.label').textContent='Miteinander · Ein Bilderbuch für Erwachsene';
+      top.querySelector('h1').textContent='Magst du ein Exemplar?';
+      top.querySelector('p').textContent='Schreib mir, ob du dich für die gedruckte Ausgabe interessierst oder wo du beim Blättern hängen geblieben bist. Das ist unverbindlich, du bestellst damit noch nichts.';
+      const back=document.createElement('a');
+      back.href='miteinander/';
+      back.textContent='← Zurück zum Bilderbuch';
+      top.querySelector('p').after(back);
+    }
+    const source=known.has(q)?q:'kontakt';
     const form=el('kontaktForm'), fields=form.elements, interests=el('interests');
     const send=el('submitButton'), again=el('again'), answer=el('sum'), feedback=el('feedback');
     const topics=()=>source==='continuum'?Array.from(interests.querySelectorAll('input')).flatMap((t,i)=>t.checked?[i]:[]):[];
@@ -307,7 +311,7 @@ button:disabled{opacity:.6;cursor:wait}
         if(!['stored','sent','pending'].includes(state))throw new Error();
         const thank=el('form-success');
         form.hidden=true; thank.hidden=false;
-        el('result-text').textContent=state==='sent'?'Bitte schau in dein E-Mail-Postfach. Öffne den Link von Nordic Awareness und bestätige den Newsletter auf der Seite. Erst dann bist du angemeldet. Der Link gilt 48 Stunden.':state==='pending'?'Deine Nachricht ist gespeichert. Wir konnten keine neue Bestätigungsmail zusichern. Prüfe bitte dein Postfach auf eine bereits gesendete Mail oder schreib Mike direkt.':'Deine Nachricht ist bei uns eingegangen. Für diese Anfrage erhältst du keine automatische Antwort.';
+        el('result-text').textContent=state==='sent'?'Deine Angaben sind bei uns eingegangen. Bitte schau in dein E-Mail-Postfach. Öffne den Link von Nordic Awareness und bestätige den Newsletter auf der Seite. Erst dann bist du angemeldet. Der Link gilt 48 Stunden.':state==='pending'?'Deine Nachricht ist gespeichert. Wir konnten keine neue Bestätigungsmail zusichern. Prüfe bitte dein Postfach auf eine bereits gesendete Mail oder schreib Mike direkt.':'Deine Nachricht ist bei uns eingegangen. Unsere KI-Assistentin Emma schickt dir gleich eine Eingangsbestätigung per E-Mail. Mike liest deine Nachricht und meldet sich persönlich bei dir.';
         form.reset();last='';task=null;
         thank.focus();thank.scrollIntoView({block:'center'});
       }catch(err){
