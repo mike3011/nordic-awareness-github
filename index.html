@@ -7,7 +7,6 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Wer bist du, wenn du nichts sein musst? | Nordic Awareness"><meta property="og:description" content="Entdecke, welche Erwartungen dein Leben bestimmen. Und entscheide selbst, welche davon du weiterhin erfüllen möchtest.">
 <meta property="og:image" content="https://nordic-awareness.com/bifroest.webp"><meta name="theme-color" content="#0d1520">
 <link rel="canonical" href="https://nordic-awareness.com/">
-<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Nordic Awareness","url":"https://nordic-awareness.com/","description":"Ein persönliches, kostenlos zugängliches Reflexionsmodell mit nordischen Figuren. Geschichten, Achtsamkeit, 24 Fragen und ein kostenfreier Videokurs.","inLanguage":"de","author":{"@type":"Person","name":"Mike Trepte"}}</script>
 <style>
 
@@ -36,6 +35,11 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 #sib-container{background:#f5f9f7!important;border-radius:9px!important;max-width:100%!important;color:#253644!important}
 #sib-form .input{min-height:45px}
 #sib-form button{cursor:pointer}
+.kurs-start{background:#f5f9f7;color:#253644;border-radius:9px;padding:26px 22px;text-align:center}
+.kurs-start p{color:#253644;margin:0 0 16px}
+.kurs-start button{background:#124e48;color:#fff;border:0;border-radius:26px;font:600 1rem/1.35 system-ui,sans-serif;padding:.85rem 1.35rem;min-height:44px;cursor:pointer}
+.kurs-start button:disabled{opacity:.6}
+.kurs-start[hidden],.kurs-start [hidden],.sib-form[hidden]{display:none}
 .mini{font-size:13px;color:var(--muted)}
 footer a{color:var(--mint)}
 @media(max-width:880px){.myth-grid{grid-template-columns:repeat(2,1fr)}.list-steps{grid-template-columns:1fr}}
@@ -101,7 +105,7 @@ footer a{color:var(--mint)}
 <p>Du erhältst die Impulse per E-Mail über die bestehende Anmeldung. Kostenlos und ohne Kaufverpflichtung. Deine Anmeldung erfolgt über Brevo; die Hinweise zum Datenschutz findest du unten.</p>
 <p><a href="https://www.youtube.com/watch?v=pJdyacwGKFQ" target="_blank" rel="noopener noreferrer">Einen ersten Videoeinblick auf YouTube ansehen ↗</a></p>
 </div>
-<div class="course-form"><h3 style="font-size:27px;text-align:center">Hier beginnt dein Einstieg.</h3><div class="sib-form" style="text-align:center; background-color:transparent;">
+<div class="course-form"><h3 style="font-size:27px;text-align:center">Hier beginnt dein Einstieg.</h3><div class="kurs-start" id="kursStart"><p>Die Anmeldung läuft über den Dienst Brevo. Erst wenn du sie öffnest, lädt dein Browser das Formular von Brevo. Dabei wird deine IP-Adresse dorthin übertragen. <a href="datenschutz.html#kurs" style="color:#124e48">Mehr dazu</a></p><button type="button" id="kursOeffnen">Anmeldung öffnen</button><p id="kursFehler" role="status" style="margin:14px 0 0" hidden></p><noscript><p style="margin:14px 0 0">Für die Anmeldung ist JavaScript nötig. Du kannst uns auch an mike@nordic-awareness.com schreiben.</p></noscript></div><div class="sib-form" id="kursFormular" hidden style="text-align:center; background-color:transparent;">
                 <div id="sib-form-container" class="sib-form-container">
                   <div id="error-message" class="sib-form-message-panel" style="font-family:Helvetica,sans-serif;font-size:16px;text-align:left;color:#661d1d;background-color:#ffeded;border-color:#ff4949;border-radius:3px;max-width:540px;">
                     <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
@@ -179,7 +183,20 @@ footer a{color:var(--mint)}
   window.translation = {common:{selectedList:'{quantity} Liste ausgewählt',selectedLists:'{quantity} Listen ausgewählt',selectedOption:'{quantity} ausgewählt',selectedOptions:'{quantity} ausgewählt'}};
   var AUTOHIDE = Boolean(0);
 </script>
-<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+<script>
+  // Brevo wird erst nach ausdrücklichem Klick geladen (Datenschutz).
+  (function () {
+    var b = document.getElementById('kursOeffnen'), start = document.getElementById('kursStart'), form = document.getElementById('kursFormular'), fehler = document.getElementById('kursFehler');
+    function laden(tag, attr) { return new Promise(function (ok, no) { var e = document.createElement(tag); for (var k in attr) e[k] = attr[k]; e.onload = ok; e.onerror = function () { e.remove(); no(); }; document.head.appendChild(e); }); }
+    b.addEventListener('click', function () {
+      b.disabled = true; b.textContent = 'Wird geladen …'; fehler.hidden = true;
+      laden('link', { rel: 'stylesheet', href: 'https://sibforms.com/forms/end-form/build/sib-styles.css' })
+        .then(function () { return laden('script', { src: 'https://sibforms.com/forms/end-form/build/main.js' }); })
+        .then(function () { start.hidden = true; form.hidden = false; document.getElementById('EMAIL').focus(); })
+        .catch(function () { b.disabled = false; b.textContent = 'Anmeldung öffnen'; fehler.textContent = 'Das Formular ließ sich nicht laden. Versuch es bitte noch einmal oder schreib an mike@nordic-awareness.com.'; fehler.hidden = false; });
+    });
+  })();
+</script>
 
 <script>(function(){const t=document.getElementById('navToggle'),m=document.getElementById('navMobile');if(t&&m){m.addEventListener("click",e=>{if(e.target.closest("a")){m.classList.remove("open");t.setAttribute("aria-expanded","false")}});t.addEventListener('click' ,()=>{const open=m.classList.toggle('open');t.setAttribute('aria-expanded',String(open));});}})();</script>
 </body></html>
