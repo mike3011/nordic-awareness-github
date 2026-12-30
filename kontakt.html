@@ -311,7 +311,7 @@ button:disabled{opacity:.6;cursor:wait}
         if(!['stored','sent','pending'].includes(state))throw new Error();
         const thank=el('form-success');
         form.hidden=true; thank.hidden=false;
-        el('result-text').textContent=state==='sent'?'Deine Angaben sind bei uns eingegangen. Bitte schau in dein E-Mail-Postfach. Öffne den Link von Nordic Awareness und bestätige den Newsletter auf der Seite. Erst dann bist du angemeldet. Der Link gilt 48 Stunden.':state==='pending'?'Deine Nachricht ist gespeichert. Wir konnten keine neue Bestätigungsmail zusichern. Prüfe bitte dein Postfach auf eine bereits gesendete Mail oder schreib Mike direkt.':'Deine Nachricht ist bei uns eingegangen. Unsere KI-Assistentin Emma schickt dir gleich eine Eingangsbestätigung per E-Mail. Mike liest deine Nachricht und meldet sich persönlich bei dir.';
+        el('result-text').textContent=state==='sent'?'Deine Angaben sind bei uns eingegangen. Du bekommst gleich zwei E-Mails: eine Eingangsbestätigung von unserer KI-Assistentin Emma und eine von Nordic Awareness für den Newsletter. Öffne in der zweiten den Link und bestätige den Newsletter auf der Seite. Erst dann bist du angemeldet. Der Link gilt 48 Stunden.':state==='pending'?'Deine Nachricht ist gespeichert. Wir konnten keine neue Bestätigungsmail zusichern. Prüfe bitte dein Postfach auf eine bereits gesendete Mail oder schreib Mike direkt.':'Deine Nachricht ist bei uns eingegangen. Unsere KI-Assistentin Emma schickt dir gleich eine Eingangsbestätigung per E-Mail. Mike liest deine Nachricht und meldet sich persönlich bei dir.';
         form.reset();last='';task=null;
         thank.focus();thank.scrollIntoView({block:'center'});
       }catch(err){
