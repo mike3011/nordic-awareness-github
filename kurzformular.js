@@ -1,4 +1,4 @@
-/* Nordic Awareness – gemeinsames Skript für die kurzen Formulare „Buch-Interesse“ und „Gesundheitsspanne“.
+/* Nordic Awareness – Skript für das kurze Formular „Gesundheitsspanne“.
    Gesendet wird an unseren eigenen Empfang auf kinkerlitzchen.info (weiter an Agent OS in Boost.space). Keine Analyse, keine Cookies. */
 window.kurzformular = function (form, o) {
   var API = 'https://kinkerlitzchen.info/kontakt/seiten.php';
