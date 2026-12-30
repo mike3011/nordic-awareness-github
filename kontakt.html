@@ -98,6 +98,11 @@ button:disabled{opacity:.6;cursor:wait}
           <p style="font-size:.92rem;margin-top:.7rem">Mehrere Antworten sind möglich. Deine Auswahl wird mit deiner Nachricht gesendet. Der Newsletter ist freiwillig.</p>
         </fieldset>
 
+        <div hidden id="vormerkung" style="border:1px solid rgba(145,227,206,.45);border-radius:10px;padding:1.1rem 1.2rem;margin:0 0 1.6rem">
+          <label style="display:flex;align-items:flex-start;gap:.75rem;color:#e2eef2;cursor:pointer;line-height:1.5"><input type="checkbox" id="buchwunsch" style="width:19px;height:19px;margin-top:3px;flex-shrink:0;accent-color:#91e3ce"><span>Ja, ich hätte gern ein gedrucktes Exemplar von „Miteinander“ im Format DIN A4 für voraussichtlich 25 Euro. Merkt mich vor und schreibt mir per E-Mail, wie es mit dem Buch weitergeht.</span></label>
+          <p style="font-size:.92rem;margin:.7rem 0 0">Das ist noch keine Bestellung und kein Newsletter. Du kannst dich jederzeit mit einer kurzen E-Mail wieder abmelden.</p>
+        </div>
+
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
           <div>
             <label for="vorname" style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Vorname *</label>
@@ -245,8 +250,9 @@ button:disabled{opacity:.6;cursor:wait}
       const top=document.querySelector('.page-hero');
       top.querySelector('.label').textContent='Miteinander · Ein Bilderbuch für Erwachsene';
       top.querySelector('h1').textContent='Magst du ein Exemplar?';
-      top.querySelector('p').textContent='Schreib mir, ob du dich für die gedruckte Ausgabe interessierst oder wo du beim Blättern hängen geblieben bist. Das ist unverbindlich, du bestellst damit noch nichts.';
+      top.querySelector('p').textContent='Lass dich für ein gedrucktes Exemplar vormerken oder erzähl mir, wo du beim Blättern hängen geblieben bist. Beides ist unverbindlich, du bestellst damit noch nichts.';
       const back=document.createElement('a');
+      document.getElementById('vormerkung').hidden=false;
       back.href='miteinander/';
       back.textContent='← Zurück zum Bilderbuch';
       top.querySelector('p').after(back);
@@ -254,7 +260,7 @@ button:disabled{opacity:.6;cursor:wait}
     const source=known.has(q)?q:'kontakt';
     const form=el('kontaktForm'), fields=form.elements, interests=el('interests');
     const send=el('submitButton'), again=el('again'), answer=el('sum'), feedback=el('feedback');
-    const topics=()=>source==='continuum'?Array.from(interests.querySelectorAll('input')).flatMap((t,i)=>t.checked?[i]:[]):[];
+    const topics=()=>source==='continuum'?Array.from(interests.querySelectorAll('input')).flatMap((t,i)=>t.checked?[i]:[]):source==='bilderbuch'&&el('buchwunsch').checked?[6]:[];
     const adjust=()=>{
       fields.nachricht.required=!topics().length&&!fields.newsletter.checked;
       el('messageCaption').textContent=fields.nachricht.required?'Nachricht *':'Nachricht (optional)';
@@ -312,6 +318,7 @@ button:disabled{opacity:.6;cursor:wait}
         const thank=el('form-success');
         form.hidden=true; thank.hidden=false;
         el('result-text').textContent=state==='sent'?'Deine Angaben sind bei uns eingegangen. Du bekommst gleich zwei E-Mails: eine Eingangsbestätigung von unserer KI-Assistentin Emma und eine von Nordic Awareness für den Newsletter. Öffne in der zweiten den Link und bestätige den Newsletter auf der Seite. Erst dann bist du angemeldet. Der Link gilt 48 Stunden.':state==='pending'?'Deine Nachricht ist gespeichert. Wir konnten keine neue Bestätigungsmail zusichern. Prüfe bitte dein Postfach auf eine bereits gesendete Mail oder schreib Mike direkt.':'Deine Nachricht ist bei uns eingegangen. Unsere KI-Assistentin Emma schickt dir gleich eine Eingangsbestätigung per E-Mail. Mike liest deine Nachricht und meldet sich persönlich bei dir.';
+        if(source==='bilderbuch'&&data.topics.length)el('result-text').textContent='Du bist unverbindlich vorgemerkt. '+el('result-text').textContent;
         form.reset();last='';task=null;
         thank.focus();thank.scrollIntoView({block:'center'});
       }catch(err){
