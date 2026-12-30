@@ -292,36 +292,30 @@
       <h2 style="margin-bottom:0.75rem;">Das meiste kannst du allein.</h2>
       <p style="color:var(--text); margin-bottom:1.75rem;">Das hier ist Hilfe zur Selbsthilfe – kleine Schritte, Tag für Tag. Und wenn du merkst, dass es allein nicht reicht oder du jemanden zum Draufschauen brauchst: Schreib uns. Ohne Programm, ohne Pitch.</p>
 
-      <form id="ghForm" data-webhook="https://hook.integrator.boost.space/ew2aru6q9lf97jhzsqfugfbbytlzlts1">
-        <input type="hidden" name="formular" value="Gesundheitsspanne Kontakt">
-        <input type="hidden" name="source" value="Gesundheitsspanne">
-        <input type="hidden" name="zeitstempel" id="zeitstempel" value="">
-        <input type="hidden" name="firma" value="">
-        <input type="hidden" name="telefon" value="">
-        <input type="hidden" name="rueckruf" value="">
+      <form id="ghForm">
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
           <div>
             <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Vorname *</label>
-            <input type="text" name="vorname" required
+            <input type="text" name="vorname" maxlength="80" required
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
           <div>
             <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Nachname *</label>
-            <input type="text" name="nachname" required
+            <input type="text" name="nachname" maxlength="100" required
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
         </div>
 
         <div style="margin-bottom:1rem;">
           <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">E-Mail-Adresse *</label>
-          <input type="email" name="email" required
+          <input type="email" name="email" maxlength="254" required
             style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
         </div>
 
         <div style="margin-bottom:1.25rem;">
           <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Worum geht's? <span style="font-size:0.65rem; letter-spacing:0.05em; text-transform:none; opacity:0.6;">(freiwillig)</span></label>
-          <textarea name="nachricht" rows="4"
+          <textarea name="nachricht" maxlength="5000" rows="4"
             style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box; resize:vertical;"></textarea>
         </div>
 
@@ -333,10 +327,16 @@
           </label>
         </div>
 
+        <div style="margin-bottom:1.25rem;">
+          <label for="kf-aufgabe" style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:0.4rem;">Kleine Rechenaufgabe gegen Spam: <span data-frage aria-live="polite">lädt …</span></label>
+          <input type="text" id="kf-aufgabe" name="aufgabe" required inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" style="width:100%; max-width:9rem; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p style="font-size:0.8rem; color:var(--muted); line-height:1.6; margin-bottom:1.25rem;">Du bekommst gleich eine automatische Eingangsbestätigung von unserer KI-Assistentin Emma. Den Inhalt deiner Nachricht geben wir dafür an keine KI. Bitte schreib uns hier keine Diagnosen oder Befunde. <a href="datenschutz.html#kurzformulare" style="color:var(--aurora);">Mehr dazu</a></p>
         <button type="submit" class="btn">Nachricht senden</button>
       </form>
 
-      <div id="formOk" style="display:none; color:var(--aurora); padding:0.5rem 0;">Danke – deine Nachricht ist angekommen. Wir melden uns in Kürze bei dir.</div>
+      <div id="formOk" style="display:none; color:var(--aurora); padding:0.5rem 0;">Danke – deine Nachricht ist angekommen. Eine Bestätigung kommt gleich per E-Mail. Danach melden wir uns persönlich bei dir.</div>
       <div id="formErr" style="display:none; color:#d98a75; padding:0.5rem 0;">Da ist etwas schiefgelaufen. Schreib uns gern direkt an <a href="mailto:mike@nordic-awareness.com">mike@nordic-awareness.com</a>.</div>
     </div>
 
@@ -376,6 +376,7 @@
   </div>
 </footer>
 
+<script src="kurzformular.js?v=1"></script>
 <script>
   // Mobile menu
   document.getElementById('navToggle').addEventListener('click', function(){
@@ -598,21 +599,16 @@
 
     // ── Formular ─────────────────────────────────────────────
     const form = document.getElementById('ghForm');
-    form.addEventListener('submit', async function(e){
-      e.preventDefault();
-      const btn = form.querySelector('button[type=submit]');
-      const orig = btn.textContent;
-      btn.disabled = true; btn.textContent = 'Wird gesendet …';
-      document.getElementById('zeitstempel').value = new Date().toISOString().slice(0,19);
-      try{
-        await fetch(form.dataset.webhook, { method:'POST', body:new FormData(form), mode:'no-cors' });
+    window.kurzformular(form, {
+      quelle: 'gesundheitsspanne',
+      thema: function(){ return 'gesundheitsspanne'; },
+      fertig: function(){
         form.style.display = 'none';
+        document.getElementById('formErr').style.display = 'none';
         document.getElementById('formOk').style.display = 'block';
         document.getElementById('formOk').scrollIntoView({behavior:'smooth', block:'center'});
-      }catch(err){
-        btn.disabled = false; btn.textContent = orig;
-        document.getElementById('formErr').style.display = 'block';
-      }
+      },
+      fehler: function(){ document.getElementById('formErr').style.display = 'block'; }
     });
   })();
 </script>
