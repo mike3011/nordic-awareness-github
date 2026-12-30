@@ -62,14 +62,7 @@
   <div class="container-sm">
     <div class="card" style="max-width:640px; margin:0 auto;">
 
-      <form id="buchForm"
-            action="#"
-            data-webhook="https://hook.integrator.boost.space/ew2aru6q9lf97jhzsqfugfbbytlzlts1"
-            method="POST">
-
-        <input type="hidden" name="formular" value="Buch-Interesse">
-        <input type="hidden" name="source" id="sourceField" value="Buch-Interesse">
-        <input type="hidden" name="zeitstempel" id="zeitstempelField" value="">
+      <form id="buchForm">
 
         <div style="margin-bottom:1.25rem;">
           <p style="font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.6rem;">Was interessiert dich? *</p>
@@ -89,25 +82,25 @@
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
           <div>
             <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Vorname *</label>
-            <input type="text" name="vorname" required
+            <input type="text" name="vorname" maxlength="80" required
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
           <div>
             <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Nachname *</label>
-            <input type="text" name="nachname" required
+            <input type="text" name="nachname" maxlength="100" required
               style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
           </div>
         </div>
 
         <div style="margin-bottom:1.25rem;">
           <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">E-Mail-Adresse *</label>
-          <input type="email" name="email" required
+          <input type="email" name="email" maxlength="254" required
             style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
         </div>
 
         <div style="margin-bottom:1.5rem;">
           <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">Magst du mir etwas mitgeben? <span style="font-size:0.65rem; letter-spacing:0.05em; text-transform:none; opacity:0.6;">(freiwillig)</span></label>
-          <textarea name="nachricht" rows="3" placeholder="Was hat dich hergeführt?"
+          <textarea name="nachricht" maxlength="5000" rows="3" placeholder="Was hat dich hergeführt?"
             style="width:100%; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box; resize:vertical;"></textarea>
         </div>
 
@@ -115,16 +108,22 @@
           <label style="display:flex; align-items:flex-start; gap:0.75rem; cursor:pointer; color:var(--muted); font-size:0.85rem; line-height:1.5;">
             <input type="checkbox" name="datenschutz" value="Ja, zugestimmt" required
               style="margin-top:3px; flex-shrink:0; accent-color:var(--aurora);">
-            Ich habe die <a href="datenschutz.html" style="color:var(--aurora);">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu.
+            <span>Ich habe die <a href="datenschutz.html" style="color:var(--aurora);">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu.</span>
           </label>
         </div>
 
+        <div style="margin-bottom:1.25rem;">
+          <label for="kf-aufgabe" style="display:block; font-size:0.85rem; color:var(--muted); margin-bottom:0.4rem;">Kleine Rechenaufgabe gegen Spam: <span data-frage aria-live="polite">lädt …</span></label>
+          <input type="text" id="kf-aufgabe" name="aufgabe" required inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" style="width:100%; max-width:9rem; background:rgba(255,255,255,0.04); border:1px solid rgba(79,195,161,0.18); color:var(--white); padding:0.75rem 1rem; font-family:var(--font-body); font-size:0.9rem; border-radius:2px; box-sizing:border-box;">
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p style="font-size:0.8rem; color:var(--muted); line-height:1.6; margin-bottom:1.25rem;">Du bekommst gleich eine automatische Eingangsbestätigung von unserer KI-Assistentin Emma. Den Inhalt deiner Nachricht geben wir dafür an keine KI. <a href="datenschutz.html#kurzformulare" style="color:var(--aurora);">Mehr dazu</a></p>
         <button type="submit" class="btn" style="width:100%;">Eintragen — unverbindlich</button>
       </form>
 
       <div id="form-success" style="display:none; text-align:center; padding:2.5rem 0;">
         <p style="color:var(--aurora); font-size:1.4rem; font-family:var(--font-display); font-style:italic; margin-bottom:0.75rem;">Danke. Du stehst auf der Liste.</p>
-        <p style="color:var(--muted); font-size:0.9rem;">Sobald das Buch erscheint, bekommst du eine Nachricht — als Erstes.</p>
+        <p style="color:var(--muted); font-size:0.9rem;">Sobald das Buch erscheint, bekommst du eine Nachricht — als Erstes. Eine Bestätigung kommt gleich per E-Mail.</p>
         <p style="margin-top:1.25rem;"><a href="der-spiegel.html?quelle=buch" style="color:var(--aurora); font-size:0.9rem;">Bis dahin: Der Spiegel — der kostenlose Selbsttest →</a></p>
       </div>
 
@@ -161,6 +160,7 @@
   </div>
 </footer>
 
+<script src="kurzformular.js?v=1"></script>
 <script>
   // Nav scroll effect + mobile menu
   const nav = document.getElementById('nav');
@@ -174,53 +174,22 @@
     if (f === 'taschenbuch' || f === 'print' || f === 'beides') document.getElementById('fmtPrint').checked = true;
   })();
 
-  // ── Formular per fetch abschicken (kein Seitennavigation zum Webhook) ──
-  document.getElementById('buchForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-
-    // Mindestens ein Format muss gewählt sein
-    const ebook = document.getElementById('fmtEbook').checked;
-    const print = document.getElementById('fmtPrint').checked;
-    const hint  = document.getElementById('format-hint');
-    if (!ebook && !print) {
-      hint.style.display = 'block';
-      hint.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    hint.style.display = 'none';
-
-    // Source je nach Auswahl setzen — getrennt auswertbar in Boost.space
-    let source = 'Buch-Interesse: E-Book + Taschenbuch';
-    if (ebook && !print) source = 'Buch-Interesse: E-Book';
-    if (!ebook && print) source = 'Buch-Interesse: Taschenbuch';
-    document.getElementById('sourceField').value = source;
-
-    const btn = this.querySelector('button[type=submit]');
-    const origText = btn.textContent;
-    btn.textContent = 'Wird gesendet …';
-    btn.disabled = true;
-
-    // Zeitstempel setzen (ISO 8601 für Boost.space Datetime-Feld)
-    document.getElementById('zeitstempelField').value = new Date().toISOString().slice(0, 19);
-
-    try {
-      await fetch(this.dataset.webhook, {
-        method: 'POST',
-        body: new FormData(this),
-        mode: 'no-cors'   // Boost.space gibt kein CORS-Header zurück
-      });
-      // Kein Netzwerkfehler → als Erfolg werten
-      this.style.display = 'none';
-      document.getElementById('form-success').style.display = 'block';
-      document.getElementById('form-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } catch(err) {
-      // Netzwerkfehler → Fallback-Mail anzeigen
-      btn.textContent = origText;
-      btn.disabled = false;
-      document.getElementById('form-error').style.display = 'block';
-      document.getElementById('form-error').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  });
+  // ── Formular: gemeinsames Skript kurzformular.js ──
+  (function () {
+    const form = document.getElementById('buchForm'), ok = document.getElementById('form-success'), err = document.getElementById('form-error');
+    window.kurzformular(form, {
+      quelle: 'buch-interesse',
+      thema: function () {
+        // Mindestens ein Format muss gewählt sein
+        const ebook = document.getElementById('fmtEbook').checked, print = document.getElementById('fmtPrint').checked, hint = document.getElementById('format-hint');
+        hint.style.display = ebook || print ? 'none' : 'block';
+        if (!ebook && !print) hint.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return ebook && print ? 'buch-beides' : ebook ? 'buch-ebook' : print ? 'buch-taschenbuch' : '';
+      },
+      fertig: function () { form.style.display = 'none'; err.style.display = 'none'; ok.style.display = 'block'; ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+      fehler: function () { err.style.display = 'block'; }
+    });
+  })();
 </script>
 </body>
 </html>
